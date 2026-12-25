@@ -717,6 +717,115 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q518 | Signing key for our package source | Stored in GitHub's secrets, with an offline backup you keep |
 | Q519 | A bad release | Withdraw it and publish a fix as a new version |
 
+### The owner's setup
+
+| # | Topic | Decision |
+|---|---|---|
+| Q520 | Daily system | Arch Linux with KDE, Hyprland and GNOME. Built and tried there first |
+| Q521 | Agent accounts | None. Everything must be testable without a subscription |
+| Q522 | Technical choices | Delegated. Electron and TypeScript confirmed. Build tickets explain everything in full |
+
+### Gaps fixed: security
+
+| # | Topic | Decision |
+|---|---|---|
+| Q523 | An agent talks to the engine and approves itself, since it runs as you | Only windows opened by d7code can approve, and anything started by an agent is refused. Full protection needs the stage 5 sandbox, and the docs say so |
+| Q524 | An agent runs the `d7code` command | It can't start sessions in Auto or Full access |
+| Q525 | An agent edits d7code's settings file | Safety settings can only be loosened inside the app |
+| Q526 | An agent edits files that run things or change rules (git hooks, agent settings, `d7code.json`, build pipelines) | Always asks, in every mode except Full access |
+| Q527 | A trusted project later gains new hooks or MCP servers | Ask for trust again, showing what's new |
+| Q528 | `d7code.json` asks to copy files from outside the project | Refused |
+| Q529 | A pattern like `pnpm test *` hides a second command | Patterns never match commands containing `$( )`, redirects or line breaks |
+| Q530 | Risky commands in Auto mode | Still ask, wherever the agent lets us step in |
+| Q531 | Diagrams drawn from agent text | Drawn in an isolated frame |
+
+### Gaps fixed: losing work
+
+| # | Topic | Decision |
+|---|---|---|
+| Q532 | Archiving deletes changed files that git ignores, such as `.env` or a local database | List them first and offer to keep them |
+| Q533 | Seven daily backups of up to 5 GB | Back up the database only, not large output files |
+| Q534 | Turns removed by going back | Kept with the session and can be brought back any time |
+| Q535 | Removing a project leaves hidden restore points in its repo (Q104, Q138) | Offer to remove them too |
+| Q536 | `git push --mirror` uploads restore points | Can't be blocked. Warn in the docs, and in d7code if it sees that command |
+| Q537 | Logging out of Linux | Stops everything, like a crash. Warn first where the desktop allows it |
+
+### Gaps fixed: when to ask
+
+| # | Topic | Decision |
+|---|---|---|
+| Q538 | Harmless commands such as `git status` | Never ask |
+| Q539 | Writing to temporary folders and package caches (Q215) | Allowed without asking |
+| Q540 | A helper agent asks for approval | Shown in its session, with the helper's name |
+| Q541 | Spending with an API key | Optional daily limit that pauses new turns |
+| Q542 | Racing agents | Warn that it uses your plan several times over |
+
+### Gaps fixed: git
+
+| # | Topic | Decision |
+|---|---|---|
+| Q543 | A repo with no commits yet | Offer to make the first commit, so sessions have something to start from |
+| Q544 | No remote, so no obvious default branch | Use the branch you're on, and let you change it |
+| Q545 | Adding a folder that is itself a worktree | Add its main project instead |
+| Q546 | Working on an existing branch instead of a new one | Yes, as an option |
+| Q547 | Starting from someone else's pull request | Yes, in stage 3 |
+| Q548 | You switch branches in the project folder while an agent works there | Pause it and ask |
+| Q549 | What "session changes" are compared with | The base branch as of the last update, or the session's start when in the project folder |
+| Q550 | Merging locally while your project folder has unsaved work | Refuse if it would clash, and explain |
+| Q551 | Conflicts during a merge | Solved in the session's worktree first, so your main branch is never left half merged |
+| Q552 | No permission to push | Offer to push to your own fork |
+| Q553 | Pull request templates | Filled in when the repo has one |
+| Q554 | Credit lines in commits | Left to each agent's own setting. d7code adds none |
+
+### Gaps fixed: sessions and agents
+
+| # | Topic | Decision |
+|---|---|---|
+| Q555 | Files in a forked session | A new worktree, with files as they were at that message |
+| Q556 | Continuing a terminal session | In the folder where it ran, with a warning if it's still open there |
+| Q557 | Handover with a request still waiting | Answer it or refuse it first |
+| Q558 | Closing idle agents (Q275) | Not while something they started is still running |
+| Q559 | Archiving with a dev server running | Stop it, and say so |
+| Q560 | Any Failed session | Always has a Retry button |
+| Q561 | An MCP server needs sign-in | Open the agent's own sign-in page in your browser |
+| Q562 | A question that needs no code changes | Still gets a worktree, to keep one simple rule |
+
+### Gaps fixed: engine and updates
+
+| # | Topic | Decision |
+|---|---|---|
+| Q563 | Files disappear under the engine during an update, or when the AppImage closes | The engine runs from its own copy. Stage 0 tests this |
+| Q564 | Agents are always busy, so the engine never restarts (Q189) | After 24 hours, ask to restart between turns |
+| Q565 | Scheduled tasks when the engine would shut down (Q187) | It stays on while any schedule is active |
+| Q566 | Stable and nightly used on one project | Separate restore points and branches |
+| Q567 | A dangerous bug in a release | The update check can show a short warning |
+
+### Gaps fixed: desktop and accessibility
+
+| # | Topic | Decision |
+|---|---|---|
+| Q568 | Clicking a notification on Wayland (Q467) | If the desktop won't raise the window, the session is selected and the window asks for attention |
+| Q569 | Screen readers during long replies | Read finished messages and approvals, not every word |
+| Q570 | Characters our fonts lack | Use your system's fonts |
+
+### Gaps fixed: early releases
+
+| # | Topic | Decision |
+|---|---|---|
+| Q571 | Packages before stage 4 (Q499, Q501) | AppImage and deb from stage 1, the rest in stage 4 |
+| Q572 | Website (Q85, Q499) | Stage 4. Until then the README is the homepage |
+| Q573 | Nightly check of new agent versions (Q177) | Only what works without signing in. The rest stays in the manual checklist |
+| Q574 | Using d7code to build d7code | From the end of stage 1 |
+
+### Gaps fixed: legal
+
+| # | Topic | Decision |
+|---|---|---|
+| Q575 | Name in the license | "d7code contributors", so yours isn't needed |
+| Q576 | Outside contributors | No contract to sign. Their code is MIT too |
+| Q577 | EU product security law | I check whether it applies before 1.0 |
+| Q578 | Privacy statement | One page: d7code collects nothing |
+
 ### Release
 
 | # | Topic | Decision |
