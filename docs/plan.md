@@ -448,6 +448,275 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q384 | When the plan changes | Edit the plan in the same change, with a decision record if it's a big one |
 | Q385 | Dates | None promised. We work stage by stage |
 
+### Clarified answers
+
+| # | Topic | Decision |
+|---|---|---|
+| Q386 | A second session in the project folder (Q106) | Warn, and start it only if you confirm |
+| Q387 | Waiting for a usage limit or the internet (Q94, Q95) | Stays Working and shows "Waiting until 18:40" |
+| Q388 | Full access "confirmed each time" (Q44) | Once per session, and again if you switch back to it |
+| Q389 | The A key on risky commands (Q219) | Needs a second press |
+| Q390 | Between an app update and the engine restart (Q189, Q271) | A new window must work with the previous version's engine |
+| Q391 | Which setting wins (Q88, Q160) | Yours for that project, yours in general, the shared `d7code.json`, then our defaults |
+
+### First start
+
+| # | Topic | Decision |
+|---|---|---|
+| Q392 | First screen | The three agents, each marked ready, not signed in or not installed |
+| Q393 | No agent ready | Show the commands to fix it, and check again by itself |
+| Q394 | Second screen | Add a project |
+| Q395 | Skipping | Every step can be skipped |
+| Q396 | Example project | None |
+
+### Window frame
+
+| # | Topic | Decision |
+|---|---|---|
+| Q397 | Title bar | Our own slim bar with your desktop's window buttons, or the system's title bar as a setting |
+| Q398 | Top bar shows | Session title, project, branch, number waiting, Ctrl+K button |
+| Q399 | Status bar at the bottom | None |
+| Q400 | Name in the taskbar | Session title, then d7code |
+| Q401 | Hiding the sidebar | Ctrl+B |
+
+### Sidebar
+
+| # | Topic | Decision |
+|---|---|---|
+| Q402 | Each row shows | Status, title, agent, project, and waiting time or "New" |
+| Q403 | Renaming | F2 or double-click |
+| Q404 | Several at once | Select with Shift or Ctrl, then archive or delete together |
+| Q405 | Own order | No, only pins |
+| Q406 | Archived sessions | On their own screen, with search |
+
+### New session box
+
+| # | Topic | Decision |
+|---|---|---|
+| Q407 | Always visible | Message, project, agent |
+| Q408 | Under "Options" | Model, thinking level, mode, workspace, base branch |
+| Q409 | Starts with | Your last project and agent |
+| Q410 | Several in a row | "Start and write another" |
+| Q411 | From a GitHub issue | Paste a link or pick from a list. The text becomes an editable message |
+
+### Conversation
+
+| # | Topic | Decision |
+|---|---|---|
+| Q412 | Header of each turn | Your message, the time, and the restore point |
+| Q413 | Similar steps in a row | Folded into one, such as "Read 12 files" |
+| Q414 | Running command | Shows its latest line live |
+| Q415 | End of a turn | Files changed, time taken, and cost if known |
+| Q416 | Changing a message you sent | Goes back to that point with the text ready to edit |
+| Q417 | Copying | One message, one turn, or everything as Markdown |
+| Q418 | Finding text | Ctrl+F |
+| Q419 | Jumping between your messages | Alt+Up and Alt+Down |
+
+### Message box
+
+| # | Topic | Decision |
+|---|---|---|
+| Q420 | Size | Grows to 10 lines, then scrolls |
+| Q421 | New line | Shift+Enter, with a setting to swap it with Enter |
+| Q422 | Controls | Attach, mode, model, thinking level, send or stop |
+| Q423 | `@` finds | Files, folders, other sessions and terminal output |
+| Q424 | `/` finds | The agent's commands and your saved prompts, labelled by source |
+| Q425 | Long pasted text | Over 50 lines becomes an attachment |
+| Q426 | Spell check | On, in your system's language |
+| Q427 | Agent's memory | A small ring shows how full it is, with details on click |
+
+### Approvals, questions and plans
+
+| # | Topic | Decision |
+|---|---|---|
+| Q428 | Order on screen | What, why, where, then the buttons |
+| Q429 | Buttons | Allow once, Allow for this session, Allow in this project, Don't allow |
+| Q430 | File edits | You see the change before it's made |
+| Q431 | Several questions | One at a time |
+| Q432 | Approving a plan | Choose which mode it continues in |
+
+### Changes panel
+
+| # | Topic | Decision |
+|---|---|---|
+| Q433 | Order of files | By folder, with a switch to a flat list |
+| Q434 | Default view | Combined, or side by side when there's room |
+| Q435 | Unchanged lines around a change | Three, and more on click |
+| Q436 | Space-only changes | Can be hidden |
+| Q437 | Long lines | Scroll, with a switch to wrap |
+| Q438 | Unsent comments | Kept, even after a restart |
+| Q439 | Agent changes a line you commented on | The comment stays, marked "outdated" |
+| Q440 | A ticked-off file changes again | Unticked by itself |
+| Q441 | Commit box | Message, what's included, "Commit" and "Commit and push" |
+
+### Pull request panel
+
+| # | Topic | Decision |
+|---|---|---|
+| Q442 | Shows | Status, checks, reviews and comments |
+| Q443 | Merge button | Turned off with the reason, until GitHub allows it |
+| Q444 | Failing check | The last 50 log lines and a Fix button |
+| Q445 | New commits | "Push 2 commits" button |
+
+### Files and terminal panels
+
+| # | Topic | Decision |
+|---|---|---|
+| Q446 | Finding a file | Ctrl+P |
+| Q447 | Files you delete | Go to the system trash |
+| Q448 | Previews | Markdown and images |
+| Q449 | Terminal layout | Tabs, no splits |
+| Q450 | Panel position | Right or bottom |
+| Q451 | Run buttons | Above the terminal, each with Stop |
+
+### Home, search and projects
+
+| # | Topic | Decision |
+|---|---|---|
+| Q452 | Home shows | Waiting, finished but unread, and the new-session box |
+| Q453 | Nothing waiting | Says so, and lists what's working |
+| Q454 | Search results | Grouped by session, with the matching line |
+| Q455 | Project page | Sessions, workspaces, settings, trust and disk space |
+
+### Settings screens
+
+| # | Topic | Decision |
+|---|---|---|
+| Q456 | Pages | General, Agents, Projects, Approvals, Appearance, Keyboard, Notifications, Git, Terminal, Data, Updates, About |
+| Q457 | Finding a setting | Search box |
+| Q458 | Changed settings | Marked, with a reset button |
+| Q459 | Agents page | Location, version, sign-in, default model and mode |
+| Q460 | Appearance | Theme, text size, code font, zoom, less motion |
+| Q461 | Keyboard | Every shortcut, with conflict warnings |
+| Q462 | About | Version, licenses, links and "Copy diagnostics" |
+
+### Tray, quitting and notifications
+
+| # | Topic | Decision |
+|---|---|---|
+| Q463 | Tray icon | Changes when something waits |
+| Q464 | Tray menu | Open, waiting sessions, New session, Quit |
+| Q465 | Quitting while agents work | Names them, and offers Stop and quit, Keep running, or Cancel |
+| Q466 | Notification text | Session title and status only, since others may see your screen |
+| Q467 | Clicking a notification | Opens that session |
+
+### Updates
+
+| # | Topic | Decision |
+|---|---|---|
+| Q468 | How you're told | A small note in the sidebar, never a pop-up |
+| Q469 | Release notes | Shown once after updating |
+| Q470 | deb and rpm users | Told to update through their system |
+
+### Wording
+
+| # | Topic | Decision |
+|---|---|---|
+| Q471 | Tone | Short and plain, no jokes in errors |
+| Q472 | What we call agents | By name, never "the AI" |
+| Q473 | Claude's name | "Claude", since Anthropic doesn't allow "Claude Code" |
+
+### Extra: voice
+
+| # | Topic | Decision |
+|---|---|---|
+| Q474 | Talking | Hold a key or button |
+| Q475 | Speech model | Downloaded only after you agree, with its size shown |
+| Q476 | Result | Goes into the message box and is never sent by itself |
+
+### Extra: built-in browser
+
+| # | Topic | Decision |
+|---|---|---|
+| Q477 | Opens | Your local site, found from the running port |
+| Q478 | Pointing at things | Click part of the page to attach it to your message |
+| Q479 | Agent control | Off, and allowed per session. Asks again for sites that aren't local |
+| Q480 | Logins | Separate for each project, not shared with your own browser |
+
+### Extra: scheduled tasks
+
+| # | Topic | Decision |
+|---|---|---|
+| Q481 | Setting one up | Message, project, agent, mode and time |
+| Q482 | Needs approval while you're away | Waits in the inbox |
+| Q483 | Previous run still going | Skip this one |
+| Q484 | Stopping them all | One switch |
+
+### Extra: racing agents
+
+| # | Topic | Decision |
+|---|---|---|
+| Q485 | Comparing | Changes, test results, time and cost side by side |
+| Q486 | Choosing | "Keep this one" archives the others, and can be undone |
+
+### Extra: our own sandbox
+
+| # | Topic | Decision |
+|---|---|---|
+| Q487 | What it limits | Writing outside the workspace, and network access |
+| Q488 | Built on | Bubblewrap, a standard Linux tool |
+| Q489 | Default | On for Auto and Full access once it's proven |
+
+### Stage 0: risk tests
+
+| # | Topic | Decision |
+|---|---|---|
+| Q490 | Engine test | Start an agent from the AppImage, close the app, and check the agent keeps working |
+| Q491 | Agent test | On all three: start, approve, refuse, redirect, stop, resume and fork |
+| Q492 | Going-back test | Files and the agent's memory return together, on all three |
+| Q493 | Ubuntu test | The deb runs with window protection on |
+| Q494 | If one fails | Stop and change the plan before building more |
+| Q495 | What we keep | The findings and the recordings. The test code is thrown away |
+
+### What each stage contains
+
+| # | Topic | Decision |
+|---|---|---|
+| Q496 | Stage 1 | Claude, one session at a time, engine, worktree, conversation, approvals, restore points, changes, commit |
+| Q497 | Stage 2 | Codex, Antigravity, parallel sessions, inbox, notifications, tray, setup scripts, forks, handover |
+| Q498 | Stage 3 | Line comments, pull requests, terminal, run buttons, editor, search |
+| Q499 | Stage 4 | All packages, every settings page, accessibility, speed targets, docs, website. Ends with 1.0 |
+| Q500 | Stage 5 | Voice, browser, scheduled tasks, racing agents, our own sandbox |
+| Q501 | Public downloads | From the end of stage 1, without announcing it |
+
+### Vendor letters
+
+| # | Topic | Decision |
+|---|---|---|
+| Q502 | To Anthropic | Subscriptions through its SDK, shipping the SDK, and using the name Claude |
+| Q503 | To OpenAI | The Codex login in a new open-source app, and donations |
+| Q504 | To Google | None needed, since its terms already allow this |
+| Q505 | When | At the start of stage 1, because answers can take weeks |
+| Q506 | Anthropic says no to subscriptions | Claude works with API keys only, and the app says so clearly |
+| Q507 | OpenAI says no to the Codex login | Add "Sign in with ChatGPT" |
+| Q508 | No answer | Release by following their published rules, and say so in the README |
+
+### Checking the name
+
+| # | Topic | Decision |
+|---|---|---|
+| Q509 | Trademark check | I search the US, EU and UK registers, and you decide |
+| Q510 | If it has to change | Do it before the first public download |
+
+### README, website and docs
+
+| # | Topic | Decision |
+|---|---|---|
+| Q511 | README | What it does, one screenshot, install steps, privacy, license |
+| Q512 | Website | One page with downloads and docs, and no tracking |
+| Q513 | Docs at 1.0 | Install, first session, modes, reviewing, `d7code.json`, shortcuts, troubleshooting |
+| Q514 | Comparing with rivals | Not on the website |
+| Q515 | Help for users | GitHub Issues and Discussions, no chat server at first |
+
+### Releasing
+
+| # | Topic | Decision |
+|---|---|---|
+| Q516 | How often | When ready, at most weekly |
+| Q517 | Steps | One command builds and signs everything as a draft. You press publish |
+| Q518 | Signing key for our package source | Stored in GitHub's secrets, with an offline backup you keep |
+| Q519 | A bad release | Withdraw it and publish a fix as a new version |
+
 ### Release
 
 | # | Topic | Decision |
