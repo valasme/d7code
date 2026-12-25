@@ -17,13 +17,13 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q11, Q19 | Priorities when goals clash | Never lose work, then speed, then feeling at home on Linux, then more features |
 | Q17 | Business model | Free, MIT license, no account, no usage tracking |
 | Q18, Q33, Q197 | Words | Agent, Project, Session, Workspace, Turn, as defined in the [glossary](../GLOSSARY.md) |
-| Q20 | Name | Keep d7code for now. Trademark check before the first public release |
+| Q20, Q619 | Name | d7code, final. The owner is buying used7code.com |
 | Q21 | Never | Be its own AI agent, require an account, resell AI usage, or host users' code. Remote machines and phones are "maybe later" |
 | Q81 | Finishing without GitHub | Merge into the main branch locally, as an equal option to a pull request |
 | Q82 | Claude SDK license | Accept shipping Anthropic's proprietary SDK inside an MIT app. Say so in the README and include it in the letter to Anthropic |
 | Q83 | When it is 1.0 | Stages 1 to 4 done, no known bug that can lose work, and a month of daily use by the owner |
 | Q84, Q263 | Donations | GitHub Sponsors, nothing locked behind them, but not before OpenAI confirms it doesn't make d7code commercial |
-| Q85 | Website | One page plus the docs at the first public build. The owner chooses and buys the domain |
+| Q85 | Website | One page plus the docs at the first public build. At used7code.com |
 
 ### Agents
 
@@ -691,13 +691,6 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q507 | OpenAI says no to the Codex login | Add "Sign in with ChatGPT" |
 | Q508 | No answer | Release by following their published rules, and say so in the README |
 
-### Checking the name
-
-| # | Topic | Decision |
-|---|---|---|
-| Q509 | Trademark check | I search the US, EU and UK registers, and you decide |
-| Q510 | If it has to change | Do it before the first public download |
-
 ### README, website and docs
 
 | # | Topic | Decision |
@@ -724,6 +717,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q520 | Daily system | Arch Linux with KDE, Hyprland and GNOME. Built and tried there first |
 | Q521 | Agent accounts | None. Everything must be testable without a subscription, which we [showed is possible](research/testing-without-accounts.md) |
 | Q579, Q580 | Accounts for real-AI checks | Open. The owner isn't sure, and nothing in the plan waits for it |
+| Q509, Q510, Q577, Q620 | Legal checks | Dropped. This is a personal, free, open-source project |
 | Q522 | Technical choices | Delegated. Electron and TypeScript confirmed. Build tickets explain everything in full |
 
 ### Gaps fixed: security
@@ -824,7 +818,6 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 |---|---|---|
 | Q575 | Name in the license | "d7code contributors", so yours isn't needed |
 | Q576 | Outside contributors | No contract to sign. Their code is MIT too |
-| Q577 | EU product security law | I check whether it applies before 1.0 |
 | Q578 | Privacy statement | One page: d7code collects nothing |
 
 ### Testing without subscriptions
@@ -905,6 +898,208 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q617 | What each agent's vendor does with your code | The comparison page links each vendor's policy, and notes when a free plan may use your data |
 | Q618 | Checking for updates | Goes to GitHub, and sends nothing but the request itself |
 
+### Settings and defaults: general and agents
+
+| # | Topic | Decision |
+|---|---|---|
+| Q622 | Start at login | Off |
+| Q623 | Keep the computer awake while agents work | Off |
+| Q624 | Closing the last window | Agents keep running |
+| Q625 | Default agent | The last one used in that project |
+| Q626 | Default model and thinking level | The agent's own default |
+| Q627 | Default mode | Ask |
+| Q628 | Agent location | Found automatically |
+| Q629 | Close idle agents after | 15 minutes |
+| Q630 | Daily spending limit for API keys | Off |
+
+### Settings and defaults: projects and approvals
+
+| # | Topic | Decision |
+|---|---|---|
+| Q631 | Worktree folder | d7code's data folder |
+| Q632 | Branch prefix | `d7/` |
+| Q633 | New sessions work in | A new worktree |
+| Q634 | Fetch from the remote before starting | On |
+| Q635 | Largest new file kept in a restore point | 50 MB |
+| Q636 | Ports | 10 per workspace, starting at 41000 |
+| Q637 | Ask before reading secrets | On |
+| Q638 | Second press for risky commands | On |
+
+### Settings and defaults: look and conversation
+
+| # | Topic | Decision |
+|---|---|---|
+| Q639 | Theme | Follow system. Also Light, Dark and High contrast |
+| Q640 | Text size | 14 pixels, from 12 to 20 |
+| Q641 | Less motion | Follow system |
+| Q642 | Title bar | Ours |
+| Q643 | Sidebar grouping | By state |
+| Q644 | Enter key | Sends the message |
+| Q645 | Thinking | Collapsed |
+| Q646 | Fold similar steps | On |
+| Q647 | Spell check | On |
+
+### Settings and defaults: review, git and terminal
+
+| # | Topic | Decision |
+|---|---|---|
+| Q648 | Changes view | Combined or side by side, chosen by width |
+| Q649 | Hide space-only changes | Off |
+| Q650 | Wrap long lines | Off |
+| Q651 | Update from the base branch by | Merge |
+| Q652 | Merge locally as | One combined commit |
+| Q653 | Delete merged branches | Ask |
+| Q654 | Terminal shell | Your login shell |
+| Q655 | Terminal position | Right |
+
+### Settings and defaults: notifications, data and updates
+
+| # | Topic | Decision |
+|---|---|---|
+| Q656 | Notify when a session needs you, finishes or fails | On for all three, each can be turned off |
+| Q657 | Sound | Off |
+| Q658 | Backups | Daily, keep 7 |
+| Q659 | Logs | Keep 7 days |
+| Q660 | Warn when data passes | 5 GB |
+| Q661 | Check for updates | On |
+
+### Shortcuts: getting around
+
+| # | Topic | Decision |
+|---|---|---|
+| Q662 | Command menu | Ctrl+K |
+| Q663 | New session | Ctrl+N |
+| Q664 | New window | Ctrl+Shift+N |
+| Q665 | Next waiting session | Ctrl+J |
+| Q666 | Sessions 1 to 9 in the sidebar | Ctrl+1 to Ctrl+9 |
+| Q667 | Previous session | Ctrl+Tab |
+| Q668 | Show or hide the sidebar | Ctrl+B |
+| Q669 | Show or hide the right panel | Ctrl+Alt+B |
+| Q670 | Changes | Ctrl+Shift+G |
+| Q671 | Terminal | Ctrl+` |
+| Q672 | Open a file | Ctrl+P |
+| Q673 | Find here, find everywhere | Ctrl+F, Ctrl+Shift+F |
+| Q674 | Settings | Ctrl+, |
+| Q675 | List of all shortcuts | Ctrl+/ |
+| Q676 | Bigger, smaller, normal size | Ctrl+Plus, Ctrl+Minus, Ctrl+0 |
+| Q677 | Close window, quit | Ctrl+W, Ctrl+Q |
+
+### Shortcuts: in a session
+
+| # | Topic | Decision |
+|---|---|---|
+| Q678 | Go to the message box | Ctrl+L |
+| Q679 | Send, new line, queue | Enter, Shift+Enter, Ctrl+Enter |
+| Q680 | Stop the agent | Esc |
+| Q681 | Next mode | Shift+Tab, never landing on Full access |
+| Q682 | Choose a model | Ctrl+Shift+M |
+| Q683 | Allow once, Don't allow | A, D, only while the request is selected |
+| Q684 | Rename, archive | F2, Ctrl+Shift+A |
+
+### Shortcuts: changes and terminal
+
+| # | Topic | Decision |
+|---|---|---|
+| Q685 | Next and previous file | J and K |
+| Q686 | Tick off a file | Space |
+| Q687 | Comment on a line | C |
+| Q688 | Copy and paste in the terminal | Ctrl+Shift+C, Ctrl+Shift+V |
+| Q689 | New terminal tab | Ctrl+Shift+T |
+| Q690 | Single-letter shortcuts | Only work when a list is selected, never while typing |
+
+### The `d7code` command
+
+| # | Topic | Decision |
+|---|---|---|
+| Q691 | `d7code` and `d7code .` | Open the app, or the current folder as a project |
+| Q692 | `d7code new "message"` | Start a session. Options for agent, and for mode (Ask, Accept edits or Plan) |
+| Q693 | `d7code list` and `d7code status` | Show sessions. `--json` for scripts |
+| Q694 | `d7code open <session>` | Show that session |
+| Q695 | `d7code stop <session>` | Stop its agent |
+| Q696 | `d7code doctor` | Check agents, git, desktop features and versions, and print what's wrong |
+| Q697 | `d7code export` | Save everything to one file |
+| Q698 | `--toggle`, `--safe-mode`, `--version`, `--help` | As named |
+
+### Exact places on disk
+
+| # | Topic | Decision |
+|---|---|---|
+| Q699 | Settings | `~/.config/d7code/settings.json` |
+| Q700 | Database | `~/.local/share/d7code/d7code.db` |
+| Q701 | Large output and images | `~/.local/share/d7code/files/` |
+| Q702 | Worktrees | `~/.local/share/d7code/worktrees/<project>/<session>/` |
+| Q703 | Backups | `~/.local/share/d7code/backups/` |
+| Q704 | Logs | `~/.local/state/d7code/logs/` |
+| Q705 | Socket | `$XDG_RUNTIME_DIR/d7code/engine.sock` |
+| Q706 | Nightly | The same places, under `d7code-nightly` |
+
+### Exact fields in `d7code.json`
+
+| # | Topic | Decision |
+|---|---|---|
+| Q707 | `setup` | The setup script |
+| Q708 | `copy` | List of files to copy into new worktrees |
+| Q709 | `commands` | Named run buttons, such as `"test": "pnpm test"` |
+| Q710 | `baseBranch` | The branch sessions start from |
+| Q711 | `folder` | The starting folder in a repo with several apps |
+| Q712 | Unknown fields | Ignored, with a note |
+
+### Exact words
+
+| # | Topic | Decision |
+|---|---|---|
+| Q713 | Notifications | "Retry failed webhooks needs you", "is done", "stopped with an error" |
+| Q714 | Not signed in | "Antigravity isn't signed in. Run `agy` in a terminal, then come back." |
+| Q715 | Allowance used up | "Antigravity's allowance is used up. It resets Monday at 09:00." |
+| Q716 | Trusting a project | "Agents in this project can run the commands below. Do you trust it?" |
+| Q717 | Turning on Full access | "This agent will run anything without asking. It can change or delete any file you can." |
+| Q718 | After a crash | "d7code stopped while this was running. Everything shown here is saved." |
+| Q719 | Going back | "Files and conversation go back to just before this message. Databases and anything online stay as they are." |
+| Q720 | Quitting | "2 agents are still working." Then: Stop and quit, Keep running, Cancel |
+| Q721 | AppImage on Ubuntu | "This version runs with weaker protection on Ubuntu. Install the deb to fix that." |
+| Q722 | Nothing waiting | "Nothing needs you." |
+
+### Exact look
+
+| # | Topic | Decision |
+|---|---|---|
+| Q723 | Text font | Inter |
+| Q724 | Code font | JetBrains Mono |
+| Q725 | Icons | Lucide |
+| Q726 | Light theme | Light grey panels, white for what you read, near-black text |
+| Q727 | Dark theme | Mid-dark grey, not black, with off-white text |
+| Q728 | Colour | Only for status, changes (added, removed) and warnings |
+| Q729 | Corners | 6 pixels |
+| Q730 | Spacing | Steps of 4 pixels, with 32-pixel rows |
+| Q731 | Shadows | Only under menus and dialogs |
+| Q732 | Movement | Under 0.15 seconds, and only to show what changed |
+| Q733 | App icon | A plain "7" in a rounded square, in grey and amber |
+
+### Working with Antigravity (stage 1)
+
+| # | Topic | Decision |
+|---|---|---|
+| Q734 | Reading and writing files | The agent does it itself. d7code doesn't sit in between |
+| Q735 | Running commands | In the agent, not in your d7code terminal |
+| Q736 | Allowance | Shown from the agent's own usage report |
+| Q737 | Auto mode | Shown only when Antigravity offers it. It didn't in my test |
+| Q738 | Oldest supported version | 1.6.4, the one I tested |
+| Q739 | Going back | Fork from the message. If stage 0 shows that fails, start a new conversation from d7code's copy |
+
+### Third gap hunt
+
+| # | Topic | Decision |
+|---|---|---|
+| Q740 | Home folder on a network drive | Warn, because the database can be damaged there |
+| Q741 | No standard runtime folder on the system | Use a private one in d7code's own folder |
+| Q742 | Project you can't write to | Refuse, and say why |
+| Q743 | Git says the folder belongs to someone else | Show git's own fix |
+| Q744 | Creating a worktree takes minutes | Show progress, and let you keep typing |
+| Q745 | Old engine copies | Delete all but the current one and any still running |
+| Q746 | Unusual Linux types (Alpine and others without glibc) | Not supported, and the download page says so |
+| Q747 | Reinstalling after "Delete all data" | Starts completely fresh |
+| Q748 | Two people sharing one computer | Each has their own engine and data |
+
 ### Release
 
 | # | Topic | Decision |
@@ -917,6 +1112,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q176 | Proof a download is genuine | Signed, with build records from GitHub |
 | Q181 | Nightly version | Separate data, so it can run beside stable |
 | Q182, Q183 | Support and going back | Latest stable only. Old downloads stay available, plus the database backup |
+| Q621 | Full spec | Written once the feature and design rounds are done |
 | Q184 | Docs | Written in the repo, published to the website |
 | Q185 | Community files | Contributing guide, conduct rules, issue forms, private security reports |
 | Q250 | Voice input | Processed on the user's computer |
