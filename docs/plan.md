@@ -229,7 +229,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q16, Q62 | Technology | Electron, TypeScript ([ADR 3](adr/0003-electron.md)), React, one repo split into packages |
 | Q63 | Storage | Local SQLite in the standard Linux folders |
 | Q64, Q65 | Data | Crash reports stay local. History is kept until deleted, with Markdown export |
-| Q66 | Testing | Fake agents replaying recordings, plus real checks before releases |
+| Q66 | Testing | The real agents against a fake AI server, imitation agents for failures, and checks with real AI before releases ([ADR 10](adr/0010-real-agents-fake-ai.md)) |
 | Q67, Q68 | Access and language | WCAG AA. English only, ready for translation |
 | Q69 | Speed targets | Ready in 2 seconds, no typing lag with 10 sessions running, smooth at 10,000 messages |
 | Q75 | Background process | Agents run in a separate background program that survives a crash or update of the window ([ADR 6](adr/0006-separate-background-process.md)). Prototype early |
@@ -722,7 +722,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | # | Topic | Decision |
 |---|---|---|
 | Q520 | Daily system | Arch Linux with KDE, Hyprland and GNOME. Built and tried there first |
-| Q521 | Agent accounts | None. Everything must be testable without a subscription |
+| Q521 | Agent accounts | None. Everything must be testable without a subscription, which we [showed is possible](research/testing-without-accounts.md) |
 | Q522 | Technical choices | Delegated. Electron and TypeScript confirmed. Build tickets explain everything in full |
 
 ### Gaps fixed: security
