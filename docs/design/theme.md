@@ -83,8 +83,8 @@ d7code promises WCAG AA (Q67): 4.5 for text, 3 for focus rings and the edges of 
 | Grey text on the background | 4.7 | 7.6 |
 | Grey text on a hovered row | **4.3** | 5.8 |
 | Red text on a hovered row | **4.4** | 5.2 |
-| Focus ring, weakest place | **2.5** | 3.2 |
-| Edge of a field, weakest place | **1.3** | **1.5** |
+| Focus ring on a hovered row | **2.4** | 3.2 |
+| Edge of a field on the background | **1.3** | **1.5** |
 
 Bold numbers are below the promise.
 
