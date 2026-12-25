@@ -47,3 +47,7 @@ _Avoid_: Round, step, exchange
 **Engine**:
 The part of d7code that runs in the background and owns agents, terminals and saved data. Windows only show what it holds.
 _Avoid_: Server, daemon, backend
+
+**Project check**:
+A command the user has chosen that must pass before a session's work counts as finished.
+_Avoid_: Finish check, test run, check (alone, because GitHub has checks too)

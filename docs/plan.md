@@ -90,7 +90,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 
 | # | Topic | Decision |
 |---|---|---|
-| Q34 | States | Working, Needs you, Done, Failed, Archived |
+| Q34 | States | Working, Needs you, Done, Failed, Archived. A short note beside the state says why (Q980) |
 | Q35 | Messages while working | Enter redirects now, Ctrl+Enter queues |
 | Q36 | Closing the window | Agents keep running in the background with a tray icon. Quitting fully warns first |
 | Q37 | Terminal sessions | Can be continued where the agent allows it |
@@ -102,7 +102,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q107 | Titles | Made from the first message, editable |
 | Q108 | Sidebar order | Needs you first, then newest, with pins |
 | Q109 | Meaning of Done | The agent finished its turn. Marked new until opened |
-| Q110 | Stopping | Esc ends the turn and keeps the work |
+| Q110 | Stopping | Esc ends the turn and keeps the work. Ctrl+. always works too (Q972) |
 | Q111 | Queued messages | Can be edited, reordered or deleted |
 | Q112 | Search | Full text across all sessions, with filters |
 | Q113 | Unarchiving | Rebuilds the worktree from its branch |
@@ -183,7 +183,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q242 | Failing checks | Fixed only when the user clicks |
 | Q243 | `gh` not installed | Commit and push still work. The pull request opens in the browser |
 | Q244 | Committing to the default branch | Warn first |
-| Q245 | Refreshing pull request status | Every minute while on screen |
+| Q245 | Refreshing pull request status | Every minute while on screen, and every 2 minutes in the background while GitHub checks are running (Q976) |
 
 ### Files, window and look
 
@@ -243,7 +243,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q167 | Original agent messages | Kept, so old sessions improve as the app does |
 | Q168 | Database upgrades | Automatic backup first |
 | Q169 | Plugins | Not before 1.0 |
-| Q170 | What d7code contacts itself | Only the update check, which can be turned off |
+| Q170 | What d7code contacts itself | The update check, which can be turned off. skills.sh only while the Skills page is in use, and the voice model only when it is downloaded (Q977) |
 | Q171 | Logs | Kept 7 days, without conversation content |
 | Q172 | Sharing diagnostics | Private details removed, with a preview first |
 | Q173 | Window security | Cut off from the system. Web links open in the browser |
@@ -413,7 +413,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 
 | # | Topic | Decision |
 |---|---|---|
-| Q362 | Memory | Under 500 MB for d7code itself, agents not counted |
+| Q362 | Memory | Under 500 MB for d7code itself with one session open, then at most 50 MB for each extra one. Agents not counted (Q978) |
 | Q363 | Idle processor use | Under 1% |
 | Q364 | Opening a session | Under 0.2 seconds |
 | Q365 | Showing agent text | Within 0.1 seconds of receiving it |
@@ -990,8 +990,8 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 |---|---|---|
 | Q678 | Go to the message box | Ctrl+L |
 | Q679 | Send, new line, queue | Enter, Shift+Enter, Ctrl+Enter |
-| Q680 | Stop the agent | Esc |
-| Q681 | Next mode | Shift+Tab, never landing on Full access |
+| Q680 | Stop the agent | Esc, after closing whatever is open. Ctrl+. always. With Vim keys on, only Ctrl+. (Q972) |
+| Q681 | Next mode | Alt+M, never landing on Full access. Shift+Tab as a setting (Q971) |
 | Q682 | Choose a model | Ctrl+Shift+M |
 | Q683 | Allow once, Don't allow | A, D, only while the request is selected |
 | Q684 | Rename, archive | F2, Ctrl+Shift+A |
@@ -1108,7 +1108,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q750 | Ideas list | Each project has a list of things to do later. One click turns an idea into a session. Stage 2 |
 | Q751 | "While you were away" | Home shows what each session did since the last visit, built from saved events. Stage 2 |
 | Q752 | Instant start | One worktree per project is kept ready, so sessions start at once. Can be turned off. Stage 4 |
-| Q753 | Finish checks | Chosen commands must pass. Sessions show "Done, checks passed" or "Done, 2 checks failed". Stage 3 |
+| Q753 | Finish checks | Now called project checks (Q982). Chosen commands must pass. Sessions show "Done, checks passed" or "Done, 2 checks failed". Stage 3 |
 | Q754 | Side questions | Ask something while the agent works. A temporary read-only copy answers. Stage 3 |
 | Q755 | Replay | Step through a finished session move by move. Stage 5 |
 | Q756 | Theme files | One text file sets every colour and updates live. Stage 4 |
@@ -1175,7 +1175,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 |---|---|---|
 | Q791 | Open workspace in | Your editor, terminal or file manager |
 | Q792 | History | A simple list of the branch's commits, no graph |
-| Q793 | Tests after every turn | Optional per project, off by default |
+| Q793 | Tests after every turn | Part of project checks (Q982). Optional per project, off by default |
 | Q794 | Missing tools | Check before the first session, such as "This project needs Node 26" |
 | Q795 | Old branches and worktrees | One cleanup page for both |
 | Q796 | Stash tools | No, your terminal does that well |
@@ -1385,7 +1385,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 
 | # | Topic | Decision |
 |---|---|---|
-| Q923 | Separate programs | Window, engine, one per agent session, one per terminal |
+| Q923 | Separate programs | Window, engine, one per agent session, and one for all terminals (Q979) |
 | Q924 | Parts of the engine | Sessions, agents, workspaces, git, terminals, storage, approvals, GitHub, updates |
 | Q925 | The path of a message | Agent, translated to our format, saved, then shown |
 | Q926 | Session states | One written table of allowed changes, fully tested |
@@ -1443,6 +1443,195 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q968 | Secrets on GitHub | Only the signing, Arch and package keys, used only by the release job |
 | Q969 | Servers of our own | None. The domain is the only cost |
 | Q970 | Guides for AI builders | `AGENTS.md`, notes per package, and skills for repeated jobs such as "add a setting" |
+
+### Clashes between earlier answers
+
+| # | Topic | Decision |
+|---|---|---|
+| Q971 | Shift+Tab changes the mode (Q681), but it is also how keyboard and screen reader users move backwards | Alt+M changes the mode. Shift+Tab stays available as a setting |
+| Q972 | Esc stops the agent (Q680), but Esc also closes menus and is used all the time with Vim keys (Q776) | Esc closes whatever is open first. Ctrl+. always stops. With Vim keys on, only Ctrl+. stops |
+| Q973 | Your scripts on events (Q805) live in a settings file, so an agent could add one and d7code would run it | A new or changed script runs only after you confirm it in the app |
+| Q974 | Your own CSS (Q902) could hide part of a command in an approval | Approvals ignore custom CSS |
+| Q975 | A preset file (Q797, Q837) could turn on Full access | Presets can't contain Full access. A preset file changed outside the app has to be confirmed |
+| Q976 | Notify when GitHub checks finish (Q806), but status only refreshes on screen (Q245) | Also check every 2 minutes in the background while checks are running |
+| Q977 | "d7code only contacts the update check" (Q170), but Skills and voice need the internet | skills.sh only while you use the Skills page, the voice model only when you download it. Both listed on the privacy page |
+| Q978 | 500 MB of memory for d7code (Q362) can't hold ten sessions. Measured: an empty window takes about 275 MB and each empty session process 23 MB | 500 MB with one session open, then at most 50 MB for each extra one |
+| Q979 | One process per terminal (Q923) adds to that | One process for all terminals, separate from the engine |
+| Q980 | Five states (Q34), but sessions can also be setting up, waiting for a limit, paused or snoozed | Keep the five. A short note beside the state says why, such as "Working, setting up" or "Working, waiting until 18:40" |
+| Q981 | "Going in circles" (Q758) has no state | Stays Working with an amber note, and notifies you once |
+| Q982 | "Tests after every turn" (Q793) and "Finish checks" (Q753) are the same thing twice | One feature called "project checks", run after a turn or when you click. GitHub's own are always called "GitHub checks" |
+| Q983 | Project checks fail | A "Fix these" button. The agent retrying by itself, at most twice, is a setting that starts off |
+| Q984 | MCP servers often need a key (Q845), but d7code stores no secrets (Q301) | You enter the name of an environment variable, never the key itself |
+| Q985 | Side questions, reviews, forks and handovers all create sessions (Q754, Q606, Q38) | Shown indented under the session they came from |
+| Q986 | `d7code status` when nothing is running | Says so without starting the engine. `list` and `new` start it |
+| Q987 | The instant-start worktree (Q752) gets old | Rebuilt quietly when the base branch or the setup script changes |
+| Q988 | `d7code doctor` (Q696), the setup check (Q846) and the Agents page (Q459) overlap | One checker behind all three, so they never disagree |
+| Q989 | Enter while choosing a Chinese, Japanese or Korean word | Never sends the message |
+| Q990 | Ctrl+` and Ctrl+1 to 9 are awkward on many European keyboards | Matched by the key's position, not its letter |
+| Q991 | Claude's SDK brings its own 326 MB copy of Claude | Left out, because we use yours. An automatic check keeps it out |
+
+### Home, part by part
+
+| # | Topic | Decision |
+|---|---|---|
+| Q992 | From top to bottom | New-session box, Needs you, Finished, Working |
+| Q993 | A waiting row | Says what it wants, such as "Wants to run `pnpm install`" |
+| Q994 | Approving from Home | No, one click opens the session at the request |
+| Q995 | A finished row | Files changed, project checks result, and a Review button |
+| Q996 | "While you were away" | One line above the lists, opens into details |
+| Q997 | First day, no sessions yet | Only the new-session box and one line of help |
+| Q998 | Greetings, tips and charts | None |
+
+### Sidebar, part by part
+
+| # | Topic | Decision |
+|---|---|---|
+| Q999 | From top to bottom | New session, Search, Home, the session list, then Projects and Settings at the bottom |
+| Q1000 | Each group | Has a heading with its count and can be folded |
+| Q1001 | Row height | One line. Waiting sessions get a second line saying what they want |
+| Q1002 | The agent | Its name in small grey text, no logos |
+| Q1003 | Indented sessions | Folded by default once finished |
+| Q1004 | Seeing only one project | A picker above the list |
+| Q1005 | Width | Drag between 200 and 400 pixels, double-click to reset |
+| Q1006 | Right-click a session | Rename, Pin, Snooze, Tags, Fork, Hand over, Run again, Share, Archive, Delete |
+
+### Session top bar
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1007 | Left | Title, with project and branch in grey underneath |
+| Q1008 | Middle | The state in words with its icon and timer |
+| Q1009 | Right | Project checks result, "Open in", "Commit", and a "More" menu |
+| Q1010 | Goal line | Under the bar, one line, hidden when you scroll down |
+| Q1011 | Branch name | Click to copy |
+| Q1012 | Narrow window | Buttons move into "More", the state always stays |
+
+### Conversation, part by part
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1013 | Your messages | A light panel across the full width, no chat bubbles |
+| Q1014 | The agent's text | Plain, straight on the background |
+| Q1015 | Pictures of people or robots | None |
+| Q1016 | A step | Icon, verb, target and time, such as "Edited `src/api.ts` +12 −3" |
+| Q1017 | Opening a command step | Full command, folder, output, result, and who allowed it |
+| Q1018 | Opening an edit step | The change, right there in the conversation |
+| Q1019 | Failed steps | Red icon. Only the latest one opens by itself |
+| Q1020 | Thinking | "Thought for 12 seconds", click to read |
+| Q1021 | Helper agents | One line each, open to see their own steps |
+| Q1022 | Changes of mode, model or agent | A small grey line where it happened |
+| Q1023 | Time | On hover, with a divider for each new day |
+| Q1024 | Code blocks | Language name and Copy. Long ones fold after 30 lines |
+| Q1025 | Tables | Scroll sideways, with "Copy" for spreadsheets |
+| Q1026 | End of a turn | Summary line with Review, Commit and Undo this turn |
+| Q1027 | Scrolled up while text arrives | A "Latest" button with a count of new steps |
+| Q1028 | Errors from the vendor | Shown in plain words, with the original text one click away |
+
+### Message box, part by part
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1029 | Shape | Text on top, one row of controls below |
+| Q1030 | Left controls | Attach, saved prompts |
+| Q1031 | Right controls | Mode, model, thinking level, Send |
+| Q1032 | Text when empty | "Message Antigravity" |
+| Q1033 | Text while it works | "Redirect Antigravity, or Ctrl+Enter to queue" |
+| Q1034 | Send button while it works | Becomes Stop when the box is empty |
+| Q1035 | Attachments | Small labels with name and size. Click to preview, X to remove |
+| Q1036 | Files it accepts | Images and text for all agents, others where the agent supports them |
+| Q1037 | Large files | Over 10 MB, the agent gets the file's location instead of a copy |
+| Q1038 | Queued messages | A small list above the box, drag to reorder |
+| Q1039 | Drafts | One per session, kept after a restart |
+| Q1040 | Can't send now | The box stays usable, and the button says why, with a fix |
+| Q1041 | Full access | The box gets a red edge the whole time |
+
+### Approval, part by part
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1042 | Look | One card with an amber edge, directly above the message box |
+| Q1043 | Several waiting | "1 of 3" with arrows |
+| Q1044 | Risky command | A sentence saying what it could do, such as "Deletes files permanently" |
+| Q1045 | Allowing a wider pattern | An "Edit rule" link shows exactly what will match, with examples |
+| Q1046 | Don't allow | Opens a one-line note, and Enter skips it |
+| Q1047 | After answering | Shrinks to one line, such as "You allowed `pnpm test`, 14:02" |
+| Q1048 | A change over 50 lines | Opens in the Changes panel, with the buttons there too |
+| Q1049 | Request withdrawn by the agent | The card closes and leaves a grey line |
+
+### Changes, part by part
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1050 | Choose what to see | This turn, whole session, not committed yet, new since I looked |
+| Q1051 | Files | All in one scroll, with the file list beside it when there's room |
+| Q1052 | Each file heading | Tick box, name, lines added and removed, "Open", "Discard" |
+| Q1053 | Selecting lines | A small bar: Comment, Explain, Change, Discard |
+| Q1054 | Written comments | A bar at the bottom: "3 comments. Send to Antigravity" |
+| Q1055 | All files ticked | The bar says "All reviewed" and offers Commit |
+| Q1056 | Commit box | Closed until you click Commit, then opens at the bottom |
+| Q1057 | Nothing changed | "No changes yet" |
+| Q1058 | Agent still editing | The view updates, but never moves the line you're reading |
+
+### Pull request, part by part
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1059 | Before one exists | Title, description, target, draft switch, reviewers, Create |
+| Q1060 | No remote | Offers merging into your main branch instead |
+| Q1061 | GitHub checks | Failing first, then running, then passed in one folded line |
+| Q1062 | Comments | Grouped by file, with tick boxes and "Send 2 to Antigravity" |
+| Q1063 | Your own reply | You can write one in d7code |
+| Q1064 | Conflicts | "Fix conflicts" gives them to the agent |
+| Q1065 | Merge button | Remembers your last method per project |
+| Q1066 | After merging | "Merged. Archive this session?" |
+
+### Files and terminal, part by part
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1067 | File tree | Right-click for New, Rename, Delete, Copy path, Attach to message |
+| Q1068 | Opening a file | A tab in the right panel, with a dot when unsaved |
+| Q1069 | Saving | Ctrl+S. Closing an unsaved file asks |
+| Q1070 | Files outside the workspace | View only |
+| Q1071 | Terminal tab names | The running program, and you can rename them |
+| Q1072 | Closing a tab with something running | Asks first |
+| Q1073 | Finding text in the terminal | Ctrl+Shift+F while the terminal is selected |
+| Q1074 | Terminal colours | Follow the theme |
+| Q1075 | Terminal bell | A dot on the tab, no sound |
+
+### Command menu and search
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1076 | Ctrl+K finds | Actions, sessions, projects and settings by name |
+| Q1077 | Order | What you used recently first |
+| Q1078 | Going one step deeper | Actions that need a choice show it in the same menu |
+| Q1079 | Ctrl+Shift+F finds | Words inside conversations |
+| Q1080 | Search filters | Project, agent, state, tag and date |
+| Q1081 | A result | Opens the session at that exact line |
+
+### Projects, settings, skills and tools
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1082 | Project page tabs | Sessions, Ideas, Workspaces, Commands, Settings |
+| Q1083 | Final list of settings pages | General, Setup check, Agents, Projects, Skills, MCP servers, Prompts and presets, Approvals, Appearance, Keyboard, Notifications, Git, Terminal, Data, Updates, Experiments, About |
+| Q1084 | Saving settings | At once, no Save button |
+| Q1085 | A skill in the list | Name, source, which agents have it, on or off, "Update" when there is one |
+| Q1086 | Warning before installing a skill | "Agents follow skills, and some contain programs. Read the files first. d7code can't tell you if a skill is safe." |
+| Q1087 | Adding an MCP server | Name, command or address, variable names, agents, project or everywhere |
+| Q1088 | "Test" button for an MCP server | Starts it once and lists its tools |
+| Q1089 | Changes to an agent's own settings file | Shown before saving, and the old file is kept as a backup |
+
+### Dialogs and first start
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1090 | What gets a dialog | Only what you can't undo or shouldn't miss: deleting, force push, Full access, trusting a project, losing unsaved edits, and stopping something that's running |
+| Q1091 | Default button in a dialog | The safe one |
+| Q1092 | First window | "Which agents do you want to use?", with the three agents and their buttons |
+| Q1093 | After the first project | Straight to the new-session box, with the cursor in it |
+| Q1094 | After the first finished turn | One quiet line pointing to Review |
 
 ### Release
 
