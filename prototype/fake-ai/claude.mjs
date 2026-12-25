@@ -1,0 +1,12 @@
+import { start, seen } from './server.mjs'; import { query, forkSession, listSessions, getSessionMessages } from '@anthropic-ai/claude-agent-sdk'; import fs from 'node:fs'; import path from 'node:path';
+const srv = await start(); const home = process.env.HOME, cwd = path.join(home, 'project'); fs.mkdirSync(cwd, { recursive: true });
+const env = { HOME: home, PATH: process.env.PATH, ANTHROPIC_BASE_URL: `http://127.0.0.1:${srv.port}`, ANTHROPIC_API_KEY: 'fake-key', CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', NO_PROXY: '127.0.0.1' };
+const asked = [], hooks = []; let sid;
+const run = async (prompt, extra = {}, decide = 'allow') => { let out = ''; for await (const m of query({ prompt, options: { cwd, env, permissionMode: 'default', hooks: { PreToolUse: [{ hooks: [async (i) => { hooks.push(i.tool_name); return {}; }] }] }, canUseTool: async (tool, input) => { asked.push(`${tool}: ${input.command}`); return decide === 'allow' ? { behavior: 'allow', updatedInput: input } : { behavior: 'deny', message: 'No' }; }, ...extra } })) { sid = m.session_id ?? sid; if (m.type === 'result') out = `${m.subtype}: ${m.result}`; } return out; };
+console.log('refused  ->', await run('RUN_IT please', {}, 'deny'), '| file made:', fs.existsSync(cwd + '/proof.txt'));
+console.log('approved ->', await run('RUN_IT please'), '| file made:', fs.existsSync(cwd + '/proof.txt')); const first = sid;
+console.log('resumed  ->', await run('hello again', { resume: first }), '| same session:', sid === first);
+const msgs = await getSessionMessages(first, { dir: cwd }); const users = msgs.filter((m) => m.type === 'user');
+console.log('listed   ->', (await listSessions({ dir: cwd })).length, 'sessions,', msgs.length, 'messages');
+const f = await forkSession(first, { dir: cwd, upToMessageId: msgs[0].uuid }); console.log('forked   ->', (await getSessionMessages(f.sessionId, { dir: cwd })).length, 'message kept of', msgs.length);
+console.log('approval requests:', asked, '| hook saw:', hooks); console.log('server paths:', [...seen.paths]); srv.close(); process.exit(0);
