@@ -231,7 +231,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q64, Q65 | Data | Crash reports stay local. History is kept until deleted, with Markdown export |
 | Q66 | Testing | The real agents against a fake AI server, imitation agents for failures, and checks with real AI before releases ([ADR 10](adr/0010-real-agents-fake-ai.md)) |
 | Q67, Q68 | Access and language | WCAG AA. English only, ready for translation |
-| Q69 | Speed targets | Ready in 2 seconds, no typing lag with 10 sessions running, smooth at 10,000 messages |
+| Q69 | Speed targets | Ready in 1 second if opened recently and 2 after a restart (Q1099), no typing lag with 10 sessions running, smooth at 10,000 messages |
 | Q75 | Background process | Agents run in a separate background program that survives a crash or update of the window ([ADR 6](adr/0006-separate-background-process.md)). Prototype early |
 | Q78 | Ubuntu | Recommend the deb. The AppImage warns when its window protection is off |
 | Q79 | Package updates | Our own package source for deb and rpm. Arch uses its user repository. The AppImage updates itself |
@@ -250,14 +250,14 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q174 | `d7code://` links | Can fill in a message but never send or run anything |
 | Q175 | Third-party code | Few packages, locked versions, a week's wait on new releases |
 | Q177 | Agents changing | A nightly test against their newest versions |
-| Q178 | Slowdowns | Tests reject a change that makes the app over 10% slower |
+| Q178 | Slowdowns | Tests reject a change that makes the app over 10% slower, measured side by side with the old version on the same machine (Q1101) |
 | Q179, Q180 | Before each stable release | Orca screen reader check, and a test on every promised system |
 | Q186, Q188 | The engine | The background process is called the engine. One per user account, and nightly has its own |
 | Q187 | When the engine runs | Starts with the app. Stops 10 minutes after the last window, agent and terminal are gone |
 | Q189 | Engine after an update | Finishes what is running, then restarts as the new version |
 | Q190 | Engine crash | The window restarts it. Sessions show Needs you with Continue |
 | Q192, Q193 | Where data goes | Data, settings and logs each in their standard Linux folder. Large output and images are files beside the database |
-| Q194, Q195 | Backups | Daily, keeping seven. A damaged database is found at start, with an offer to restore |
+| Q194, Q195 | Backups | Daily, keeping seven. A quick check at every start and a full one weekly find a damaged database (Q1103), with an offer to restore |
 | Q196 | Moving to another computer | Export and import one file. No syncing |
 | Q246 | Oldest supported systems | Ubuntu 24.04, Debian 13, the two newest Fedora versions, current Arch |
 | Q247, Q248 | Download and hosting | Under 150 MB. The package source's host is chosen in stage 4, as cheap as possible |
@@ -286,7 +286,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 |---|---|---|
 | Q264 | What the engine runs on | The runtime inside Electron. Stage 0 tests it |
 | Q274 | Processes | One per session, so a crash affects only that session |
-| Q275 | Idle agents | Closed after 15 minutes and resumed on your next message |
+| Q275 | Idle agents | Closed after 3 minutes (Q1095) and woken when you start typing (Q1096) |
 | Q276 | Stopping one | Ask politely, wait 5 seconds, then force it and everything it started |
 | Q277 | No output for 10 minutes | Show "quiet for 10 minutes". Never stop it automatically |
 | Q278 | Finding your tools | Read your login shell's settings once at start, with a refresh button |
@@ -415,10 +415,10 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 |---|---|---|
 | Q362 | Memory | Under 500 MB for d7code itself with one session open, then at most 50 MB for each extra one. Agents not counted (Q978) |
 | Q363 | Idle processor use | Under 1% |
-| Q364 | Opening a session | Under 0.2 seconds |
+| Q364 | Opening a session | Under 0.1 seconds (Q1106) |
 | Q365 | Showing agent text | Within 0.1 seconds of receiving it |
 | Q366 | Search | Under 0.3 seconds across 10,000 sessions |
-| Q367 | A 5,000-line change | Opens in under 0.5 seconds |
+| Q367 | A 5,000-line change | First lines in 0.1 seconds, whatever the size (Q1111) |
 | Q368 | Reference computer | A 4-core laptop with 8 GB of memory |
 
 ### Testing
@@ -675,7 +675,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q496 | Stage 1 | Antigravity, one session at a time, engine, worktree, conversation, approvals, restore points, changes, commit |
 | Q497 | Stage 2 | Claude, Codex, parallel sessions, inbox, notifications, tray, setup scripts, forks, handover |
 | Q498 | Stage 3 | Line comments, pull requests, terminal, run buttons, editor, search |
-| Q499 | Stage 4 | All packages, every settings page, accessibility, speed targets, docs, website. Ends with 1.0 |
+| Q499 | Stage 4 | All packages, every settings page, accessibility, docs, website. Ends with 1.0 |
 | Q500 | Stage 5 | Voice, browser, scheduled tasks, racing agents, our own sandbox |
 | Q501 | Public downloads | From the end of stage 1, without announcing it |
 
@@ -909,7 +909,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q626 | Default model and thinking level | The agent's own default |
 | Q627 | Default mode | Ask |
 | Q628 | Agent location | Found automatically |
-| Q629 | Close idle agents after | 15 minutes |
+| Q629 | Close idle agents after | 3 minutes (Q1095) |
 | Q630 | Daily spending limit for API keys | Off |
 
 ### Settings and defaults: projects and approvals
@@ -919,7 +919,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q631 | Worktree folder | d7code's data folder |
 | Q632 | Branch prefix | `d7/` |
 | Q633 | New sessions work in | A new worktree |
-| Q634 | Fetch from the remote before starting | On |
+| Q634 | Fetch from the remote before starting | On, waiting 3 seconds at most (Q1102) |
 | Q635 | Largest new file kept in a restore point | 50 MB |
 | Q636 | Ports | 10 per workspace, starting at 41000 |
 | Q637 | Ask before reading secrets | On |
@@ -1066,10 +1066,10 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q723 | Text font | Inter |
 | Q724 | Code font | JetBrains Mono |
 | Q725 | Icons | Lucide |
-| Q726 | Light theme | Light grey panels, white for what you read, near-black text |
-| Q727 | Dark theme | Mid-dark grey, not black, with off-white text |
+| Q726 | Light theme | The owner's [theme](design/theme.md): white, near-black text, light grey sidebar |
+| Q727 | Dark theme | The owner's [theme](design/theme.md): near-black, off-white text, dark grey sidebar |
 | Q728 | Colour | Only for status, changes (added, removed) and warnings |
-| Q729 | Corners | 6 pixels |
+| Q729 | Corners | Square, as in the owner's [theme](design/theme.md) |
 | Q730 | Spacing | Steps of 4 pixels, with 32-pixel rows |
 | Q731 | Shadows | Only under menus and dialogs |
 | Q732 | Movement | Under 0.15 seconds, and only to show what changed |
@@ -1314,7 +1314,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q874 | You come back after a month | Offer to archive finished sessions older than 30 days |
 | Q875 | New computer | Import your file, install agents from the setup check, continue |
 | Q876 | Two projects with the same name | Show the parent folder too |
-| Q877 | A repo with 500,000 files | Works. File search and changes stay fast, extras like instant start turn off |
+| Q877 | A repo with 500,000 files | Works. File search and changes stay fast, and instant start stays on if the disk has room (Q1097) |
 | Q878 | You paste a password or key into a message | Warn before sending |
 | Q879 | You close the laptop mid-task | Agents continue after waking, or show Continue |
 | Q880 | The agent deleted something you needed | Every restore point can show and bring back single files |
@@ -1632,6 +1632,134 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q1092 | First window | "Which agents do you want to use?", with the three agents and their buttons |
 | Q1093 | After the first project | Straight to the new-session box, with the cursor in it |
 | Q1094 | After the first finished turn | One quiet line pointing to Review |
+
+### Speed: changes to earlier answers
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1095 | Idle agents close after 15 minutes (Q275, Q629) | After 3 minutes, because waking one took 0.2 to 0.4 seconds |
+| Q1096 | When a closed agent wakes | As soon as you start typing, so it's ready before you press Send |
+| Q1097 | Instant start turns off in huge projects (Q877) | Keep it on there if the disk has room. A new worktree took 10 to 18 seconds with 500,000 files, so that's where it helps most |
+| Q1098 | One process per session (Q274) | Keep it. Codex and Antigravity could share one and save memory, but then one crash hits every session, and sessions couldn't have their own ports and tool versions |
+| Q1099 | Ready in 2 seconds (Q69) | 1 second if opened recently, 2 seconds after a restart of the computer |
+| Q1100 | Speed targets are met in stage 4 (Q499) | Every stage has to meet its own targets before the next one starts |
+| Q1101 | Reject changes that make d7code 10% slower (Q178) | Compare the old and new version side by side on the same machine, several times. GitHub's machines vary too much for a fixed number |
+| Q1102 | Fetching from the remote before a session starts (Q634) | Wait 3 seconds at most, then start from what's on your computer and say so |
+| Q1103 | Finding a damaged database at start (Q194) | A quick check at start, the full check once a week while idle |
+
+### Speed: exact targets
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1104 | Pressing any button | Visible reaction within 0.05 seconds |
+| Q1105 | Typing | Each letter appears in the next picture the screen draws |
+| Q1106 | Switching to another session | 0.1 seconds |
+| Q1107 | Opening Ctrl+K, and each letter you type in it | 0.05 seconds |
+| Q1108 | Scrolling | As smooth as your screen allows, up to 144 pictures a second |
+| Q1109 | From Send to the agent having your message | 1 second in an existing session, 2 in a new one, in projects up to 50,000 files |
+| Q1110 | Restore point | 0.2 seconds up to 50,000 files, 1.5 seconds at 500,000 |
+| Q1111 | Opening the Changes panel | First lines in 0.1 seconds, whatever the size |
+| Q1112 | Closing or minimising | d7code draws nothing at all |
+
+### Speed: starting up
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1113 | What appears first | The window with your last screen, from saved data |
+| Q1114 | Checking agents | After the window is up, showing the last known result meanwhile |
+| Q1115 | Reading your shell's settings (Q278) | In the background, using last time's result. Gives up after 10 seconds and says so |
+| Q1116 | Diagrams, maths, editor and terminal | Loaded the first time you need them |
+| Q1117 | Code loaded at start | Under 500 KB, checked automatically |
+| Q1118 | Splash screen | None |
+| Q1119 | AppImage | Start time tested in stage 0. If it's much slower, we recommend the other packages |
+
+### Speed: conversations
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1120 | Text arriving | Only the unfinished paragraph or code block is redrawn, at most 20 times a second |
+| Q1121 | Sessions you're not looking at | Only their status updates, no text is drawn |
+| Q1122 | Kept ready in memory | The last 5 sessions you opened. The rest load from disk |
+| Q1123 | Code colours | Plain text first, colours follow a moment later |
+| Q1124 | A command that prints huge amounts | Keep the first 5 MB and the last 20 MB, and say what was cut |
+| Q1125 | Very long lines | Cut at 2,000 characters, with "Show all" |
+| Q1126 | Images | Small previews made once, full size on click |
+
+### Speed: changes and code
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1127 | When changes are worked out | After each turn, and once a second at most while the agent edits and the panel is open |
+| Q1128 | Already worked out | Remembered until the file changes |
+| Q1129 | Colouring big changes | Visible lines first, on two background threads |
+| Q1130 | Moved code and changes inside a line (Q785, Q786) | Added after the change is already on screen |
+| Q1131 | The change viewer | Keep `@pierre/diffs`. It showed 50,000 changed lines in under 0.1 seconds |
+
+### Speed: git and files
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1132 | Making worktrees | Several workers at once, which halved the time |
+| Q1133 | Several sessions starting together | Two worktrees at a time per project, the rest wait their turn |
+| Q1134 | Restore points | Each session keeps a private list of files, about 8 times faster in huge projects |
+| Q1135 | Copying dependency folders (Q209) | Instant copies on Btrfs and XFS, normal copies elsewhere |
+| Q1136 | Your git settings | Never changed. Speed options apply only to d7code's own commands |
+| Q1137 | Watching files | Only for sessions that are open or working |
+| Q1138 | Deleting worktrees | In the background, one at a time |
+
+### Speed: saving and searching
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1139 | Your messages and approvals | Saved immediately |
+| Q1140 | Steps and streaming text | Saved together, 20 times a second at most, always before they're shown |
+| Q1141 | Search while typing | Newest matches at once, best matches just after |
+| Q1142 | Backups, clean-up and compression | Only while idle and not on battery |
+| Q1143 | Database growth | Large output stays outside the database, so it stays small |
+
+### Speed: many agents at once
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1144 | Your desktop stays smooth | Agents and their commands get lower priority than your other programs |
+| Q1145 | Memory limit per session (Q165) | Half your memory by default, changeable |
+| Q1146 | Memory running low | Close idle agents first, then show which sessions use most and let you choose. Never kill a working one by itself |
+| Q1147 | Starting many at once | Four start together, the rest show "Working, waiting to start" |
+| Q1148 | Memory hint | "This computer has room for about 6 more agents", shown only when it gets tight |
+| Q1149 | Resources page | Memory, processor and disk for each session, with Stop buttons |
+| Q1150 | Heavy commands from several agents | An optional limit on how many project checks run together. Starts at 2 |
+
+### Speed: battery and graphics
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1151 | On battery | No instant-start rebuilding, backups or clean-up |
+| Q1152 | When nothing is happening | No timers and no redrawing, so your processor can sleep |
+| Q1153 | No working graphics card | d7code still runs, without animations |
+| Q1154 | Screens over 60 pictures a second | Used fully while scrolling, otherwise nothing is redrawn |
+
+### Speed: keeping it fast
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1155 | Speed tests | On every change: start, switch session, open changes, stream text, search |
+| Q1156 | Exact counts | Tests also count things that never vary, such as parts drawn and database reads |
+| Q1157 | Every night | Ten sessions streaming for 30 minutes, checking that memory doesn't keep growing |
+| Q1158 | Test data | A generator for 10,000 sessions and for projects with 50,000 and 500,000 files |
+| Q1159 | Weak computer | Tests also run with the processor slowed down 4 times |
+| Q1160 | Slow moments on your computer | Written to the local log with what caused them, never sent anywhere |
+| Q1161 | `d7code doctor --speed` | Measures start, disk, git and agents on your computer, and names the slowest part |
+| Q1162 | A release that misses a target | Isn't released, unless the notes say so and why |
+| Q1163 | Added to stage 0 | Start time from the AppImage, ten sessions streaming, and scrolling on your own KDE, GNOME and Hyprland |
+
+### Speed: what we won't trade for it
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1164 | Saving, restore points and approvals | Never skipped or delayed to be faster |
+| Q1165 | Agents' own speed | The AI's thinking time isn't ours. d7code shows it separately from its own time |
+| Q1166 | Rewriting in another language | No. Every part of Electron I tested was fast enough |
+| Q1167 | A "fast mode" switch | No. Fast is the only mode |
 
 ### Release
 
