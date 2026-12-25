@@ -1100,6 +1100,167 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q747 | Reinstalling after "Delete all data" | Starts completely fresh |
 | Q748 | Two people sharing one computer | Each has their own engine and data |
 
+### Big ideas
+
+| # | Topic | Decision |
+|---|---|---|
+| Q749 | "Why is this line here?" | Click a changed line to see the message and step that caused it. Stage 3 |
+| Q750 | Ideas list | Each project has a list of things to do later. One click turns an idea into a session. Stage 2 |
+| Q751 | "While you were away" | Home shows what each session did since the last visit, built from saved events. Stage 2 |
+| Q752 | Instant start | One worktree per project is kept ready, so sessions start at once. Can be turned off. Stage 4 |
+| Q753 | Finish checks | Chosen commands must pass. Sessions show "Done, checks passed" or "Done, 2 checks failed". Stage 3 |
+| Q754 | Side questions | Ask something while the agent works. A temporary read-only copy answers. Stage 3 |
+| Q755 | Replay | Step through a finished session move by move. Stage 5 |
+| Q756 | Theme files | One text file sets every colour and updates live. Stage 4 |
+
+Every other feature from round eleven goes into the stage where its area is built. Stage 1 stays as small as it is.
+
+### Keeping track of many agents
+
+| # | Topic | Decision |
+|---|---|---|
+| Q757 | Side-by-side view | Up to four sessions live in one window |
+| Q758 | Stuck agents | Same command failing three times marks the session "Going in circles" and suggests stopping |
+| Q759 | Goal line | One sentence at the top of each session, from your first message, editable |
+| Q760 | Snooze | Hide a waiting session for an hour or until tomorrow |
+| Q761 | Mark as unread | Yes |
+| Q762 | Tags | Yes, your own words, usable in search |
+| Q763 | Private notes | A note per session that the agent never sees |
+| Q764 | Activity page | Everything all agents did today, in order |
+| Q765 | Live timer | "Running tests, 34 seconds" next to the status |
+| Q766 | Guessing how long is left | No, it would be wrong too often |
+| Q767 | Combining two sessions | "Bring in another session's work" merges its branch into this one |
+| Q768 | Run again | Same message in a fresh session |
+
+### Writing to agents
+
+| # | Topic | Decision |
+|---|---|---|
+| Q769 | Saved prompts with blanks | Yes, such as "Write tests for {file}" |
+| Q770 | Quick reply buttons | "Continue", "Run the tests", "Explain", and you can change them |
+| Q771 | Screenshot button | Pick a part of the screen and attach it |
+| Q772 | Drawing on images | Arrows, boxes and text before you send |
+| Q773 | "Fix this" on a failed terminal command | Sends the command and its output to the agent |
+| Q774 | `@` also finds | Commits, branches and changes |
+| Q775 | "Improve my prompt" button | No. It would spend your allowance on guesswork |
+| Q776 | Vim keys | Optional, in the message box and the editor |
+
+### Planning bigger work
+
+| # | Topic | Decision |
+|---|---|---|
+| Q777 | Turning a plan into sessions | One button starts a session per step |
+| Q778 | "Start after" | A session can wait for another to finish |
+| Q779 | Starting several ideas at once | Select them and press Start |
+| Q780 | Reordering ideas | Drag, or Alt+Up and Alt+Down |
+| Q781 | Ideas from GitHub | Pull in issues assigned to you |
+
+### Reviewing better
+
+| # | Topic | Decision |
+|---|---|---|
+| Q782 | "Only what's new since I last looked" | Yes, one click |
+| Q783 | Ask about selected lines | "Explain" and "Change this", right on the code |
+| Q784 | Files grouped as | Code, tests, settings, generated |
+| Q785 | Moved code | Marked as moved, not as removed and added |
+| Q786 | Changes inside a line | The exact words are highlighted |
+| Q787 | Undoing one turn but keeping later ones | Yes, with a warning if they overlap |
+| Q788 | Test results | Shown beside the changes when you've run them |
+| Q789 | Copy as patch | Yes |
+| Q790 | Colours for colour-blind people | Blue and orange option, and always + and − signs |
+
+### Project features
+
+| # | Topic | Decision |
+|---|---|---|
+| Q791 | Open workspace in | Your editor, terminal or file manager |
+| Q792 | History | A simple list of the branch's commits, no graph |
+| Q793 | Tests after every turn | Optional per project, off by default |
+| Q794 | Missing tools | Check before the first session, such as "This project needs Node 26" |
+| Q795 | Old branches and worktrees | One cleanup page for both |
+| Q796 | Stash tools | No, your terminal does that well |
+
+### Agent features
+
+| # | Topic | Decision |
+|---|---|---|
+| Q797 | Presets | Named sets of agent, model, mode and extra instructions, such as "Careful reviewer" |
+| Q798 | Instruction files (`AGENTS.md`, `CLAUDE.md`) | View and edit them, and see which agent reads which |
+| Q799 | What the agent has loaded | Click the memory ring to see its files and instructions |
+| Q800 | Allowance runs out | One click hands the work to another agent |
+| Q801 | Statistics | Sessions, time, cost and accepted changes per agent, kept on your computer |
+| Q802 | Choosing the agent for you | No, you pick |
+| Q803 | Models running on your own computer | Shown when an agent is already set up for them |
+| Q804 | Adding an MCP server to all agents at once | After 1.0 |
+
+### Automation
+
+| # | Topic | Decision |
+|---|---|---|
+| Q805 | Your own scripts on events | Run a command when a session needs you, finishes or fails |
+| Q806 | GitHub checks finish | Notify you |
+| Q807 | Starting sessions from outside events | No. Your scripts can use `d7code new` |
+| Q808 | Phone notifications | After 1.0, through ntfy, which is open source |
+| Q809 | Letting other programs control d7code | After 1.0 |
+
+### Made for Linux
+
+| # | Topic | Decision |
+|---|---|---|
+| Q810 | Waybar and other bars | `d7code status --json --follow` streams the counts, with a ready example |
+| Q811 | Hyprland | Example window rules in the docs |
+| Q812 | KDE and GNOME search | Find sessions from the desktop's own search, after 1.0 |
+| Q813 | Desktop accent colour | Not used, because colour means status here |
+| Q814 | See-through windows | No setting. Your window manager can do it |
+| Q815 | Dragging files out | Into your file manager or browser |
+| Q816 | Nightly's icon | A different colour, so you can't mix them up |
+
+### Design: window
+
+| # | Topic | Decision |
+|---|---|---|
+| Q817 | Reading width | Text never wider than about 80 characters |
+| Q818 | Focus mode | F11 hides everything but the conversation |
+| Q819 | Collapsed sidebar | A thin strip of status icons |
+| Q820 | Your message while scrolling | Sticks to the top of its turn |
+| Q821 | Scrollbar marks | Show your messages, errors and approvals |
+| Q822 | File names | Hover for a quick look at the file |
+| Q823 | Tooltips | Always include the shortcut |
+| Q824 | Undo after an action | "Archived. Undo", for 10 seconds |
+| Q825 | Hints for new users | One quiet line in empty places, never pop-ups |
+| Q826 | Window size | Remembered. Position too, where the desktop allows |
+
+### Design: feel
+
+| # | Topic | Decision |
+|---|---|---|
+| Q827 | Clicks | React at once, even if the work takes longer |
+| Q828 | Working | The only thing that moves by itself is a small ring |
+| Q829 | Finishing | A quiet change of icon, no celebration |
+| Q830 | Long lists | Never jump while you're reading |
+| Q831 | Text selection | Works everywhere, across messages |
+| Q832 | Right-click | Always offers something useful |
+| Q833 | Every button | Has a word, unless its icon is one everyone knows |
+| Q834 | Numbers | Line up in columns |
+
+### Sharing and keeping
+
+| # | Topic | Decision |
+|---|---|---|
+| Q835 | Share a session | One HTML file anyone can open, with keys hidden |
+| Q836 | Backup folder | You can choose one, such as a synced folder |
+| Q837 | Prompts, presets and themes | Plain files you can copy between computers |
+| Q838 | Importing from T3 Code or Conductor | No |
+
+### Left out on purpose
+
+| # | Topic | Decision |
+|---|---|---|
+| Q839 | Team features, comments, shared sessions | No, it's a personal tool |
+| Q840 | Built-in chat without a project | No |
+| Q841 | A plugin store | No |
+| Q842 | Achievements and streaks | No |
+
 ### Release
 
 | # | Topic | Decision |
