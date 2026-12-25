@@ -22,7 +22,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q81 | Finishing without GitHub | Merge into the main branch locally, as an equal option to a pull request |
 | Q82 | Claude SDK license | Accept shipping Anthropic's proprietary SDK inside an MIT app. Say so in the README and include it in the letter to Anthropic |
 | Q83 | When it is 1.0 | Stages 1 to 4 done, no known bug that can lose work, and a month of daily use by the owner |
-| Q84 | Donations | GitHub Sponsors, nothing locked behind them |
+| Q84, Q263 | Donations | GitHub Sponsors, nothing locked behind them, but not before OpenAI confirms it doesn't make d7code commercial |
 | Q85 | Website | One page plus the docs at the first public build. The owner chooses and buys the domain |
 
 ### Agents
@@ -53,6 +53,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q223, Q224 | Handover | The outgoing agent writes the summary. If it can't, d7code builds one from the to-do list, changes and last messages. Work continues in the same workspace and branch, with the sessions linked |
 | Q225 | Drafting commit messages | Only when the commit box is opened |
 | Q226 | Environment values per project | Yes, for anything that isn't secret |
+| Q262 | Codex sign-in | The normal Codex login. Ask OpenAI in writing whether that is fine for a new app, and add "Sign in with ChatGPT" only if they require it ([ADR 9](adr/0009-codex-login.md)) |
 
 ### Projects and worktrees
 
@@ -264,6 +265,188 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q256 | Size of a build ticket | Fits one agent session, with a test that proves it works |
 | Q257 | Instructions for agents building d7code | `AGENTS.md`, with `CLAUDE.md` pointing to it |
 | Q258, Q259 | Code changes | Through pull requests with passing checks, even the owner's. Every bug fix gets a test. No coverage target |
+
+### Window and engine
+
+| # | Topic | Decision |
+|---|---|---|
+| Q265 | Connection | A local socket only your user account can open |
+| Q266 | Message format | JSON, defined once and checked on arrival by both sides |
+| Q267 | A window reconnects | Every event is numbered, so it asks only for what it missed |
+| Q268 | Several windows open | All show the same state. An approval can be answered only once |
+| Q269 | Streaming text | Sent in small batches, not word by word |
+| Q270 | A slow or frozen window | The engine never waits for it |
+| Q271 | Versions don't match | The window explains and offers to restart the engine |
+| Q272 | `d7code` command | Open a project, start a session, list sessions, print status as JSON |
+| Q273 | Approving from the command line | Not possible, so scripts can't approve things |
+
+### Running agents
+
+| # | Topic | Decision |
+|---|---|---|
+| Q264 | What the engine runs on | The runtime inside Electron. Stage 0 tests it |
+| Q274 | Processes | One per session, so a crash affects only that session |
+| Q275 | Idle agents | Closed after 15 minutes and resumed on your next message |
+| Q276 | Stopping one | Ask politely, wait 5 seconds, then force it and everything it started |
+| Q277 | No output for 10 minutes | Show "quiet for 10 minutes". Never stop it automatically |
+| Q278 | Finding your tools | Read your login shell's settings once at start, with a refresh button |
+| Q279 | Environment | Same as in your terminal |
+| Q280 | After the computer sleeps | Check every agent and reconnect |
+| Q281 | Proxy settings | Taken from your system |
+| Q282 | Running as root | d7code refuses to start |
+
+### Common format for all agents
+
+| # | Topic | Decision |
+|---|---|---|
+| Q283 | Parts of a turn | Message, thinking, step, command, file change, question, approval, plan, to-do list, notice, helper agent |
+| Q284 | Differences between agents | Each reports what it can do. The interface never checks an agent's name |
+| Q285 | Adding a fourth agent | One new package plus recordings, with no interface changes |
+| Q286 | Which files changed | Git decides, not the agent's own claim |
+| Q287 | Ask mode for Codex | Read-only sandbox, asking before anything else |
+| Q288 | Accept edits for Codex | Can write inside the workspace, asks for the rest |
+| Q289 | Reading `.env` with Claude | d7code adds its own check, because Claude doesn't ask before reading project files |
+| Q290 | Antigravity's protocol version | Version 1 now, version 2 once Google ships it |
+| Q291 | Hidden instructions to agents | None. Anything d7code adds is shown in settings |
+| Q292 | Extra tools given to agents | None before stage 5 |
+| Q293 | How we identify ourselves | As "d7code" to every agent |
+| Q294 | The agent's own data sharing | Your existing choice stays untouched |
+
+### Saved data
+
+| # | Topic | Decision |
+|---|---|---|
+| Q295 | Main records | Projects, workspaces, sessions, turns, events, approvals, restore points |
+| Q296 | Source of truth | The list of events. Everything else can be rebuilt from it ([ADR 8](adr/0008-events-are-the-record.md)) |
+| Q297 | Search covers | Titles, messages, commands and file names, not command output |
+| Q298 | Old output | Compressed after 30 days |
+| Q299 | Size | Warn at 5 GB, never delete automatically |
+| Q300 | Encryption | None of our own. Files are readable only by you |
+| Q301 | Secrets | d7code stores none |
+| Q302 | Broken settings file | Keep the last good settings and show the faulty line |
+| Q303 | Upgrading | Works from any older version directly |
+| Q304 | Opening newer data in an older version | Refuse, and point to the right backup |
+| Q305 | Export format | A zip of JSON and Markdown, documented |
+| Q306 | Deleting a session | Ask whether to delete the agent's own copy too |
+| Q307 | Terminal sessions | Listed at once, copied in only when opened |
+
+### Git details
+
+| # | Topic | Decision |
+|---|---|---|
+| Q308 | Git itself | Your installed `git`, version 2.43 or newer |
+| Q309 | Making a restore point | Never touches your staged files, stash or branches |
+| Q310 | Pushing restore points | Never happens |
+| Q311 | Untracked files over 50 MB | Skipped, and it says so |
+| Q312 | Slow restore points | Over 5 seconds, warn and offer to exclude large folders |
+| Q313 | Git is busy or locked | Retry for 10 seconds, then explain |
+| Q314 | Update button | Merge by default, rebase as an option |
+| Q315 | Merging locally | One combined commit by default, with the other methods offered |
+| Q316 | Merged branches | Offer to delete them |
+| Q317 | Binary files | Shown as "binary file changed", with a preview for images |
+| Q318 | A file that looks like a key | Warn before committing it |
+
+### Terminal and file details
+
+| # | Topic | Decision |
+|---|---|---|
+| Q319 | Terminal parts | xterm.js and node-pty, the widely used ones |
+| Q320 | Terminal history | 10,000 lines |
+| Q321 | After an engine restart | Output is kept, the program isn't, and it says "ended" |
+| Q322 | Pasting several lines | Ask first |
+| Q323 | Links and file paths | Clickable |
+| Q324 | Ports | Ten per workspace, given to your scripts as `D7_PORT` |
+| Q325 | Too many files to watch | Check on demand instead, and show how to raise the Linux limit |
+| Q326 | Editor part | CodeMirror |
+| Q327 | Large files | Editable up to 5 MB, view-only above that |
+| Q328 | "Open in my editor" | Finds installed editors, or uses your `$EDITOR` |
+| Q329 | Middle-click paste | Works as Linux users expect |
+
+### Interface rules
+
+| # | Topic | Decision |
+|---|---|---|
+| Q330 | Styling | Our own CSS on top of a proven accessible component library |
+| Q331 | Long conversations | Only the visible part is drawn |
+| Q332 | Icons | One open-source set, bundled |
+| Q333 | Zoom | 80% to 200% |
+| Q334 | Dates and numbers | Follow your system |
+| Q335 | Error messages | What happened, why, and what to do, with a "copy details" button |
+| Q336 | Destructive actions | Undo where possible, otherwise a warning naming what is lost |
+| Q337 | Loading | Show saved data at once, never a blank screen |
+| Q338 | Empty screens | Say what to do next |
+| Q339 | Right-click menus | The same actions as Ctrl+K |
+| Q340 | Bare window managers | Work without missing desktop features, and say once what's missing |
+
+### When things go wrong
+
+| # | Topic | Decision |
+|---|---|---|
+| Q341 | Disk full | Pause agents before anything is lost, and say what to free up |
+| Q342 | Worktree deleted outside d7code | Rebuild it from its branch and last restore point |
+| Q343 | Branch renamed or deleted outside | Notice and ask |
+| Q344 | Project's drive disconnected | Pause its sessions |
+| Q345 | Agent uninstalled | Needs you, with the install command |
+| Q346 | Sign-in expires midway | Pause, show the command, then continue |
+| Q347 | The agent lost its own history | Start a new one from d7code's copy |
+| Q348 | Same data opened twice | The second copy refuses |
+| Q349 | Killed for using too much memory | Failed, with that reason |
+| Q350 | A command waits for a password | Say so and offer to run it in the terminal |
+
+### Security
+
+| # | Topic | Decision |
+|---|---|---|
+| Q351 | Threat list | Written into the repo before stage 2 |
+| Q352 | Web or repo text that tricks an agent | Can't be fully prevented. Approvals are the defence, with a warning in Auto and Full access |
+| Q353 | Other programs on your computer | Yours are trusted. Other users' are locked out |
+| Q354 | Hidden characters in a command | Made visible in the approval |
+| Q355 | Long commands | Never shortened in an approval |
+| Q356 | Terminal tricks in agent output | Removed before showing |
+| Q357 | Links | Only web links open, with the full address shown first |
+| Q358 | Tampered updates | Signature checked before installing |
+| Q359 | Packages that run code when installed | Blocked unless approved |
+| Q360 | Electron security fixes | Released within a week |
+| Q361 | Security reports | Acknowledged within 7 days |
+
+### Speed
+
+| # | Topic | Decision |
+|---|---|---|
+| Q362 | Memory | Under 500 MB for d7code itself, agents not counted |
+| Q363 | Idle processor use | Under 1% |
+| Q364 | Opening a session | Under 0.2 seconds |
+| Q365 | Showing agent text | Within 0.1 seconds of receiving it |
+| Q366 | Search | Under 0.3 seconds across 10,000 sessions |
+| Q367 | A 5,000-line change | Opens in under 0.5 seconds |
+| Q368 | Reference computer | A 4-core laptop with 8 GB of memory |
+
+### Testing
+
+| # | Topic | Decision |
+|---|---|---|
+| Q369 | Tools | Vitest for code, Playwright for the whole app |
+| Q370 | Recorder | Built in stage 0, and removes personal details |
+| Q371 | Crash tests | Kill the engine at random moments and check nothing saved is lost |
+| Q372 | Failure cases | Every one listed above gets a fake-agent test |
+| Q373 | Desktops | Nightly on GNOME and KDE, all of them before a stable release |
+| Q374 | Time limit | Checks on a change finish within 10 minutes |
+| Q375 | Unreliable tests | Fixed or removed within a week |
+| Q376 | Real agents | A 20-step checklist by hand, on all three, before each stable release |
+
+### Working on the code
+
+| # | Topic | Decision |
+|---|---|---|
+| Q377 | Packages in the repo | App, engine, interface, protocol, git, command line, and one per agent |
+| Q378 | Package manager | pnpm |
+| Q379 | Automatic checks | Types, style, tests and licenses on every change |
+| Q380 | Build tickets | GitHub Issues once building starts |
+| Q381 | Main branch | Always releasable |
+| Q382 | Review | A second AI agent reviews each change before you do |
+| Q383 | Docs | Updated in the same change as the feature |
+| Q384 | When the plan changes | Edit the plan in the same change, with a decision record if it's a big one |
+| Q385 | Dates | None promised. We work stage by stage |
 
 ### Release
 
