@@ -1681,6 +1681,7 @@ Checked 25 December 2026.
 
 - **Memory, measured** on Electron 45.8.2 in a test container without a graphics card: an empty window uses about 275 MB in total, and each empty session process adds about 23 MB. That is before any d7code code.
 - **Download size**: Electron alone is a 124 MB download. The Claude SDK also offers its own 326 MB copy of Claude (unpacked), which d7code doesn't need because it uses the installed one.
+- **Speed, measured** for agents, git, saved data and the interface: see [performance research](research/performance.md).
 
 ## Areas to close
 
