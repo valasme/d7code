@@ -39,7 +39,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q27 | Claude subscriptions | Ask Anthropic in writing before public release |
 | Q89 | Finding agents | Look where the terminal looks and in the usual install folders, or set by hand |
 | Q90 | Not signed in | Greyed out, with a "Sign in" button that opens the agent's own sign-in in a terminal (Q843) |
-| Q91 | Updating agents | Never done by d7code. Running sessions finish on the old version |
+| Q91 | Updating agents | Only when the user clicks Update (Q849), never by itself. Running sessions finish on the old version |
 | Q92 | API keys | Read by the agent from the user's system, never saved by d7code |
 | Q93 | Agent crashes | Restart and resume once, then Failed with the log |
 | Q94 | Usage limit reached | Show the reset time and offer to continue then. Never switch accounts |
@@ -386,7 +386,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q342 | Worktree deleted outside d7code | Rebuild it from its branch and last restore point |
 | Q343 | Branch renamed or deleted outside | Notice and ask |
 | Q344 | Project's drive disconnected | Pause its sessions |
-| Q345 | Agent uninstalled | Needs you, with the install command |
+| Q345 | Agent uninstalled | Needs you, with an Install button (Q843) |
 | Q346 | Sign-in expires midway | Pause, show the command, then continue |
 | Q347 | The agent lost its own history | Start a new one from d7code's copy |
 | Q348 | Same data opened twice | The second copy refuses |
@@ -464,7 +464,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | # | Topic | Decision |
 |---|---|---|
 | Q392 | First screen | The three agents, each marked ready, not signed in or not installed |
-| Q393 | No agent ready | Show the commands to fix it, and check again by itself |
+| Q393 | No agent ready | Show Install and Sign in buttons (Q843), and check again by itself |
 | Q394 | Second screen | Add a project |
 | Q395 | Skipping | Every step can be skipped |
 | Q396 | Example project | None |
@@ -1049,7 +1049,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | # | Topic | Decision |
 |---|---|---|
 | Q713 | Notifications | "Retry failed webhooks needs you", "is done", "stopped with an error" |
-| Q714 | Not signed in | "Antigravity isn't signed in. Run `agy` in a terminal, then come back." |
+| Q714 | Not signed in | "Antigravity isn't signed in.", with a Sign in button (Q843) |
 | Q715 | Allowance used up | "Antigravity's allowance is used up. It resets Monday at 09:00." |
 | Q716 | Trusting a project | "Agents in this project can run the commands below. Do you trust it?" |
 | Q717 | Turning on Full access | "This agent will run anything without asking. It can change or delete any file you can." |
@@ -1489,6 +1489,9 @@ Checked 25 December 2026.
 - **Codex sign-in, unresolved**: OpenAI says local or open-source apps that already use the Codex login through app-server may continue, but recommends its newer "Sign in with ChatGPT", where the app itself holds the user's token. The Codex login "has never been permitted for commercial or hosted services". ([Docs](https://developers.openai.com/codex/app-server))
 - **Going back with the agent's memory** is documented for all three: each can fork a saved conversation from an earlier point.
 - **Claude doesn't ask before reading files inside the project**. Checking those reads needs a separate hook. ([Docs](https://code.claude.com/docs/en/agent-sdk/permissions))
+
+- **Memory, measured** on Electron 45.8.2 in a test container without a graphics card: an empty window uses about 275 MB in total, and each empty session process adds about 23 MB. That is before any d7code code.
+- **Download size**: Electron alone is a 124 MB download. The Claude SDK also offers its own 326 MB copy of Claude (unpacked), which d7code doesn't need because it uses the installed one.
 
 ## Areas to close
 
