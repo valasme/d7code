@@ -306,6 +306,9 @@ Checked 25 December 2026.
 - **deb, rpm and pacman updates** started by the app ask for the administrator password. AppImage updates don't. ([Docs](https://github.com/electron-userland/electron-builder/blob/master/website/docs/features/auto-update.md))
 - **SQLite is built into Electron**: tested on Electron 45.8.2, including full-text search.
 - **Claude Agent SDK license**: proprietary, all rights reserved.
+- **Codex sign-in, unresolved**: OpenAI says local or open-source apps that already use the Codex login through app-server may continue, but recommends its newer "Sign in with ChatGPT", where the app itself holds the user's token. The Codex login "has never been permitted for commercial or hosted services". ([Docs](https://developers.openai.com/codex/app-server))
+- **Going back with the agent's memory** is documented for all three: each can fork a saved conversation from an earlier point.
+- **Claude doesn't ask before reading files inside the project**. Checking those reads needs a separate hook. ([Docs](https://code.claude.com/docs/en/agent-sdk/permissions))
 
 ## Areas to close
 
