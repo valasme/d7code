@@ -39,3 +39,11 @@ _Avoid_: Branch (that is a git branch), clone
 **Handover**:
 Passing a session's work to a different agent, with a summary the user can edit.
 _Avoid_: Transfer, delegation
+
+**Turn**:
+One user message plus everything the agent does until it stops.
+_Avoid_: Round, step, exchange
+
+**Engine**:
+The part of d7code that runs in the background and owns agents, terminals and saved data. Windows only show what it holds.
+_Avoid_: Server, daemon, backend

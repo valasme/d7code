@@ -16,7 +16,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q6, Q7 | Planning | The full product, built in stages. The plan lives in this public repo |
 | Q11, Q19 | Priorities when goals clash | Never lose work, then speed, then feeling at home on Linux, then more features |
 | Q17 | Business model | Free, MIT license, no account, no usage tracking |
-| Q18, Q33 | Words | Agent, Project, Session, Workspace, as defined in the [glossary](../GLOSSARY.md) |
+| Q18, Q33, Q197 | Words | Agent, Project, Session, Workspace, Turn, as defined in the [glossary](../GLOSSARY.md) |
 | Q20 | Name | Keep d7code for now. Trademark check before the first public release |
 | Q21 | Never | Be its own AI agent, require an account, resell AI usage, or host users' code. Remote machines and phones are "maybe later" |
 | Q81 | Finishing without GitHub | Merge into the main branch locally, as an equal option to a pull request |
@@ -47,6 +47,12 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q96 | Helpers an agent starts | Shown under its step with live status |
 | Q97 | MCP servers | Listed per agent, not edited |
 | Q98 | Memory compaction | Marked in the conversation, with a manual button where supported |
+| Q220 | Unrecognised messages after an update | Shown as a plain step, never a crash |
+| Q221 | Supported versions | Each release lists the versions it was tested with |
+| Q222 | Several accounts for one agent | Not before 1.0 |
+| Q223, Q224 | Handover | The outgoing agent writes the summary. If it can't, d7code builds one from the to-do list, changes and last messages. Work continues in the same workspace and branch, with the sessions linked |
+| Q225 | Drafting commit messages | Only when the commit box is opened |
+| Q226 | Environment values per project | Yes, for anything that isn't secret |
 
 ### Projects and worktrees
 
@@ -69,6 +75,15 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q104 | Removing a project | Never touches the repo. Offers to clear its worktrees |
 | Q105 | Disk space | A page with worktree sizes and cleanup |
 | Q106 | Working in the project folder | One session at a time, with a warning on the second |
+| Q202 | Uncommitted work when a session starts | Start clean, say so, and offer one button to bring it along |
+| Q203 | Branch name taken | Add a number |
+| Q204 | No internet | Start from the local copy of the default branch |
+| Q205 | Default branch moves ahead | Show how far behind, with an Update button |
+| Q206, Q207 | Setup script fails or hangs | On failure, show the log with Run again or Start anyway. After 10 minutes, ask the user |
+| Q208 | Message sent during setup | The agent waits for setup to finish |
+| Q209 | Large dependency folders | Can be copied instead of reinstalled |
+| Q210 | What `d7code.json` holds | Setup script, files to copy, run commands, base branch, starting folder |
+| Q211 | `d7code.json` changes | The user is asked to trust it again |
 
 ### Sessions and attention
 
@@ -92,6 +107,9 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q113 | Unarchiving | Rebuilds the worktree from its branch |
 | Q114 | Deleting | Separate from archiving, and shows what will be lost |
 | Q115 | Saved prompts | Per project or for all |
+| Q191 | When things are saved | Every message and step is written to disk before it is shown |
+| Q236, Q237 | Sound and do not disturb | One quiet sound, off by default. Follows the desktop's do-not-disturb setting |
+| Q238 | Several sessions finish together | One notification |
 
 ### Approvals and safety
 
@@ -109,6 +127,14 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q129 | Saved approvals | A settings page to see and remove them |
 | Q130 | Record | Each session lists commands run and who allowed them |
 | Q131 | Keys and passwords | Known patterns are masked in exports and logs |
+| Q212 | What "allow in this project" matches | That exact command. Can be widened to a pattern like `pnpm test *` |
+| Q213 | Joined commands (`a && b`) | Every part must be allowed |
+| Q214 | Several requests at once | Oldest first, with no "allow all" |
+| Q215 | Writing outside the workspace | Always asks, except in Full access |
+| Q216 | Reading secrets such as `.env` | Asks, wherever the agent lets us step in |
+| Q217 | Changing mode midway | Applies from the next action |
+| Q218 | The agent's own permission rules | Still apply. d7code never edits them |
+| Q219 | Approving by keyboard | Ctrl+J selects the next waiting request, then A or D |
 
 ### Conversation, review and git
 
@@ -146,6 +172,17 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q144 | After merging | Offer to archive the session |
 | Q145 | GitHub issues | A session can start from one |
 | Q146 | Other hosts | GitLab next. Others open in the browser |
+| Q198 | What a restore point covers | Every file git doesn't ignore, including new ones ([ADR 7](adr/0007-own-restore-points.md)) |
+| Q199 | Going back by mistake | The current state is saved first, so it can be undone |
+| Q200 | The agent's memory when going back | Goes back too, by forking its conversation at that point |
+| Q201 | The user's edits when going back | Listed first, because they would be reverted too |
+| Q239 | What gets committed | Everything by default, or chosen files and blocks |
+| Q240 | An agent commits by itself | Treated like any other command, and shown in the session |
+| Q241 | Pull request comments | The user picks which ones the agent sees. It never replies by itself |
+| Q242 | Failing checks | Fixed only when the user clicks |
+| Q243 | `gh` not installed | Commit and push still work. The pull request opens in the browser |
+| Q244 | Committing to the default branch | Warn first |
+| Q245 | Refreshing pull request status | Every minute while on screen |
 
 ### Files, window and look
 
@@ -171,6 +208,15 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q158 | Status display | Icon and word as well as colour |
 | Q159 | System-wide shortcut | Where the desktop allows, otherwise `d7code --toggle` |
 | Q160 | Settings | A page and a text file. The user's own override the project's |
+| Q227 | Where approvals appear | Pinned above the message box, always visible |
+| Q228 | Status colours | Amber Needs you, blue Working, green Done, red Failed and Full access |
+| Q229 | Size | One compact layout with a text size setting |
+| Q230 | Fonts | One for text and one for code, both included. The code font can be changed |
+| Q231 | Sidebar grouping | By state, with a switch to group by project |
+| Q232 | Returning to a session | A line marks what is new since the last look |
+| Q233 | Panels | Remember their size and whether they were open |
+| Q234 | Main shortcuts | Ctrl+K menu, Ctrl+N new, Ctrl+J next waiting, Ctrl+F find, Ctrl+\` terminal, Ctrl+, settings |
+| Q235 | Keys inside the terminal | Normal keys go to the shell. d7code uses Ctrl+Shift there |
 
 ### Linux, building and quality
 
@@ -205,6 +251,19 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q177 | Agents changing | A nightly test against their newest versions |
 | Q178 | Slowdowns | Tests reject a change that makes the app over 10% slower |
 | Q179, Q180 | Before each stable release | Orca screen reader check, and a test on every promised system |
+| Q186, Q188 | The engine | The background process is called the engine. One per user account, and nightly has its own |
+| Q187 | When the engine runs | Starts with the app. Stops 10 minutes after the last window, agent and terminal are gone |
+| Q189 | Engine after an update | Finishes what is running, then restarts as the new version |
+| Q190 | Engine crash | The window restarts it. Sessions show Needs you with Continue |
+| Q192, Q193 | Where data goes | Data, settings and logs each in their standard Linux folder. Large output and images are files beside the database |
+| Q194, Q195 | Backups | Daily, keeping seven. A damaged database is found at start, with an offer to restore |
+| Q196 | Moving to another computer | Export and import one file. No syncing |
+| Q246 | Oldest supported systems | Ubuntu 24.04, Debian 13, the two newest Fedora versions, current Arch |
+| Q247, Q248 | Download and hosting | Under 150 MB. The package source's host is chosen in stage 4, as cheap as possible |
+| Q249 | Uninstalling | Leaves the user's data. The app has "Delete all data" |
+| Q256 | Size of a build ticket | Fits one agent session, with a test that proves it works |
+| Q257 | Instructions for agents building d7code | `AGENTS.md`, with `CLAUDE.md` pointing to it |
+| Q258, Q259 | Code changes | Through pull requests with passing checks, even the owner's. Every bug fix gets a test. No coverage target |
 
 ### Release
 
@@ -212,7 +271,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 |---|---|---|
 | Q70 | Versions and updates | Stable and nightly, public from the first usable build. Updates wait for a click and never interrupt an agent |
 | Q71 | Contributions | Bug reports from day one. Code only for agreed issues until 1.0 |
-| Q72 | Build order | (1) one Claude session end to end, (2) other agents and parallel worktrees, (3) review and pull requests, (4) polish and packaging, (5) extras |
+| Q72 | Build order | (0) risk tests, (1) one Claude session end to end, (2) other agents and parallel worktrees, (3) review and pull requests, (4) polish and packaging, (5) extras |
 | Q73 | Who builds | The owner alone, with AI agents writing most of the code |
 | Q74 | Saving the plan | Pushed after each round |
 | Q176 | Proof a download is genuine | Signed, with build records from GitHub |
@@ -220,6 +279,14 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q182, Q183 | Support and going back | Latest stable only. Old downloads stay available, plus the database backup |
 | Q184 | Docs | Written in the repo, published to the website |
 | Q185 | Community files | Contributing guide, conduct rules, issue forms, private security reports |
+| Q250 | Voice input | Processed on the user's computer |
+| Q251 | Built-in browser | Shows the local site. The agent sees it only if allowed |
+| Q252 | Scheduled tasks | Run only while the computer is on. A missed one runs once |
+| Q253 | Racing agents | Two or three, each in its own worktree. Keep one, archive the rest |
+| Q254 | Stage 0 | Small tests of the three riskiest parts: the engine outliving its window, controlling all three agents, and going back together with the agent's memory |
+| Q255 | Stage 1 is finished when | The owner can add a project, run a Claude session, approve a command, see the changes, commit, close the window and come back to it |
+| Q260 | Public announcement | After stage 3 |
+| Q261 | README note | "Not affiliated with Anthropic, OpenAI or Google" |
 
 ## Facts that shape the plan
 
