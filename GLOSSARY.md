@@ -15,3 +15,27 @@ _Avoid_: Repo, folder, workspace
 **Session**:
 One conversation with one agent in one project.
 _Avoid_: Thread, chat, task, conversation
+
+**Workspace**:
+The place a session works in: either its own worktree or the project folder itself.
+_Avoid_: Environment, sandbox, checkout
+
+**Mode**:
+How much a session's agent may do without asking: Ask, Accept edits, Auto, Plan or Full access.
+_Avoid_: Permission level, policy, YOLO
+
+**Inbox**:
+The single list of sessions, across all projects, that are waiting for the user.
+_Avoid_: Notifications, queue
+
+**Restore point**:
+A saved state of a session's files and conversation, made before each turn.
+_Avoid_: Checkpoint, snapshot, backup
+
+**Fork**:
+A new session that starts from an earlier message of an existing one.
+_Avoid_: Branch (that is a git branch), clone
+
+**Handover**:
+Passing a session's work to a different agent, with a summary the user can edit.
+_Avoid_: Transfer, delegation
