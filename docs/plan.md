@@ -672,8 +672,8 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 
 | # | Topic | Decision |
 |---|---|---|
-| Q496 | Stage 1 | Claude, one session at a time, engine, worktree, conversation, approvals, restore points, changes, commit |
-| Q497 | Stage 2 | Codex, Antigravity, parallel sessions, inbox, notifications, tray, setup scripts, forks, handover |
+| Q496 | Stage 1 | Antigravity, one session at a time, engine, worktree, conversation, approvals, restore points, changes, commit |
+| Q497 | Stage 2 | Claude, Codex, parallel sessions, inbox, notifications, tray, setup scripts, forks, handover |
 | Q498 | Stage 3 | Line comments, pull requests, terminal, run buttons, editor, search |
 | Q499 | Stage 4 | All packages, every settings page, accessibility, speed targets, docs, website. Ends with 1.0 |
 | Q500 | Stage 5 | Voice, browser, scheduled tasks, racing agents, our own sandbox |
@@ -723,6 +723,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 |---|---|---|
 | Q520 | Daily system | Arch Linux with KDE, Hyprland and GNOME. Built and tried there first |
 | Q521 | Agent accounts | None. Everything must be testable without a subscription, which we [showed is possible](research/testing-without-accounts.md) |
+| Q579, Q580 | Accounts for real-AI checks | Open. The owner isn't sure, and nothing in the plan waits for it |
 | Q522 | Technical choices | Delegated. Electron and TypeScript confirmed. Build tickets explain everything in full |
 
 ### Gaps fixed: security
@@ -826,13 +827,91 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q577 | EU product security law | I check whether it applies before 1.0 |
 | Q578 | Privacy statement | One page: d7code collects nothing |
 
+### Testing without subscriptions
+
+| # | Topic | Decision |
+|---|---|---|
+| Q584 | Checks on every change | The three real agents against our fake AI server |
+| Q585 | Imitation agents (Q66) | Only for failures real agents won't show on request, such as crashes and garbage output |
+| Q586 | Fake AI server | Its own package, with test scenarios in readable files |
+| Q587 | Agent programs in tests | Downloaded from the vendors at fixed versions, never stored in our repo |
+| Q588 | Nightly check (Q177, Q573) | The same tests against the newest agent versions, opening an issue when one breaks |
+| Q589 | Usage limits and expired sign-ins | The fake server returns those errors |
+| Q590 | The recorder (Q370) | Kept small: it only notices when an agent's messages change shape |
+| Q591 | Release notes | Say which agents were checked with real AI |
+| Q592 | What stage 0 still has to prove | The engine outliving its window, updates, and forking Antigravity from a chosen message |
+
+### Changes to the stages
+
+| # | Topic | Decision |
+|---|---|---|
+| Q581 | First agent | Antigravity, not Claude. It has a free plan, Google's terms clearly allow apps like ours, and it speaks a standard protocol. Claude and Codex come in stage 2 |
+| Q582 | Build tickets | One full spec for the whole product. Detailed tickets only for stages 0 and 1, and for each later stage when it starts |
+| Q583 | Real-AI checks for Claude and Codex | Outside testers with accounts, and an application to Claude for Open Source once d7code has public activity |
+| Q593 | Arch package (Q571) | From stage 1, since you use Arch. AppImage and deb alongside it |
+| Q594 | "A month of daily use" before 1.0 (Q83) | You with Antigravity, plus at least one outside tester each for Claude and Codex |
+| Q595 | Hyprland and GNOME | Checked by you each stage, along with KDE |
+
+### Things only you can do
+
+| # | Topic | Decision |
+|---|---|---|
+| Q596 | Accounts and keys (package repository, domain, signing key, GitHub Sponsors) | One checklist in the repo, with a script that walks you through it |
+| Q597 | Where the project lives | Your personal GitHub account for now |
+
+### Project environments
+
+| # | Topic | Decision |
+|---|---|---|
+| Q598 | Tools that change settings per folder (direnv, mise) | Respected, so agents get the right versions |
+| Q599 | Docker, databases and other shared services | Each workspace gets a unique `D7_WORKSPACE` name to keep them apart, with examples in the docs |
+| Q600 | An agent program hidden inside a project folder | Never run. Only your installed ones |
+| Q601 | Titles that can't become a branch name | Use `d7/session-12` |
+
+### Sessions: second look
+
+| # | Topic | Decision |
+|---|---|---|
+| Q602 | You type a message while a request is waiting | It counts as "Don't allow", with your message as the reason |
+| Q603 | The Continue button after a crash | Sends a visible "Continue where you stopped" |
+| Q604 | Esc with messages in the queue | The queue pauses and nothing is sent until you say so |
+| Q605 | A new message after the pull request was merged | Say so, and offer a fresh branch |
+| Q606 | "Ask another agent to review" (Q135) | A linked session that can only read. Its remarks appear as line comments |
+| Q607 | Attaching another session with `@` | Adds its conversation as text |
+| Q608 | Opening the same terminal session twice | Goes to the one you already have |
+| Q609 | Removing a project | Ask whether to keep its sessions in the archive or delete them |
+
+### Git: second look
+
+| # | Topic | Decision |
+|---|---|---|
+| Q610 | Committing while the agent is still editing | The button waits until it stops |
+| Q611 | No name or email set in git | Say so, and show the two commands |
+| Q612 | Signed commits that need a passphrase | Your system's own prompt opens |
+
+### Desktop: second look
+
+| # | Topic | Decision |
+|---|---|---|
+| Q613 | Dialogs | Inside the window, so tiling desktops don't scatter them |
+| Q614 | Screen scaling | Tested at 100%, 125%, 150% and 200% |
+| Q615 | No notification service running | Show it inside d7code only |
+| Q616 | Hyprland without a tray | Same as GNOME: a notification, and relaunching reopens the window |
+
+### Privacy: second look
+
+| # | Topic | Decision |
+|---|---|---|
+| Q617 | What each agent's vendor does with your code | The comparison page links each vendor's policy, and notes when a free plan may use your data |
+| Q618 | Checking for updates | Goes to GitHub, and sends nothing but the request itself |
+
 ### Release
 
 | # | Topic | Decision |
 |---|---|---|
 | Q70 | Versions and updates | Stable and nightly, public from the first usable build. Updates wait for a click and never interrupt an agent |
 | Q71 | Contributions | Bug reports from day one. Code only for agreed issues until 1.0 |
-| Q72 | Build order | (0) risk tests, (1) one Claude session end to end, (2) other agents and parallel worktrees, (3) review and pull requests, (4) polish and packaging, (5) extras |
+| Q72 | Build order | (0) risk tests, (1) one Antigravity session end to end, (2) Claude, Codex and parallel worktrees, (3) review and pull requests, (4) polish and packaging, (5) extras |
 | Q73 | Who builds | The owner alone, with AI agents writing most of the code |
 | Q74 | Saving the plan | Pushed after each round |
 | Q176 | Proof a download is genuine | Signed, with build records from GitHub |
@@ -845,7 +924,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q252 | Scheduled tasks | Run only while the computer is on. A missed one runs once |
 | Q253 | Racing agents | Two or three, each in its own worktree. Keep one, archive the rest |
 | Q254 | Stage 0 | Small tests of the three riskiest parts: the engine outliving its window, controlling all three agents, and going back together with the agent's memory |
-| Q255 | Stage 1 is finished when | The owner can add a project, run a Claude session, approve a command, see the changes, commit, close the window and come back to it |
+| Q255 | Stage 1 is finished when | The owner can add a project, run an Antigravity session, approve a command, see the changes, commit, close the window and come back to it |
 | Q260 | Public announcement | After stage 3 |
 | Q261 | README note | "Not affiliated with Anthropic, OpenAI or Google" |
 
