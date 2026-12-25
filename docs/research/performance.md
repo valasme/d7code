@@ -12,7 +12,7 @@ The scripts are on the `prototype/performance` branch.
 | Next reply from the same process | 0.02 s | 0.06 s | 0.05 s |
 | First reply after resuming a saved session in a new process | 0.16 s | 0.22 s | 0.40 s |
 | Memory when idle, one session | 126 MB | 133 MB | 260 MB |
-| Memory when idle, five sessions in one process | not possible | 140 MB | 292 MB |
+| Memory when idle, five sessions in one process | not tested | 140 MB | 292 MB |
 
 These are short sessions in an empty project with no MCP servers. Long sessions and MCP servers will be slower and larger.
 
