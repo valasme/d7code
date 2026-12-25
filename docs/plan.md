@@ -38,14 +38,14 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q26 | Usage | Show memory use, plan limits and cost where reported. Costs are labelled as estimates |
 | Q27 | Claude subscriptions | Ask Anthropic in writing before public release |
 | Q89 | Finding agents | Look where the terminal looks and in the usual install folders, or set by hand |
-| Q90 | Not signed in | Greyed out, with the command to run |
+| Q90 | Not signed in | Greyed out, with a "Sign in" button that opens the agent's own sign-in in a terminal (Q843) |
 | Q91 | Updating agents | Never done by d7code. Running sessions finish on the old version |
 | Q92 | API keys | Read by the agent from the user's system, never saved by d7code |
 | Q93 | Agent crashes | Restart and resume once, then Failed with the log |
 | Q94 | Usage limit reached | Show the reset time and offer to continue then. Never switch accounts |
 | Q95 | Internet drops | Wait and retry, then ask the user |
 | Q96 | Helpers an agent starts | Shown under its step with live status |
-| Q97 | MCP servers | Listed per agent, not edited |
+| Q97 | MCP servers | Listed per agent. Adding and editing for all agents arrives in stage 4 (Q845) |
 | Q98 | Memory compaction | Marked in the conversation, with a manual button where supported |
 | Q220 | Unrecognised messages after an update | Shown as a plain step, never a crash |
 | Q221 | Supported versions | Each release lists the versions it was tested with |
@@ -1191,7 +1191,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q801 | Statistics | Sessions, time, cost and accepted changes per agent, kept on your computer |
 | Q802 | Choosing the agent for you | No, you pick |
 | Q803 | Models running on your own computer | Shown when an agent is already set up for them |
-| Q804 | Adding an MCP server to all agents at once | After 1.0 |
+| Q804 | Adding an MCP server to all agents at once | Yes, moved to stage 4 (Q845) |
 
 ### Automation
 
@@ -1260,6 +1260,189 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q840 | Built-in chat without a project | No |
 | Q841 | A plugin store | No |
 | Q842 | Achievements and streaks | No |
+
+### Changed in round twelve
+
+| # | Topic | Decision |
+|---|---|---|
+| Q843 | Installing agents | An "Install" button per missing agent. It shows the vendor's official command, then runs it in a visible terminal after a click. Same for updates and sign-in. Replaces the older rule that d7code only shows the command (Q90) |
+| Q844 | Skills from skills.sh | Search, read, install, update and remove skills inside d7code. Every file is shown before installing, and d7code never claims a skill is safe. Stage 3 |
+| Q845 | MCP servers for all agents | Added in one form, set up for every agent ticked, with each settings change shown before it is saved. Stage 4. Replaces Q97 and Q804 |
+
+### What if something isn't installed?
+
+| # | Topic | Decision |
+|---|---|---|
+| Q846 | Where it all lives | One "Setup check" page with a green tick or a fix button per item, open any time |
+| Q847 | Agent missing on Arch | Offer the Arch package: `openai-codex` from the official repos, the other two from the AUR if you have yay or paru |
+| Q848 | Agent installed but not signed in | A "Sign in" button opens the agent's own sign-in in a terminal |
+| Q849 | Agent too old | An "Update" button runs its own update command |
+| Q850 | Agent installed but won't start | Show its error, with "Try again" and "Reinstall" |
+| Q851 | Something needs your password | You type it in the terminal. d7code never sees it |
+| Q852 | No git | Nothing works without it, so show the install command for your distribution |
+| Q853 | No `gh` | Only mentioned when you first open a pull request |
+| Q854 | No Node, Python or npm | Not needed by d7code itself |
+| Q855 | Project needs a missing tool | Say which. If the project uses mise, offer `mise install` |
+| Q856 | No internet on first start | Everything except agents works, and it says so |
+| Q857 | No notifications, tray or screenshots on this desktop | The setup check names the package to install for your desktop |
+
+### Skills page
+
+| # | Topic | Decision |
+|---|---|---|
+| Q858 | Finding skills | Search skills.sh, or paste a GitHub link or a folder |
+| Q859 | Needs Node on your computer? | No. d7code runs the skills tool with its own built-in Node |
+| Q860 | Before installing | See the source, every file and the number of installs |
+| Q861 | Skills that contain programs | Clearly marked, because agents can run them |
+| Q862 | Installs for | This project or all projects, and whichever agents you tick |
+| Q863 | Exact version | Remembered, and an update shows what changed first |
+| Q864 | Turning one off | A switch, without deleting it |
+| Q865 | Your own skills | Create one from a template and edit it in d7code |
+| Q866 | In a session | `/` lists them, and the conversation shows when an agent uses one |
+| Q867 | Usage reporting by the skills tool | Turned off |
+| Q868 | Agent plugins (Claude, Codex, Antigravity) | Shown in a list. Installed with the agent's own commands |
+
+### Scenarios
+
+| # | Topic | Decision |
+|---|---|---|
+| Q869 | A complete beginner installs d7code | First agent reply within 5 minutes, with no manual reading |
+| Q870 | You start five sessions and go to bed | Offer to keep the computer awake until they finish |
+| Q871 | Battery drops below 10% | Start no new turns, and tell you |
+| Q872 | You're offline on a train | Reading, reviewing, committing and searching all work |
+| Q873 | The agent did everything wrong | "Throw away this session's work", one button, can be undone |
+| Q874 | You come back after a month | Offer to archive finished sessions older than 30 days |
+| Q875 | New computer | Import your file, install agents from the setup check, continue |
+| Q876 | Two projects with the same name | Show the parent folder too |
+| Q877 | A repo with 500,000 files | Works. File search and changes stay fast, extras like instant start turn off |
+| Q878 | You paste a password or key into a message | Warn before sending |
+| Q879 | You close the laptop mid-task | Agents continue after waking, or show Continue |
+| Q880 | The agent deleted something you needed | Every restore point can show and bring back single files |
+| Q881 | You want to try a risky idea | Fork the session and throw the fork away later |
+
+### Layout by window size
+
+| # | Topic | Decision |
+|---|---|---|
+| Q882 | Over 1400 pixels wide | Sessions, conversation and right panel together |
+| Q883 | 1000 to 1400 | Sessions and conversation. The right panel takes half when opened |
+| Q884 | 700 to 1000 | The sidebar becomes a strip of icons |
+| Q885 | 480 to 700 | One thing at a time, with a back button |
+| Q886 | Very wide screens | Offer two sessions side by side instead of stretching text |
+| Q887 | Tall screens | The right panel moves to the bottom |
+| Q888 | Right panel tabs | Changes, Files, Terminal, Pull request, Notes |
+| Q889 | Second monitor | Any panel can move to its own window |
+| Q890 | Settings | A full page in the main window |
+| Q891 | Lost your layout | "Reset layout" in the command menu |
+
+### Easy to use
+
+| # | Topic | Decision |
+|---|---|---|
+| Q892 | Special words | Hover for a plain explanation, such as what a worktree is |
+| Q893 | Every error | Comes with a button that helps |
+| Q894 | Waiting over 1 second | Show progress. Over 5 seconds, say what's happening |
+| Q895 | Long jobs | Can always be cancelled |
+| Q896 | Dropping files on the window | A folder becomes a project, a file gets attached |
+| Q897 | Pasting a repo link on Home | Offers to clone it |
+| Q898 | Reporting a bug | Opens GitHub with your versions filled in |
+| Q899 | Help menu | Docs, shortcuts, setup check, report a bug |
+
+### Make it yours
+
+| # | Topic | Decision |
+|---|---|---|
+| Q900 | Code colours | Six built in, plus any VS Code colour theme file |
+| Q901 | Shortcut sets | Default, VS Code style and Vim style, all editable |
+| Q902 | Own CSS file | Yes, for anything theme files can't do. It may break between versions |
+| Q903 | Sidebar rows | Choose which details show |
+| Q904 | Right panel | Reorder and hide tabs |
+| Q905 | Quiet projects | Mute notifications per project |
+| Q906 | Separate profiles | `d7code --profile work` keeps its own data and settings |
+| Q907 | Dotfiles | All settings are plain files, and links to them work |
+| Q908 | Start over | Reset one page or everything |
+
+### Desktops
+
+| # | Topic | Decision |
+|---|---|---|
+| Q909 | KDE Plasma | Everything works: tray, notification buttons, shortcuts, window buttons on your chosen side |
+| Q910 | GNOME | Everything except the tray, unless you have the extension |
+| Q911 | Hyprland and Sway | Our bar hides the window buttons, because your window manager does that job |
+| Q912 | System-wide shortcut on Sway | Bind `d7code --toggle` yourself, with an example in the docs |
+| Q913 | Cosmic, XFCE, Cinnamon, LXQt, Budgie | Should work, but not tested before each release |
+| Q914 | X11 | Fully supported, and `--x11` forces it |
+| Q915 | NVIDIA cards | Tested, with safe mode as the way out |
+| Q916 | Monitors with different scaling | Sharp on both when you move the window |
+| Q917 | Typing Chinese, Japanese and Korean | Works with fcitx5 and ibus |
+| Q918 | Touchpads and touchscreens | Smooth scrolling and pinch to zoom |
+| Q919 | File managers | Right-click a folder, "Open in d7code", in Dolphin and Nautilus |
+| Q920 | App launcher | Right-click the icon for "New session" |
+| Q921 | Fixed systems such as Silverblue and Bazzite | Use the AppImage |
+| Q922 | Agents inside distrobox or containers | After 1.0 |
+
+### Architecture
+
+| # | Topic | Decision |
+|---|---|---|
+| Q923 | Separate programs | Window, engine, one per agent session, one per terminal |
+| Q924 | Parts of the engine | Sessions, agents, workspaces, git, terminals, storage, approvals, GitHub, updates |
+| Q925 | The path of a message | Agent, translated to our format, saved, then shown |
+| Q926 | Session states | One written table of allowed changes, fully tested |
+| Q927 | What every agent package must do | Start, send, redirect, stop, approve, fork, resume, list, set mode and model, report usage, close |
+| Q928 | Requests from the window | Each has an ID and is safe to repeat |
+| Q929 | Git commands | One at a time per project, so they never collide |
+| Q930 | Heavy work such as large changes | On separate threads, so nothing freezes |
+| Q931 | Outside commands | Always have a time limit |
+| Q932 | Known errors | One list, each with its message and fix |
+| Q933 | Unfinished features | Hidden behind an "Experiments" page |
+| Q934 | The database | Only the engine touches it |
+| Q935 | Large conversations | Sent to the window in pages |
+
+### Tech stack
+
+| # | Topic | Decision |
+|---|---|---|
+| Q936 | Electron | Newest version, updated within a month of each big release |
+| Q937 | Language | TypeScript, in its strictest setting |
+| Q938 | Interface | React 19 |
+| Q939 | Accessible components | Base UI |
+| Q940 | Styling | CSS Modules with variables, so themes map directly |
+| Q941 | Window state | Zustand |
+| Q942 | Long lists | virtua |
+| Q943 | Markdown | react-markdown |
+| Q944 | Code colours | Shiki |
+| Q945 | Showing changes | `@pierre/diffs`, replaced by our own if it doesn't fit |
+| Q946 | Diagrams and maths | Mermaid and KaTeX |
+| Q947 | Checking messages | Zod |
+| Q948 | Database access | Electron's built-in SQLite with plain SQL, no extra layer |
+| Q949 | Searching files | ripgrep, included |
+| Q950 | Talking to agents | Antigravity: the official ACP library. Claude: its SDK. Codex: types made from its own program |
+| Q951 | Developing and bundling | electron-vite |
+| Q952 | Packages | electron-builder |
+| Q953 | Style checks | Biome |
+| Q954 | Unused code | knip |
+
+### Tooling and infrastructure
+
+| # | Topic | Decision |
+|---|---|---|
+| Q955 | Where checks run | GitHub Actions, free for public repos, ARM included |
+| Q956 | On every change | Types, style, tests, all three agents with the fake AI, and the app on Wayland and X11 |
+| Q957 | Picture tests | Key screens in light and dark at three widths |
+| Q958 | Starting development | `pnpm install`, then `pnpm dev` |
+| Q959 | Developing without accounts | `pnpm dev:fake` runs the app with the fake AI |
+| Q960 | Component gallery | A hidden page showing every part in every state |
+| Q961 | Tool versions | Fixed in a mise file |
+| Q962 | Library updates | Renovate, once a week |
+| Q963 | Release | One tag builds AppImage, deb, rpm and Arch, for Intel/AMD and ARM |
+| Q964 | Arch packages | `d7code-bin` and `d7code-nightly-bin`, updated automatically |
+| Q965 | Package source for deb and rpm | Cloudflare R2, at packages.used7code.com |
+| Q966 | Website and docs | A static Astro site on GitHub Pages, at used7code.com |
+| Q967 | One-line install | `curl -fsSL https://used7code.com/install.sh \| sh`, which picks the right package |
+| Q968 | Secrets on GitHub | Only the signing, Arch and package keys, used only by the release job |
+| Q969 | Servers of our own | None. The domain is the only cost |
+| Q970 | Guides for AI builders | `AGENTS.md`, notes per package, and skills for repeated jobs such as "add a setting" |
 
 ### Release
 
