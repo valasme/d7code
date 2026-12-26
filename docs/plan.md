@@ -1,6 +1,8 @@
 # d7code plan
 
-The full product plan, built up in question rounds. Planning is finished when every area below is closed and a final search for gaps finds nothing new.
+Every answer given while planning d7code, in the order it was given. **To know what d7code does, read the [spec](spec/README.md) instead.** It holds the same rules by subject, without the answers that were later replaced. Where the two differ, the spec wins.
+
+Sections that start with "Proposed" are not yet accepted by the owner.
 
 Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are costly to reverse have their own page in [adr/](adr/).
 
@@ -2241,6 +2243,102 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q1456 | Names of settings | Follow the pages, such as `appearance.theme` |
 | Q1457 | Parts written in C or C++ | Only the terminal library and the small connection helper |
 
+### Proposed: agents working together
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1458 | Tools from d7code (replaces "none before stage 5", Q292) | Each agent gets a few: list sessions, read one, message one, start one, write down an idea, and report that it's finished. Stage 3 |
+| Q1459 | Which sessions an agent can reach | Only those in the same project |
+| Q1460 | Reading another session | Doesn't ask. The agent gets its goal, state, changed files and messages, but no command output, and keys are hidden |
+| Q1461 | Messaging another session | Asks you and shows the text. You can allow it for the whole session |
+| Q1462 | How the message arrives | Marked "From Fix login (Codex)", and it looks different from your own messages |
+| Q1463 | What it can never do | Approve something, change a mode, or count as your permission. The receiving agent is told it isn't from you |
+| Q1464 | The other session is busy | The message waits until its turn ends |
+| Q1465 | The answer | Comes back by itself when that turn ends, and starts a new turn in the session that asked |
+| Q1466 | Starting a new session | Asks you every time, showing the agent, mode and message. It gets its own worktree and sits under the session that started it |
+| Q1467 | Mode of a session started by an agent | Never looser than its parent's, and never Auto or Full access |
+| Q1468 | How many | Three running at once per session, and those can't start more |
+| Q1469 | Two agents that keep talking | After five messages without you, they stop and ask |
+| Q1470 | What you see | A line in both conversations, linking to each other |
+| Q1471 | Switching it off | Per project or everywhere. On by default |
+| Q1472 | Your agents' settings | Stay untouched. The tools are handed over for that session only |
+| Q1473 | Who asks for permission | d7code itself. In my test Codex used the tool without asking |
+| Q1474 | The `d7code` command run by an agent (Q524) | Same rules and same limits as the tools |
+
+### Proposed: settling a session
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1475 | Is there a "finished"? | Not yet. Done only means the agent's turn ended. So we add Settle: you say the work is over |
+| Q1476 | What it does | The session moves to a folded "Settled" group, and its agent and running commands stop |
+| Q1477 | What stays | Everything: conversation, branch, worktree and restore points. Archiving is what removes the worktree |
+| Q1478 | How | A Settle button, or Ctrl+Shift+S. Works on several sessions at once |
+| Q1479 | Bringing it back | Send a message |
+| Q1480 | By itself | When its work is merged, and after 7 days without activity. Both can be switched off |
+| Q1481 | Never by itself | While it's working, needs you, or has uncommitted changes |
+| Q1482 | The agent thinks it's finished | It writes a closing note: what changed, how it was tested, what's left. The note comes with a Settle button. It can't settle itself |
+| Q1483 | After a merge (Q144, Q1066, Q1309) | Settle instead of offering to archive |
+| Q1484 | Settled for 30 days | d7code suggests archiving (Q874) |
+| Q1485 | A sixth state? | No, a mark on Done or Failed, like snooze |
+
+### Proposed: the look: quiet, like Codex
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1486 | What we take from it | Empty space, plain text rows, one message box at the bottom, nothing that shouts |
+| Q1487 | What stays ours | Your square theme, sessions that need you come first, three agents, our own symbol and words |
+| Q1488 | Home and New session | One screen, with the message box at the bottom (replaces Q992) |
+| Q1489 | In the middle | A small grey 7 and one true line: "Nothing needs you." or "2 sessions need you." |
+| Q1490 | Just above the box | Up to three waiting sessions, each with what it wants |
+| Q1491 | "While you were away" (Q996) | A small link under the middle line |
+| Q1492 | On top of the box | Project, agent, worktree and branch. Click one to change it |
+| Q1493 | Inside the box, left | + for files, screenshots and saved prompts, then the mode |
+| Q1494 | Inside the box, right | Model with thinking level, then Send |
+| Q1495 | Sidebar, top to bottom | New session, Search, Ideas, Skills. Then the groups, then Settings |
+| Q1496 | Sidebar groups (replaces Q231) | Needs you (only when there are any), Pinned, Recent, Projects, Settled |
+| Q1497 | A session row | Title, then the project in grey, on one line. The agent's name shows on hover (replaces Q1002) |
+| Q1498 | Mark at the end of a row | Only when something is up: ring for Working, amber for Needs you, red for Failed, a dot for new. Otherwise nothing |
+| Q1499 | Session top bar | Title and state on the left. On the right one main button, "More", and the right panel switch |
+| Q1500 | The main button | Changes with the moment: Review, Commit, Create pull request or Merge, then Settle |
+| Q1501 | End of a turn (Q1026) | Summary with Review and Undo this turn. Commit moves to the main button |
+| Q1502 | Back and forward | Arrows at the top, Alt+Left and Alt+Right |
+| Q1503 | Right panel (Q882) | Closed until you open it, then remembered per session |
+
+### Proposed: the last clashes
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1504 | "Offer two sessions side by side on wide screens" (Q886), but that view moved to after 1.0 | After 1.0 too |
+| Q1505 | The goal line (Q759) is almost always the same as the title (Q1256) | Shown only after you write one yourself |
+| Q1506 | Ctrl+W closes the window (Q677), but people expect it to close a tab | Closes the file tab when one is selected, otherwise the window |
+| Q1507 | "Remove for good" (Q1400) can't reach the agent's own history or copied backups | d7code says so, and tells you to change the password too |
+
+### Proposed: the review by GPT
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1508 | What it reviews | The new spec, by subject. The list of answers stays as history |
+| Q1509 | Its findings | You paste them here. I check each one and bring only real decisions back to you |
+
+### Proposed: safety holes found by testing
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1510 | Claude in Accept edits deleted a folder with `rm -rf` without asking (tested) | d7code puts its own check in front of every Claude command. Tested: then it asks |
+| Q1511 | Codex in Accept edits ran `git reset --hard`, `git clean` and `find -delete` without asking (tested) | In Ask and Accept edits, d7code uses Codex's strictest setting. Tested: then it asks about all three |
+| Q1512 | Codex's strictest setting and Antigravity also ask about harmless commands | d7code answers those itself, using our lists, so you only see the ones that matter |
+| Q1513 | Who applies our lists | d7code, in one place, the same way for all three agents. Accept edits is no longer different in Codex (replaces Q1242) |
+| Q1514 | Making sure it stays that way | Automatic tests try every risky command on every agent, in Ask and in Accept edits |
+
+### Proposed: more clashes, found while writing the spec
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1515 | Skills for "this project" are added by "a small session" (Q1266), but a session always has an agent | d7code adds them on a new branch, which you review and commit |
+| Q1516 | "Everything can be rebuilt from the events" (Q296, Q1399), but notes, ideas, drafts and saved approvals have no events | Only what happened in sessions is rebuilt. The rest is saved directly, and the backups cover it |
+| Q1517 | Sidebar marks without words, but the plan promises "icon and word as well as colour" (Q158) | Each mark has its own shape, and its name shows on hover. The word is in the session itself |
+| Q1518 | The engine stops 10 minutes after the last agent (Q187), even when a session waits for its allowance to reset | It stays on while a session is waiting |
+
 ### Release
 
 | # | Topic | Decision |
@@ -2291,8 +2389,6 @@ Checked 25 December 2026.
 - **Download size**: Electron alone is a 124 MB download. The Claude SDK also offers its own 326 MB copy of Claude (unpacked), which d7code doesn't need because it uses the installed one.
 - **Speed, measured** for agents, git, saved data and the interface: see [performance research](research/performance.md).
 
-## Areas to close
+## Still open
 
-Every area has its main decisions. All 24 stay open until their details are settled.
-
-Product · Agents · Projects and worktrees · Sessions · Message box · Conversation view · Attention · Approvals and safety · Reviewing and undo · Git and pull requests · Terminal, files and editor · Window and keyboard · Visual design · Settings · Linux integration and packaging · Architecture · Data and privacy · Security · Performance · Testing, accessibility and languages · Releases and updates · Docs, website and community · Legal · Build stages
+Planning covered every area. What is left can't be settled by planning: the stage 0 tests, the vendors' answers and anything that needs a real account. The [spec](spec/README.md) lists them under "Not proven yet".
