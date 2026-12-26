@@ -1,8 +1,10 @@
 # Performance: what we measured
 
+> Historical experiment, not current policy or a support guarantee. The [current spec](../spec/README.md) and [test requirements](../spec/stage-zero.md) take precedence.
+
 Measured 25 and 26 December 2026 on a 4-core 2.1 GHz cloud machine with 16 GB of memory, a fast disk and no graphics card. Test data was generated. The AI was our own fake server on the same machine, so agent times leave out the AI's thinking time. Numbers on a real laptop will differ, so they guide decisions and don't replace the stage 0 tests.
 
-The scripts are on the `prototype/performance` branch.
+The scripts are on the archived [`archive/prototype/performance`](https://github.com/valasme/d7code/tree/659e3e6527716885e029327da97817231b682652) tag.
 
 ## Agents
 
@@ -58,3 +60,7 @@ One update must fit in 16 ms to look smooth on a normal screen.
 ## Memory of the app itself
 
 An empty window uses about 275 MB. Each empty session process adds about 23 MB.
+
+## What this does not establish
+
+The Git timer did not assert the command exit status. The UI used generated diffs without the worker pool. A retained index in the repository is not the independent store now specified. Re-measure Q138 on real hardware; these numbers do not certify a shipped build. See the [current test plan](../spec/stage-zero.md).

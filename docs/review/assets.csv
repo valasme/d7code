@@ -1,0 +1,509 @@
+ID,Earliest stage,Scope,Surface,Make or source,Suggested path or component,Format or variants,Use and acceptance check,Rules
+A001,1,Core,Identity,Draw,brand/stable.svg,"Editable paths; 24 grid for tray, 128 grid for launcher","Black square, outlined white numeral. Source for app, web, Home, press.",Q733 Q816 Q463
+A002,1,Core,Identity,Draw,brand/nightly.svg,"Editable paths; 24 grid for tray, 128 grid for launcher","Same silhouette, contrasting tile plus a distinctive corner notch and Nightly name.",Q733 Q816 Q463
+A003,2,Core,Identity,Draw,brand/tray-idle.svg,"Editable paths; 24 grid for tray, 128 grid for launcher",One-color 7 silhouette with enough margin for light or dark panel.,Q733 Q816 Q463
+A004,2,Core,Identity,Draw,brand/tray-waiting.svg,"Editable paths; 24 grid for tray, 128 grid for launcher","Same silhouette plus a distinct cutout and attention mark, still legible without color.",Q733 Q816 Q463
+A005,1,Core,Identity,Author,brand/d7code.vectorcraft,"One source, named artboards plus tiny optical variants","Store master, palette, masks and small-size adjustments; no font dependency in delivery SVG.",Q733 Q816 Q463
+A006,1,Core,Identity,Derive,brand/seven.svg,Path only; fill currentColor,"Home grey 7 and text-adjacent brand mark, not a second logo.",Q1489
+A007,1,Suggested,Linux launcher,Export,icons/hicolor/16x16/apps/com.used7code.d7code.png,16×16 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A008,1,Suggested,Linux launcher,Export,icons/hicolor/22x22/apps/com.used7code.d7code.png,22×22 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A009,1,Suggested,Linux launcher,Export,icons/hicolor/24x24/apps/com.used7code.d7code.png,24×24 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A010,1,Suggested,Linux launcher,Export,icons/hicolor/32x32/apps/com.used7code.d7code.png,32×32 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A011,1,Core,Linux launcher,Export,icons/hicolor/48x48/apps/com.used7code.d7code.png,48×48 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A012,1,Suggested,Linux launcher,Export,icons/hicolor/64x64/apps/com.used7code.d7code.png,64×64 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A013,1,Suggested,Linux launcher,Export,icons/hicolor/96x96/apps/com.used7code.d7code.png,96×96 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A014,1,Suggested,Linux launcher,Export,icons/hicolor/128x128/apps/com.used7code.d7code.png,128×128 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A015,1,Suggested,Linux launcher,Export,icons/hicolor/256x256/apps/com.used7code.d7code.png,256×256 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A016,1,Suggested,Linux launcher,Export,icons/hicolor/512x512/apps/com.used7code.d7code.png,512×512 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A017,1,Core,Linux launcher,Derive,icons/hicolor/scalable/apps/com.used7code.d7code.svg,"SVG; no scripts, links, fonts or embedded bitmaps",stable scalable desktop icon.,Q60 Q733 Q816
+A018,1,Suggested,Linux launcher,Derive,icons/hicolor/symbolic/apps/com.used7code.d7code-symbolic.svg,Single color; 16 grid,GNOME small-symbolic variant; test theme recoloring and keep channel cue.,Q910 Q1557
+A019,1,Core,Package metadata,Author,stable/com.used7code.d7code.desktop,Desktop Entry,"Icon stem, name, scheme, new-session action and executable.",Q60 Q61 Q571 Q920 Q1557
+A020,4,Core,Package metadata,Author,stable/com.used7code.d7code.metainfo.xml,AppStream XML,"IDs, launchable, summary, category, licenses, release, URLs and screenshots.",Q60 Q61 Q571 Q920 Q1557
+A021,1,Core,Package metadata,Reuse,stable/AppDir/com.used7code.d7code.png,256×256 PNG reuse,Same icon stem as root desktop file.,Q60 Q61 Q571 Q920 Q1557
+A022,1,Core,Package metadata,Reuse,stable/AppDir/.DirIcon,Relative symlink to root PNG,File manager thumbnail.,Q60 Q61 Q571 Q920 Q1557
+A023,1,Core,Package metadata,Reuse,stable/AppDir/com.used7code.d7code.desktop,Reuse channel desktop file,One root desktop entry per AppDir.,Q60 Q61 Q571 Q920 Q1557
+A024,2,Suggested,Tray,Export,tray/stable/idle-dark-ink-16.png,16×16 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A025,2,Suggested,Tray,Export,tray/stable/idle-dark-ink-22.png,22×22 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A026,2,Suggested,Tray,Export,tray/stable/idle-dark-ink-24.png,24×24 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A027,2,Suggested,Tray,Export,tray/stable/idle-dark-ink-32.png,32×32 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A028,2,Suggested,Tray,Export,tray/stable/idle-dark-ink-44.png,44×44 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A029,2,Suggested,Tray,Export,tray/stable/idle-dark-ink-48.png,48×48 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A030,2,Suggested,Tray,Export,tray/stable/idle-dark-ink-64.png,64×64 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A031,2,Suggested,Tray,Export,tray/stable/idle-light-ink-16.png,16×16 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A032,2,Suggested,Tray,Export,tray/stable/idle-light-ink-22.png,22×22 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A033,2,Suggested,Tray,Export,tray/stable/idle-light-ink-24.png,24×24 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A034,2,Suggested,Tray,Export,tray/stable/idle-light-ink-32.png,32×32 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A035,2,Suggested,Tray,Export,tray/stable/idle-light-ink-44.png,44×44 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A036,2,Suggested,Tray,Export,tray/stable/idle-light-ink-48.png,48×48 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A037,2,Suggested,Tray,Export,tray/stable/idle-light-ink-64.png,64×64 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A038,2,Suggested,Tray,Export,tray/stable/waiting-dark-ink-16.png,16×16 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A039,2,Suggested,Tray,Export,tray/stable/waiting-dark-ink-22.png,22×22 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A040,2,Suggested,Tray,Export,tray/stable/waiting-dark-ink-24.png,24×24 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A041,2,Suggested,Tray,Export,tray/stable/waiting-dark-ink-32.png,32×32 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A042,2,Suggested,Tray,Export,tray/stable/waiting-dark-ink-44.png,44×44 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A043,2,Suggested,Tray,Export,tray/stable/waiting-dark-ink-48.png,48×48 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A044,2,Suggested,Tray,Export,tray/stable/waiting-dark-ink-64.png,64×64 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A045,2,Suggested,Tray,Export,tray/stable/waiting-light-ink-16.png,16×16 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A046,2,Suggested,Tray,Export,tray/stable/waiting-light-ink-22.png,22×22 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A047,2,Suggested,Tray,Export,tray/stable/waiting-light-ink-24.png,24×24 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A048,2,Suggested,Tray,Export,tray/stable/waiting-light-ink-32.png,32×32 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A049,2,Suggested,Tray,Export,tray/stable/waiting-light-ink-44.png,44×44 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A050,2,Suggested,Tray,Export,tray/stable/waiting-light-ink-48.png,48×48 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A051,2,Suggested,Tray,Export,tray/stable/waiting-light-ink-64.png,64×64 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A052,1,Suggested,Linux launcher,Export,icons/hicolor/16x16/apps/com.used7code.d7code.nightly.png,16×16 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A053,1,Suggested,Linux launcher,Export,icons/hicolor/22x22/apps/com.used7code.d7code.nightly.png,22×22 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A054,1,Suggested,Linux launcher,Export,icons/hicolor/24x24/apps/com.used7code.d7code.nightly.png,24×24 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A055,1,Suggested,Linux launcher,Export,icons/hicolor/32x32/apps/com.used7code.d7code.nightly.png,32×32 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A056,1,Core,Linux launcher,Export,icons/hicolor/48x48/apps/com.used7code.d7code.nightly.png,48×48 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A057,1,Suggested,Linux launcher,Export,icons/hicolor/64x64/apps/com.used7code.d7code.nightly.png,64×64 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A058,1,Suggested,Linux launcher,Export,icons/hicolor/96x96/apps/com.used7code.d7code.nightly.png,96×96 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A059,1,Suggested,Linux launcher,Export,icons/hicolor/128x128/apps/com.used7code.d7code.nightly.png,128×128 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A060,1,Suggested,Linux launcher,Export,icons/hicolor/256x256/apps/com.used7code.d7code.nightly.png,256×256 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A061,1,Suggested,Linux launcher,Export,icons/hicolor/512x512/apps/com.used7code.d7code.nightly.png,512×512 sRGB PNG,"Launcher, switcher, notification and package reuse; verify this size in target icon theme.",Q733 Q816 Q914 Q920 Q1557
+A062,1,Core,Linux launcher,Derive,icons/hicolor/scalable/apps/com.used7code.d7code.nightly.svg,"SVG; no scripts, links, fonts or embedded bitmaps",nightly scalable desktop icon.,Q60 Q733 Q816
+A063,1,Suggested,Linux launcher,Derive,icons/hicolor/symbolic/apps/com.used7code.d7code.nightly-symbolic.svg,Single color; 16 grid,GNOME small-symbolic variant; test theme recoloring and keep channel cue.,Q910 Q1557
+A064,1,Core,Package metadata,Author,nightly/com.used7code.d7code.nightly.desktop,Desktop Entry,"Icon stem, name, scheme, new-session action and executable.",Q60 Q61 Q571 Q920 Q1557
+A065,4,Core,Package metadata,Author,nightly/com.used7code.d7code.nightly.metainfo.xml,AppStream XML,"IDs, launchable, summary, category, licenses, release, URLs and screenshots.",Q60 Q61 Q571 Q920 Q1557
+A066,1,Core,Package metadata,Reuse,nightly/AppDir/com.used7code.d7code.nightly.png,256×256 PNG reuse,Same icon stem as root desktop file.,Q60 Q61 Q571 Q920 Q1557
+A067,1,Core,Package metadata,Reuse,nightly/AppDir/.DirIcon,Relative symlink to root PNG,File manager thumbnail.,Q60 Q61 Q571 Q920 Q1557
+A068,1,Core,Package metadata,Reuse,nightly/AppDir/com.used7code.d7code.nightly.desktop,Reuse channel desktop file,One root desktop entry per AppDir.,Q60 Q61 Q571 Q920 Q1557
+A069,2,Suggested,Tray,Export,tray/nightly/idle-dark-ink-16.png,16×16 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A070,2,Suggested,Tray,Export,tray/nightly/idle-dark-ink-22.png,22×22 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A071,2,Suggested,Tray,Export,tray/nightly/idle-dark-ink-24.png,24×24 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A072,2,Suggested,Tray,Export,tray/nightly/idle-dark-ink-32.png,32×32 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A073,2,Suggested,Tray,Export,tray/nightly/idle-dark-ink-44.png,44×44 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A074,2,Suggested,Tray,Export,tray/nightly/idle-dark-ink-48.png,48×48 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A075,2,Suggested,Tray,Export,tray/nightly/idle-dark-ink-64.png,64×64 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A076,2,Suggested,Tray,Export,tray/nightly/idle-light-ink-16.png,16×16 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A077,2,Suggested,Tray,Export,tray/nightly/idle-light-ink-22.png,22×22 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A078,2,Suggested,Tray,Export,tray/nightly/idle-light-ink-24.png,24×24 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A079,2,Suggested,Tray,Export,tray/nightly/idle-light-ink-32.png,32×32 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A080,2,Suggested,Tray,Export,tray/nightly/idle-light-ink-44.png,44×44 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A081,2,Suggested,Tray,Export,tray/nightly/idle-light-ink-48.png,48×48 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A082,2,Suggested,Tray,Export,tray/nightly/idle-light-ink-64.png,64×64 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A083,2,Suggested,Tray,Export,tray/nightly/waiting-dark-ink-16.png,16×16 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A084,2,Suggested,Tray,Export,tray/nightly/waiting-dark-ink-22.png,22×22 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A085,2,Suggested,Tray,Export,tray/nightly/waiting-dark-ink-24.png,24×24 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A086,2,Suggested,Tray,Export,tray/nightly/waiting-dark-ink-32.png,32×32 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A087,2,Suggested,Tray,Export,tray/nightly/waiting-dark-ink-44.png,44×44 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A088,2,Suggested,Tray,Export,tray/nightly/waiting-dark-ink-48.png,48×48 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A089,2,Suggested,Tray,Export,tray/nightly/waiting-dark-ink-64.png,64×64 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A090,2,Suggested,Tray,Export,tray/nightly/waiting-light-ink-16.png,16×16 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A091,2,Suggested,Tray,Export,tray/nightly/waiting-light-ink-22.png,22×22 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A092,2,Suggested,Tray,Export,tray/nightly/waiting-light-ink-24.png,24×24 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A093,2,Suggested,Tray,Export,tray/nightly/waiting-light-ink-32.png,32×32 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A094,2,Suggested,Tray,Export,tray/nightly/waiting-light-ink-44.png,44×44 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A095,2,Suggested,Tray,Export,tray/nightly/waiting-light-ink-48.png,48×48 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A096,2,Suggested,Tray,Export,tray/nightly/waiting-light-ink-64.png,64×64 transparent sRGB,Tray raster; choose matching panel contrast and scale. Add nightly cutout only to nightly.,Q36 Q463 Q614 Q816
+A097,1,Core,Type and licenses,Bundle,vendor/inter-roman.var.woff2,"UI 400/500/600, tabular figures","Local resources, no runtime CDN. Suggested names; lock upstream versions.",Q723 Q724 Q725 Q946 Q462 Q379
+A098,1,Core,Type and licenses,Bundle,vendor/inter-italic.var.woff2,Markdown emphasis,"Local resources, no runtime CDN. Suggested names; lock upstream versions.",Q723 Q724 Q725 Q946 Q462 Q379
+A099,1,Core,Type and licenses,Bundle,vendor/jetbrains-mono-roman.var.woff2,"Code, diff and terminal 400/700","Local resources, no runtime CDN. Suggested names; lock upstream versions.",Q723 Q724 Q725 Q946 Q462 Q379
+A100,1,Core,Type and licenses,Bundle,vendor/jetbrains-mono-italic.var.woff2,Italic code and terminal text,"Local resources, no runtime CDN. Suggested names; lock upstream versions.",Q723 Q724 Q725 Q946 Q462 Q379
+A101,1,Core,Type and licenses,Bundle,vendor/inter-OFL.txt,Inter full upstream notice,"Local resources, no runtime CDN. Suggested names; lock upstream versions.",Q723 Q724 Q725 Q946 Q462 Q379
+A102,1,Core,Type and licenses,Bundle,vendor/jetbrains-mono-OFL.txt,JetBrains Mono full upstream notice,"Local resources, no runtime CDN. Suggested names; lock upstream versions.",Q723 Q724 Q725 Q946 Q462 Q379
+A103,1,Core,Type and licenses,Bundle,vendor/lucide-LICENSE.txt,Lucide plus inherited notices,"Local resources, no runtime CDN. Suggested names; lock upstream versions.",Q723 Q724 Q725 Q946 Q462 Q379
+A104,1,Core,Type and licenses,Bundle,vendor/katex-fonts.manifest,"Resolved math faces, each exact file and license from pinned KaTeX build; lazy load","Local resources, no runtime CDN. Suggested names; lock upstream versions.",Q723 Q724 Q725 Q946 Q462 Q379
+A105,1,Core,Type and licenses,Bundle,vendor/third-party-notices.txt,"Generated inventory of code, grammars, fonts, vendor SDK and native assets","Local resources, no runtime CDN. Suggested names; lock upstream versions.",Q723 Q724 Q725 Q946 Q462 Q379
+A106,1,Suggested,Icon: Navigation,Import,lucide-react/House,16–20 CSS px; currentColor; reusable SVG,Home; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A107,1,Suggested,Icon: Navigation,Import,lucide-react/SquarePen,16–20 CSS px; currentColor; reusable SVG,New session; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A108,1,Suggested,Icon: Navigation,Import,lucide-react/Search,16–20 CSS px; currentColor; reusable SVG,Search; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A109,1,Suggested,Icon: Navigation,Import,lucide-react/Settings,16–20 CSS px; currentColor; reusable SVG,Settings; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A110,1,Suggested,Icon: Navigation,Import,lucide-react/PanelLeft,16–20 CSS px; currentColor; reusable SVG,Sidebar; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A111,1,Suggested,Icon: Navigation,Import,lucide-react/PanelRight,16–20 CSS px; currentColor; reusable SVG,Details; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A112,1,Suggested,Icon: Navigation,Import,lucide-react/PanelBottom,16–20 CSS px; currentColor; reusable SVG,Bottom dock; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A113,1,Suggested,Icon: Navigation,Import,lucide-react/ArrowLeft,16–20 CSS px; currentColor; reusable SVG,Back; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A114,1,Suggested,Icon: Navigation,Import,lucide-react/ArrowRight,16–20 CSS px; currentColor; reusable SVG,Forward; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A115,1,Suggested,Icon: Navigation,Import,lucide-react/ChevronDown,16–20 CSS px; currentColor; reusable SVG,Expand; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A116,1,Suggested,Icon: Navigation,Import,lucide-react/ChevronRight,16–20 CSS px; currentColor; reusable SVG,Collapsed; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A117,1,Suggested,Icon: Navigation,Import,lucide-react/ChevronUp,16–20 CSS px; currentColor; reusable SVG,Previous; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A118,1,Suggested,Icon: Navigation,Import,lucide-react/ChevronLeft,16–20 CSS px; currentColor; reusable SVG,Previous page; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A119,1,Suggested,Icon: Navigation,Import,lucide-react/Ellipsis,16–20 CSS px; currentColor; reusable SVG,More; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A120,1,Suggested,Icon: Navigation,Import,lucide-react/ListFilter,16–20 CSS px; currentColor; reusable SVG,Filter; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A121,1,Suggested,Icon: Navigation,Import,lucide-react/Check,16–20 CSS px; currentColor; reusable SVG,Selected; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A122,1,Suggested,Icon: Navigation,Import,lucide-react/X,16–20 CSS px; currentColor; reusable SVG,Close; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A123,1,Suggested,Icon: Navigation,Import,lucide-react/Plus,16–20 CSS px; currentColor; reusable SVG,Add; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A124,1,Suggested,Icon: Navigation,Import,lucide-react/Minus,16–20 CSS px; currentColor; reusable SVG,Minimize; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A125,1,Suggested,Icon: Navigation,Import,lucide-react/Square,16–20 CSS px; currentColor; reusable SVG,Maximize; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A126,1,Suggested,Icon: Navigation,Import,lucide-react/Copy,16–20 CSS px; currentColor; reusable SVG,Copy or restore window; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A127,1,Suggested,Icon: Navigation,Import,lucide-react/Maximize,16–20 CSS px; currentColor; reusable SVG,Focus view; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A128,1,Suggested,Icon: Navigation,Import,lucide-react/Minimize,16–20 CSS px; currentColor; reusable SVG,Leave focus view; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A129,1,Suggested,Icon: Navigation,Import,lucide-react/ExternalLink,16–20 CSS px; currentColor; reusable SVG,Open external target; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A130,1,Suggested,Icon: Navigation,Import,lucide-react/Menu,16–20 CSS px; currentColor; reusable SVG,Narrow navigation; include visible label or accessible name.,Q56 Q57 Q888 Q1495 Q725
+A131,1,Suggested,Icon: Feedback,Import,lucide-react/LoaderCircle,16–20 CSS px; currentColor; reusable SVG,Working ring; include visible label or accessible name.,Q158 Q228 Q335 Q1041 Q1498 Q725
+A132,1,Suggested,Icon: Feedback,Import,lucide-react/CircleQuestionMark,16–20 CSS px; currentColor; reusable SVG,Needs you; include visible label or accessible name.,Q158 Q228 Q335 Q1041 Q1498 Q725
+A133,1,Suggested,Icon: Feedback,Import,lucide-react/CircleCheck,16–20 CSS px; currentColor; reusable SVG,Done; include visible label or accessible name.,Q158 Q228 Q335 Q1041 Q1498 Q725
+A134,1,Suggested,Icon: Feedback,Import,lucide-react/CircleX,16–20 CSS px; currentColor; reusable SVG,Failed; include visible label or accessible name.,Q158 Q228 Q335 Q1041 Q1498 Q725
+A135,1,Suggested,Icon: Feedback,Import,lucide-react/ShieldExclamationPoint,16–20 CSS px; currentColor; reusable SVG,Full access; include visible label or accessible name.,Q158 Q228 Q335 Q1041 Q1498 Q725
+A136,1,Suggested,Icon: Feedback,Import,lucide-react/Dot,16–20 CSS px; currentColor; reusable SVG,Unread or unsaved; include visible label or accessible name.,Q158 Q228 Q335 Q1041 Q1498 Q725
+A137,1,Suggested,Icon: Feedback,Import,lucide-react/TriangleExclamationPoint,16–20 CSS px; currentColor; reusable SVG,Warning; include visible label or accessible name.,Q158 Q228 Q335 Q1041 Q1498 Q725
+A138,1,Suggested,Icon: Feedback,Import,lucide-react/Info,16–20 CSS px; currentColor; reusable SVG,Details; include visible label or accessible name.,Q158 Q228 Q335 Q1041 Q1498 Q725
+A139,1,Suggested,Icon: Feedback,Import,lucide-react/RefreshCw,16–20 CSS px; currentColor; reusable SVG,Refresh; include visible label or accessible name.,Q158 Q228 Q335 Q1041 Q1498 Q725
+A140,1,Suggested,Icon: Feedback,Import,lucide-react/RotateCw,16–20 CSS px; currentColor; reusable SVG,Retry; include visible label or accessible name.,Q158 Q228 Q335 Q1041 Q1498 Q725
+A141,1,Suggested,Icon: Feedback,Import,lucide-react/Clock,16–20 CSS px; currentColor; reusable SVG,Waiting; include visible label or accessible name.,Q158 Q228 Q335 Q1041 Q1498 Q725
+A142,1,Suggested,Icon: Feedback,Import,lucide-react/CircleStop,16–20 CSS px; currentColor; reusable SVG,Stopped; include visible label or accessible name.,Q158 Q228 Q335 Q1041 Q1498 Q725
+A143,1,Suggested,Icon: Feedback,Import,lucide-react/WifiOff,16–20 CSS px; currentColor; reusable SVG,Offline; include visible label or accessible name.,Q158 Q228 Q335 Q1041 Q1498 Q725
+A144,1,Suggested,Icon: Feedback,Import,lucide-react/Lock,16–20 CSS px; currentColor; reusable SVG,Restricted; include visible label or accessible name.,Q158 Q228 Q335 Q1041 Q1498 Q725
+A145,1,Suggested,Icon: Feedback,Import,lucide-react/Eye,16–20 CSS px; currentColor; reusable SVG,Preview or read only; include visible label or accessible name.,Q158 Q228 Q335 Q1041 Q1498 Q725
+A146,1,Suggested,Icon: Feedback,Import,lucide-react/EyeOff,16–20 CSS px; currentColor; reusable SVG,Hidden; include visible label or accessible name.,Q158 Q228 Q335 Q1041 Q1498 Q725
+A147,1,Suggested,Icon: Feedback,Import,lucide-react/ShieldCheck,16–20 CSS px; currentColor; reusable SVG,Trusted; include visible label or accessible name.,Q158 Q228 Q335 Q1041 Q1498 Q725
+A148,1,Suggested,Icon: Feedback,Import,lucide-react/ShieldQuestionMark,16–20 CSS px; currentColor; reusable SVG,Trust request; include visible label or accessible name.,Q158 Q228 Q335 Q1041 Q1498 Q725
+A149,1,Suggested,Icon: Setup,Import,lucide-react/Download,16–20 CSS px; currentColor; reusable SVG,Install; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A150,1,Suggested,Icon: Setup,Import,lucide-react/LogIn,16–20 CSS px; currentColor; reusable SVG,Sign in; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A151,1,Suggested,Icon: Setup,Import,lucide-react/LogOut,16–20 CSS px; currentColor; reusable SVG,Sign out; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A152,1,Suggested,Icon: Setup,Import,lucide-react/Package,16–20 CSS px; currentColor; reusable SVG,Package or version; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A153,1,Suggested,Icon: Setup,Import,lucide-react/CircleArrowUp,16–20 CSS px; currentColor; reusable SVG,Update; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A154,1,Suggested,Icon: Setup,Import,lucide-react/Wrench,16–20 CSS px; currentColor; reusable SVG,Repair; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A155,1,Suggested,Icon: Setup,Import,lucide-react/Monitor,16–20 CSS px; currentColor; reusable SVG,Display; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A156,1,Suggested,Icon: Setup,Import,lucide-react/Moon,16–20 CSS px; currentColor; reusable SVG,Dark; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A157,1,Suggested,Icon: Setup,Import,lucide-react/Sun,16–20 CSS px; currentColor; reusable SVG,Light; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A158,1,Suggested,Icon: Setup,Import,lucide-react/Contrast,16–20 CSS px; currentColor; reusable SVG,High contrast; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A159,1,Suggested,Icon: Setup,Import,lucide-react/Palette,16–20 CSS px; currentColor; reusable SVG,Appearance; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A160,1,Suggested,Icon: Setup,Import,lucide-react/Keyboard,16–20 CSS px; currentColor; reusable SVG,Shortcuts; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A161,1,Suggested,Icon: Setup,Import,lucide-react/Languages,16–20 CSS px; currentColor; reusable SVG,Language; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A162,1,Suggested,Icon: Setup,Import,lucide-react/PersonWheelchairMobility,16–20 CSS px; currentColor; reusable SVG,Access; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A163,1,Suggested,Icon: Setup,Import,lucide-react/BookOpen,16–20 CSS px; currentColor; reusable SVG,Docs; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A164,1,Suggested,Icon: Setup,Import,lucide-react/Bug,16–20 CSS px; currentColor; reusable SVG,Report; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A165,1,Suggested,Icon: Setup,Import,lucide-react/FileText,16–20 CSS px; currentColor; reusable SVG,License or text; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A166,1,Suggested,Icon: Setup,Import,lucide-react/HardDrive,16–20 CSS px; currentColor; reusable SVG,Storage; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A167,1,Suggested,Icon: Setup,Import,lucide-react/DatabaseBackup,16–20 CSS px; currentColor; reusable SVG,Backup; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A168,1,Suggested,Icon: Setup,Import,lucide-react/FolderOpen,16–20 CSS px; currentColor; reusable SVG,Locate or open project; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A169,1,Suggested,Icon: Setup,Import,lucide-react/FolderPlus,16–20 CSS px; currentColor; reusable SVG,Add project; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A170,1,Suggested,Icon: Setup,Import,lucide-react/Link,16–20 CSS px; currentColor; reusable SVG,Clone URL; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A171,1,Suggested,Icon: Setup,Import,lucide-react/Laptop,16–20 CSS px; currentColor; reusable SVG,Local host; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A172,1,Suggested,Icon: Setup,Import,lucide-react/Plug,16–20 CSS px; currentColor; reusable SVG,Connection; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A173,1,Suggested,Icon: Setup,Import,lucide-react/KeyRound,16–20 CSS px; currentColor; reusable SVG,Credential reference; include visible label or accessible name.,Q392 Q393 Q459 Q846 Q1083 Q725
+A174,1,Suggested,Icon: Conversation,Import,lucide-react/Send,16–20 CSS px; currentColor; reusable SVG,Send; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A175,1,Suggested,Icon: Conversation,Import,lucide-react/SquareStop,16–20 CSS px; currentColor; reusable SVG,Stop; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A176,1,Suggested,Icon: Conversation,Import,lucide-react/Paperclip,16–20 CSS px; currentColor; reusable SVG,Attachment; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A177,1,Suggested,Icon: Conversation,Import,lucide-react/Image,16–20 CSS px; currentColor; reusable SVG,Image; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A178,1,Suggested,Icon: Conversation,Import,lucide-react/File,16–20 CSS px; currentColor; reusable SVG,File; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A179,1,Suggested,Icon: Conversation,Import,lucide-react/Folder,16–20 CSS px; currentColor; reusable SVG,Folder; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A180,1,Suggested,Icon: Conversation,Import,lucide-react/AtSign,16–20 CSS px; currentColor; reusable SVG,Mention; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A181,1,Suggested,Icon: Conversation,Import,lucide-react/Slash,16–20 CSS px; currentColor; reusable SVG,Command; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A182,1,Suggested,Icon: Conversation,Import,lucide-react/ListChecks,16–20 CSS px; currentColor; reusable SVG,Plan or checklist; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A183,1,Suggested,Icon: Conversation,Import,lucide-react/Brain,16–20 CSS px; currentColor; reusable SVG,Thinking level; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A184,1,Suggested,Icon: Conversation,Import,lucide-react/Gauge,16–20 CSS px; currentColor; reusable SVG,Context details; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A185,1,Suggested,Icon: Conversation,Import,lucide-react/MessageSquare,16–20 CSS px; currentColor; reusable SVG,Reply; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A186,1,Suggested,Icon: Conversation,Import,lucide-react/MessagesSquare,16–20 CSS px; currentColor; reusable SVG,Conversation; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A187,1,Suggested,Icon: Conversation,Import,lucide-react/ArrowDown,16–20 CSS px; currentColor; reusable SVG,Latest; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A188,1,Suggested,Icon: Conversation,Import,lucide-react/ArrowUp,16–20 CSS px; currentColor; reusable SVG,Earlier; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A189,1,Suggested,Icon: Conversation,Import,lucide-react/TextQuote,16–20 CSS px; currentColor; reusable SVG,Quoted material; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A190,1,Suggested,Icon: Conversation,Import,lucide-react/Globe,16–20 CSS px; currentColor; reusable SVG,Web; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A191,1,Suggested,Icon: Conversation,Import,lucide-react/Code,16–20 CSS px; currentColor; reusable SVG,Code block; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A192,1,Suggested,Icon: Conversation,Import,lucide-react/Terminal,16–20 CSS px; currentColor; reusable SVG,Command; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A193,1,Suggested,Icon: Conversation,Import,lucide-react/FilePen,16–20 CSS px; currentColor; reusable SVG,Edit; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A194,1,Suggested,Icon: Conversation,Import,lucide-react/FileSearch,16–20 CSS px; currentColor; reusable SVG,Read or find; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A195,1,Suggested,Icon: Conversation,Import,lucide-react/ListTree,16–20 CSS px; currentColor; reusable SVG,Grouped steps; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A196,1,Suggested,Icon: Conversation,Import,lucide-react/Timer,16–20 CSS px; currentColor; reusable SVG,Elapsed; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A197,1,Suggested,Icon: Conversation,Import,lucide-react/ArrowsFromAxisDashedHorizontal,16–20 CSS px; currentColor; reusable SVG,Expand context; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A198,1,Suggested,Icon: Conversation,Import,lucide-react/ArrowsToAxisDashedHorizontal,16–20 CSS px; currentColor; reusable SVG,Fold context; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A199,1,Suggested,Icon: Conversation,Import,lucide-react/ClipboardCheck,16–20 CSS px; currentColor; reusable SVG,Copied; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A200,1,Suggested,Icon: Conversation,Import,lucide-react/CirclePlus,16–20 CSS px; currentColor; reusable SVG,Added; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A201,1,Suggested,Icon: Conversation,Import,lucide-react/CircleMinus,16–20 CSS px; currentColor; reusable SVG,Removed; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A202,1,Suggested,Icon: Conversation,Import,lucide-react/Pencil,16–20 CSS px; currentColor; reusable SVG,Edit text; include visible label or accessible name.,Q47 Q116 Q118 Q122 Q414 Q427 Q1016 Q1035 Q1493 Q725
+A203,1,Suggested,Icon: Approvals,Import,lucide-react/Shield,16–20 CSS px; currentColor; reusable SVG,Ask; include visible label or accessible name.,Q125 Q126 Q429 Q1042 Q1044 Q1239 Q725
+A204,1,Suggested,Icon: Approvals,Import,lucide-react/FileCheck,16–20 CSS px; currentColor; reusable SVG,Accept edits; include visible label or accessible name.,Q125 Q126 Q429 Q1042 Q1044 Q1239 Q725
+A205,1,Suggested,Icon: Approvals,Import,lucide-react/ShieldOff,16–20 CSS px; currentColor; reusable SVG,Protection off; include visible label or accessible name.,Q125 Q126 Q429 Q1042 Q1044 Q1239 Q725
+A206,1,Suggested,Icon: Approvals,Import,lucide-react/Ban,16–20 CSS px; currentColor; reusable SVG,Deny; include visible label or accessible name.,Q125 Q126 Q429 Q1042 Q1044 Q1239 Q725
+A207,1,Suggested,Icon: Approvals,Import,lucide-react/CheckCheck,16–20 CSS px; currentColor; reusable SVG,Approved; include visible label or accessible name.,Q125 Q126 Q429 Q1042 Q1044 Q1239 Q725
+A208,1,Suggested,Icon: Approvals,Import,lucide-react/CirclePause,16–20 CSS px; currentColor; reusable SVG,Paused; include visible label or accessible name.,Q125 Q126 Q429 Q1042 Q1044 Q1239 Q725
+A209,1,Suggested,Icon: Approvals,Import,lucide-react/FileExclamationPoint,16–20 CSS px; currentColor; reusable SVG,Sensitive target; include visible label or accessible name.,Q125 Q126 Q429 Q1042 Q1044 Q1239 Q725
+A210,1,Suggested,Icon: Approvals,Import,lucide-react/FingerprintPattern,16–20 CSS px; currentColor; reusable SVG,Permission identity; include visible label or accessible name.,Q125 Q126 Q429 Q1042 Q1044 Q1239 Q725
+A211,1,Suggested,Icon: Approvals,Import,lucide-react/MapPin,16–20 CSS px; currentColor; reusable SVG,Working directory; include visible label or accessible name.,Q125 Q126 Q429 Q1042 Q1044 Q1239 Q725
+A212,1,Suggested,Icon: Approvals,Import,lucide-react/SquareCheck,16–20 CSS px; currentColor; reusable SVG,Selected scope; include visible label or accessible name.,Q125 Q126 Q429 Q1042 Q1044 Q1239 Q725
+A213,1,Suggested,Icon: Approvals,Import,lucide-react/SquareDashed,16–20 CSS px; currentColor; reusable SVG,Unchecked scope; include visible label or accessible name.,Q125 Q126 Q429 Q1042 Q1044 Q1239 Q725
+A214,1,Suggested,Icon: Changes and recovery,Import,lucide-react/GitBranch,16–20 CSS px; currentColor; reusable SVG,Branch; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A215,1,Suggested,Icon: Changes and recovery,Import,lucide-react/GitCommitHorizontal,16–20 CSS px; currentColor; reusable SVG,Commit; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A216,1,Suggested,Icon: Changes and recovery,Import,lucide-react/GitCompare,16–20 CSS px; currentColor; reusable SVG,Review; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A217,1,Suggested,Icon: Changes and recovery,Import,lucide-react/GitFork,16–20 CSS px; currentColor; reusable SVG,Fork; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A218,1,Suggested,Icon: Changes and recovery,Import,lucide-react/GitMerge,16–20 CSS px; currentColor; reusable SVG,Merge; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A219,1,Suggested,Icon: Changes and recovery,Import,lucide-react/Diff,16–20 CSS px; currentColor; reusable SVG,Unified diff; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A220,1,Suggested,Icon: Changes and recovery,Import,lucide-react/Columns2,16–20 CSS px; currentColor; reusable SVG,Side by side; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A221,1,Suggested,Icon: Changes and recovery,Import,lucide-react/Rows2,16–20 CSS px; currentColor; reusable SVG,Combined; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A222,1,Suggested,Icon: Changes and recovery,Import,lucide-react/FileDiff,16–20 CSS px; currentColor; reusable SVG,Changed file; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A223,1,Suggested,Icon: Changes and recovery,Import,lucide-react/FilePlus,16–20 CSS px; currentColor; reusable SVG,New file; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A224,1,Suggested,Icon: Changes and recovery,Import,lucide-react/FileMinus,16–20 CSS px; currentColor; reusable SVG,Deleted file; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A225,1,Suggested,Icon: Changes and recovery,Import,lucide-react/FileSymlink,16–20 CSS px; currentColor; reusable SVG,Link; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A226,1,Suggested,Icon: Changes and recovery,Import,lucide-react/FolderTree,16–20 CSS px; currentColor; reusable SVG,Tree; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A227,1,Suggested,Icon: Changes and recovery,Import,lucide-react/List,16–20 CSS px; currentColor; reusable SVG,Flat list; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A228,1,Suggested,Icon: Changes and recovery,Import,lucide-react/Undo2,16–20 CSS px; currentColor; reusable SVG,Undo; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A229,1,Suggested,Icon: Changes and recovery,Import,lucide-react/Redo2,16–20 CSS px; currentColor; reusable SVG,Redo; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A230,1,Suggested,Icon: Changes and recovery,Import,lucide-react/RotateCcwClock,16–20 CSS px; currentColor; reusable SVG,Restore history; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A231,1,Suggested,Icon: Changes and recovery,Import,lucide-react/RotateCcw,16–20 CSS px; currentColor; reusable SVG,Go back; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A232,1,Suggested,Icon: Changes and recovery,Import,lucide-react/ArchiveArrowUp,16–20 CSS px; currentColor; reusable SVG,Restore archive; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A233,1,Suggested,Icon: Changes and recovery,Import,lucide-react/Trash,16–20 CSS px; currentColor; reusable SVG,Delete; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A234,1,Suggested,Icon: Changes and recovery,Import,lucide-react/Eraser,16–20 CSS px; currentColor; reusable SVG,Discard; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A235,1,Suggested,Icon: Changes and recovery,Import,lucide-react/ZoomIn,16–20 CSS px; currentColor; reusable SVG,Zoom in; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A236,1,Suggested,Icon: Changes and recovery,Import,lucide-react/ZoomOut,16–20 CSS px; currentColor; reusable SVG,Zoom out; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A237,1,Suggested,Icon: Changes and recovery,Import,lucide-react/TextWrap,16–20 CSS px; currentColor; reusable SVG,Wrap; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A238,1,Suggested,Icon: Changes and recovery,Import,lucide-react/Binary,16–20 CSS px; currentColor; reusable SVG,Binary change; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A239,1,Suggested,Icon: Changes and recovery,Import,lucide-react/ArrowUpDown,16–20 CSS px; currentColor; reusable SVG,Sort; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A240,1,Suggested,Icon: Changes and recovery,Import,lucide-react/Funnel,16–20 CSS px; currentColor; reusable SVG,Filter changes; include visible label or accessible name.,Q49 Q53 Q133 Q134 Q198 Q441 Q1280 Q1500 Q725
+A241,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/Inbox,16–20 CSS px; currentColor; reusable SVG,Needs you list; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A242,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/Pin,16–20 CSS px; currentColor; reusable SVG,Pin; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A243,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/PinOff,16–20 CSS px; currentColor; reusable SVG,Unpin; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A244,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/AlarmClock,16–20 CSS px; currentColor; reusable SVG,Snooze; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A245,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/Bell,16–20 CSS px; currentColor; reusable SVG,Notification; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A246,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/BellOff,16–20 CSS px; currentColor; reusable SVG,Mute; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A247,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/Mail,16–20 CSS px; currentColor; reusable SVG,Unread; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A248,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/MailOpen,16–20 CSS px; currentColor; reusable SVG,Read; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A249,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/Archive,16–20 CSS px; currentColor; reusable SVG,Archive; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A250,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/CirclePlay,16–20 CSS px; currentColor; reusable SVG,Continue; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A251,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/Pause,16–20 CSS px; currentColor; reusable SVG,Pause; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A252,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/Play,16–20 CSS px; currentColor; reusable SVG,Run; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A253,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/ListOrdered,16–20 CSS px; currentColor; reusable SVG,Queued; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A254,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/GripVertical,16–20 CSS px; currentColor; reusable SVG,Reorder; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A255,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/Repeat,16–20 CSS px; currentColor; reusable SVG,Run again; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A256,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/ArrowRightLeft,16–20 CSS px; currentColor; reusable SVG,Hand over; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A257,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/Lightbulb,16–20 CSS px; currentColor; reusable SVG,Idea; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A258,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/NotebookPen,16–20 CSS px; currentColor; reusable SVG,Private notes; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A259,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/Target,16–20 CSS px; currentColor; reusable SVG,Goal; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A260,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/Activity,16–20 CSS px; currentColor; reusable SVG,Resource usage; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A261,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/Cpu,16–20 CSS px; currentColor; reusable SVG,Processor; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A262,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/MemoryStick,16–20 CSS px; currentColor; reusable SVG,Memory; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A263,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/BatteryLow,16–20 CSS px; currentColor; reusable SVG,Low power; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A264,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/Layers,16–20 CSS px; currentColor; reusable SVG,Worktrees; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A265,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/AppWindow,16–20 CSS px; currentColor; reusable SVG,New window; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A266,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/Power,16–20 CSS px; currentColor; reusable SVG,Quit; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A267,2,Suggested,Icon: Sessions and notifications,Import,lucide-react/ChevronsUpDown,16–20 CSS px; currentColor; reusable SVG,Picker; include visible label or accessible name.,Q40 Q238 Q463 Q760 Q985 Q1496 Q725
+A268,3,Suggested,Icon: Review and development,Import,lucide-react/GitPullRequest,16–20 CSS px; currentColor; reusable SVG,Pull request; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A269,3,Suggested,Icon: Review and development,Import,lucide-react/GitPullRequestClosed,16–20 CSS px; currentColor; reusable SVG,Closed request; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A270,3,Suggested,Icon: Review and development,Import,lucide-react/GitPullRequestDraft,16–20 CSS px; currentColor; reusable SVG,Draft; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A271,3,Suggested,Icon: Review and development,Import,lucide-react/GitPullRequestArrow,16–20 CSS px; currentColor; reusable SVG,Open request; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A272,3,Suggested,Icon: Review and development,Import,lucide-react/ArrowUpFromLine,16–20 CSS px; currentColor; reusable SVG,Push; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A273,3,Suggested,Icon: Review and development,Import,lucide-react/ArrowDownToLine,16–20 CSS px; currentColor; reusable SVG,Fetch; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A274,3,Suggested,Icon: Review and development,Import,lucide-react/GitPullRequestCreate,16–20 CSS px; currentColor; reusable SVG,Create request; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A275,3,Suggested,Icon: Review and development,Import,lucide-react/GitCompareArrows,16–20 CSS px; currentColor; reusable SVG,Update from base; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A276,3,Suggested,Icon: Review and development,Import,lucide-react/GitBranchPlus,16–20 CSS px; currentColor; reusable SVG,Create branch; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A277,3,Suggested,Icon: Review and development,Import,lucide-react/Merge,16–20 CSS px; currentColor; reusable SVG,Resolve conflict; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A278,3,Suggested,Icon: Review and development,Import,lucide-react/MessageSquarePlus,16–20 CSS px; currentColor; reusable SVG,Comment; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A279,3,Suggested,Icon: Review and development,Import,lucide-react/MessageSquareReply,16–20 CSS px; currentColor; reusable SVG,Reply; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A280,3,Suggested,Icon: Review and development,Import,lucide-react/SendHorizontal,16–20 CSS px; currentColor; reusable SVG,Send selection; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A281,3,Suggested,Icon: Review and development,Import,lucide-react/TestTube,16–20 CSS px; currentColor; reusable SVG,Project checks; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A282,3,Suggested,Icon: Review and development,Import,lucide-react/ListTodo,16–20 CSS px; currentColor; reusable SVG,Tasks; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A283,3,Suggested,Icon: Review and development,Import,lucide-react/SquareCheckBig,16–20 CSS px; currentColor; reusable SVG,Reviewed; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A284,3,Suggested,Icon: Review and development,Import,lucide-react/ClipboardList,16–20 CSS px; currentColor; reusable SVG,Results; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A285,3,Suggested,Icon: Review and development,Import,lucide-react/CircleDashed,16–20 CSS px; currentColor; reusable SVG,Pending; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A286,3,Suggested,Icon: Review and development,Import,lucide-react/CircleSlash,16–20 CSS px; currentColor; reusable SVG,Skipped; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A287,3,Suggested,Icon: Review and development,Import,lucide-react/BadgeCheck,16–20 CSS px; currentColor; reusable SVG,Settled; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A288,3,Suggested,Icon: Review and development,Import,lucide-react/FileCode,16–20 CSS px; currentColor; reusable SVG,Source; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A289,3,Suggested,Icon: Review and development,Import,lucide-react/FileImage,16–20 CSS px; currentColor; reusable SVG,Image file; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A290,3,Suggested,Icon: Review and development,Import,lucide-react/FileBraces,16–20 CSS px; currentColor; reusable SVG,Settings file; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A291,3,Suggested,Icon: Review and development,Import,lucide-react/FileLock,16–20 CSS px; currentColor; reusable SVG,Read only file; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A292,3,Suggested,Icon: Review and development,Import,lucide-react/Save,16–20 CSS px; currentColor; reusable SVG,Save; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A293,3,Suggested,Icon: Review and development,Import,lucide-react/FilePlusCorner,16–20 CSS px; currentColor; reusable SVG,New document; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A294,3,Suggested,Icon: Review and development,Import,lucide-react/PencilLine,16–20 CSS px; currentColor; reusable SVG,Rename; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A295,3,Suggested,Icon: Review and development,Import,lucide-react/FolderClosed,16–20 CSS px; currentColor; reusable SVG,Closed folder; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A296,3,Suggested,Icon: Review and development,Import,lucide-react/TextSearch,16–20 CSS px; currentColor; reusable SVG,Search text; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A297,3,Suggested,Icon: Review and development,Import,lucide-react/Replace,16–20 CSS px; currentColor; reusable SVG,Replace; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A298,3,Suggested,Icon: Review and development,Import,lucide-react/CaseSensitive,16–20 CSS px; currentColor; reusable SVG,Match case; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A299,3,Suggested,Icon: Review and development,Import,lucide-react/Regex,16–20 CSS px; currentColor; reusable SVG,Pattern; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A300,3,Suggested,Icon: Review and development,Import,lucide-react/Camera,16–20 CSS px; currentColor; reusable SVG,Screenshot; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A301,3,Suggested,Icon: Review and development,Import,lucide-react/ClipboardPaste,16–20 CSS px; currentColor; reusable SVG,Paste; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A302,3,Suggested,Icon: Review and development,Import,lucide-react/FileTerminal,16–20 CSS px; currentColor; reusable SVG,Script; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A303,3,Suggested,Icon: Review and development,Import,lucide-react/CircleEllipsis,16–20 CSS px; currentColor; reusable SVG,More results; include visible label or accessible name.,Q50 Q147 Q149 Q442 Q443 Q783 Q1062 Q1073 Q1475 Q725
+A304,3,Suggested,Icon: Optional tools,Import,lucide-react/BookBookmark,16–20 CSS px; currentColor; reusable SVG,Skills; include visible label or accessible name.,Q844 Q845 Q866 Q1083 Q1458 Q725
+A305,3,Suggested,Icon: Optional tools,Import,lucide-react/Puzzle,16–20 CSS px; currentColor; reusable SVG,Plugins; include visible label or accessible name.,Q844 Q845 Q866 Q1083 Q1458 Q725
+A306,3,Suggested,Icon: Optional tools,Import,lucide-react/Blocks,16–20 CSS px; currentColor; reusable SVG,Tools; include visible label or accessible name.,Q844 Q845 Q866 Q1083 Q1458 Q725
+A307,3,Suggested,Icon: Optional tools,Import,lucide-react/Server,16–20 CSS px; currentColor; reusable SVG,MCP server; include visible label or accessible name.,Q844 Q845 Q866 Q1083 Q1458 Q725
+A308,3,Suggested,Icon: Optional tools,Import,lucide-react/Cable,16–20 CSS px; currentColor; reusable SVG,Connect; include visible label or accessible name.,Q844 Q845 Q866 Q1083 Q1458 Q725
+A309,3,Suggested,Icon: Optional tools,Import,lucide-react/Unplug,16–20 CSS px; currentColor; reusable SVG,Disconnect; include visible label or accessible name.,Q844 Q845 Q866 Q1083 Q1458 Q725
+A310,3,Suggested,Icon: Optional tools,Import,lucide-react/Variable,16–20 CSS px; currentColor; reusable SVG,Environment variable; include visible label or accessible name.,Q844 Q845 Q866 Q1083 Q1458 Q725
+A311,3,Suggested,Icon: Optional tools,Import,lucide-react/Braces,16–20 CSS px; currentColor; reusable SVG,Configuration; include visible label or accessible name.,Q844 Q845 Q866 Q1083 Q1458 Q725
+A312,3,Suggested,Icon: Optional tools,Import,lucide-react/FileInput,16–20 CSS px; currentColor; reusable SVG,Import; include visible label or accessible name.,Q844 Q845 Q866 Q1083 Q1458 Q725
+A313,3,Suggested,Icon: Optional tools,Import,lucide-react/FileOutput,16–20 CSS px; currentColor; reusable SVG,Export; include visible label or accessible name.,Q844 Q845 Q866 Q1083 Q1458 Q725
+A314,3,Suggested,Icon: Optional tools,Import,lucide-react/Bookmark,16–20 CSS px; currentColor; reusable SVG,Saved prompt; include visible label or accessible name.,Q844 Q845 Q866 Q1083 Q1458 Q725
+A315,3,Suggested,Icon: Optional tools,Import,lucide-react/SlidersHorizontal,16–20 CSS px; currentColor; reusable SVG,Preset; include visible label or accessible name.,Q844 Q845 Q866 Q1083 Q1458 Q725
+A316,3,Suggested,Icon: Optional tools,Import,lucide-react/Network,16–20 CSS px; currentColor; reusable SVG,Session links; include visible label or accessible name.,Q844 Q845 Q866 Q1083 Q1458 Q725
+A317,3,Suggested,Icon: Optional tools,Import,lucide-react/FlaskConical,16–20 CSS px; currentColor; reusable SVG,Experiments; include visible label or accessible name.,Q844 Q845 Q866 Q1083 Q1458 Q725
+A318,3,Suggested,Icon: Optional tools,Import,lucide-react/Share2,16–20 CSS px; currentColor; reusable SVG,Share; include visible label or accessible name.,Q844 Q845 Q866 Q1083 Q1458 Q725
+A319,3,Suggested,Icon: Optional tools,Import,lucide-react/FileArchive,16–20 CSS px; currentColor; reusable SVG,Archive file; include visible label or accessible name.,Q844 Q845 Q866 Q1083 Q1458 Q725
+A320,3,Suggested,Icon: Optional tools,Import,lucide-react/Trash,16–20 CSS px; currentColor; reusable SVG,Cleanup using the same Delete icon. Label affected data.,Q844 Q845 Q866 Q1083 Q1458 Q725
+A321,3,Suggested,Icon: Optional tools,Import,lucide-react/ShieldBan,16–20 CSS px; currentColor; reusable SVG,Blocked; include visible label or accessible name.,Q844 Q845 Q866 Q1083 Q1458 Q725
+A322,5,Later,Icon: Later only,Import,lucide-react/Mic,16–20 CSS px; currentColor; reusable SVG,Record; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A323,5,Later,Icon: Later only,Import,lucide-react/MicOff,16–20 CSS px; currentColor; reusable SVG,Muted; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A324,5,Later,Icon: Later only,Import,lucide-react/AudioLines,16–20 CSS px; currentColor; reusable SVG,Voice level; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A325,5,Later,Icon: Later only,Import,lucide-react/MousePointer2,16–20 CSS px; currentColor; reusable SVG,Pick element; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A326,5,Later,Icon: Later only,Import,lucide-react/GlobeLock,16–20 CSS px; currentColor; reusable SVG,Site permission; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A327,5,Later,Icon: Later only,Import,lucide-react/CalendarClock,16–20 CSS px; currentColor; reusable SVG,Schedule; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A328,5,Later,Icon: Later only,Import,lucide-react/CalendarX,16–20 CSS px; currentColor; reusable SVG,Missed; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A329,5,Later,Icon: Later only,Import,lucide-react/Workflow,16–20 CSS px; currentColor; reusable SVG,Depends on; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A330,5,Later,Icon: Later only,Import,lucide-react/Flag,16–20 CSS px; currentColor; reusable SVG,Winner; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A331,5,Later,Icon: Later only,Import,lucide-react/ChartNoAxesCombined,16–20 CSS px; currentColor; reusable SVG,Statistics; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A332,5,Later,Icon: Later only,Import,lucide-react/Tags,16–20 CSS px; currentColor; reusable SVG,Tags; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A333,5,Later,Icon: Later only,Import,lucide-react/Smartphone,16–20 CSS px; currentColor; reusable SVG,Phone alerts; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A334,5,Later,Icon: Later only,Import,lucide-react/MonitorUp,16–20 CSS px; currentColor; reusable SVG,Move panel; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A335,5,Later,Icon: Later only,Import,lucide-react/PenTool,16–20 CSS px; currentColor; reusable SVG,Annotate; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A336,5,Later,Icon: Later only,Import,lucide-react/MoveUpRight,16–20 CSS px; currentColor; reusable SVG,Draw arrow; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A337,5,Later,Icon: Later only,Import,lucide-react/Type,16–20 CSS px; currentColor; reusable SVG,Text tool; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A338,5,Later,Icon: Later only,Import,lucide-react/LayoutGrid,16–20 CSS px; currentColor; reusable SVG,Parallel view; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A339,5,Later,Icon: Later only,Import,lucide-react/StepForward,16–20 CSS px; currentColor; reusable SVG,Replay; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A340,5,Later,Icon: Later only,Import,lucide-react/Container,16–20 CSS px; currentColor; reusable SVG,Container; include visible label or accessible name.,Q250 Q251 Q252 Q253 Q762 Q772 Q801 Q808 Q889 Q725
+A341,1,Core,Theme,Code,tokens/light,CSS variables,"Use revised light theme. Test hover, inputs and focus.",Q639 Q1210 Q1217
+A342,1,Core,Theme,Code,tokens/dark,CSS variables,Use revised dark theme. Test nested surfaces.,Q639 Q1210 Q1217
+A343,1,Core,Theme,Code,tokens/high-contrast,CSS variables,"Black, white, full-strength edges, thicker focus, system fallback.",Q1201 Q157
+A344,1,Core,Theme,Code,tokens/alternate-diff,CSS variables,Blue and orange line and word pairs in each theme plus + and −.,Q790 Q1202
+A345,1,Core,Theme,Code,tokens/diff,CSS variables,"Added, removed, word, selected, focused, changed and outdated states.",Q49 Q786 Q790
+A346,1,Core,Theme,Code,tokens/selection,CSS variables,"Text, active row, input, destructive and focus-visible pairings.",Q1204 Q1210
+A347,1,Core,Theme,Bundle,syntax/github-light-default,Shiki theme data,"Verify upstream identifiers in installed version, not display names.",Q1199
+A348,1,Core,Theme,Bundle,syntax/github-dark-default,Shiki theme data,Light text over dark code and both diff fills.,Q1199
+A349,1,Core,Theme,Bundle,syntax/github-light-high-contrast,Shiki theme data,High-contrast code on light.,Q1200
+A350,1,Core,Theme,Bundle,syntax/github-dark-high-contrast,Shiki theme data,High-contrast code on dark.,Q1200
+A351,1,Core,Theme,Bundle,syntax/grammars.manifest,Pinned lazy language data,"Use plain-text fallback, never fetch a missing language at runtime.",Q944 Q1123
+A352,3,Core,Theme,Code,terminal/ansi,"16 colors per theme plus foreground, selection, cursor, bell dot","Test standard and bright pairs, inverse text and monochrome fallback.",Q1203 Q1074 Q1075
+A353,1,Core,State,Code,state/working,CSS or inline SVG,"Open ring with static reduced-motion alternative, named state.",Q828 Q1498
+A354,1,Core,State,Code,state/context,Inline SVG meter,Static fraction or unavailable; label separate from spinner.,Q427
+A355,1,Core,State,Code,state/activity,"Text, badge and shape tokens","Unread, unsaved, pending count, failed, settled, archived, snoozed, queued and offline.",Q34 Q1498 Q1485
+A356,1,Core,State,Code,state/approval,UI component,"Amber edge, risk icon, actor, scope, decision, withdrawn and stale.",Q428 Q1042 Q1044
+A357,1,Core,State,Code,state/full-access,UI component,"Persistent label and red edge, not color alone.",Q44 Q1041
+A358,1,Core,State,Code,state/progress,CSS progress and static line,"Known and unknown progress, quiet timeout and cancel.",Q277 Q894
+A359,1,Core,State,Code,state/review,CSS shapes and text,"Added, removed, moved, changed, checked, reopened, hidden, binary and conflict.",Q49 Q317 Q440 Q785
+A360,1,Core,State,Code,state/scroll-track,CSS marker set,"User message, error and approval marks with keyboard navigation.",Q821
+A361,2,Core,Notifications,Reuse,notification/app,Channel icon plus plain text,No separate agent marks. Protect title on public surfaces.,Q41 Q466
+A362,2,Core,Notifications,Reuse,notification/tone,"System event, one quiet cue",Off by default. No audio file if desktop handles the cue. Avoid duplicate playback.,Q236 Q657
+A363,2,Optional,Notifications,Source,notification/attention.wav,Single nonmusical mono cue if a custom sound is chosen,Only if DND can be respected; use cleared original audio. No terminal bell sound.,Q236 Q1075
+A364,1,Core,Web,Derive,web/favicon.svg,Square SVG,"Stable tile for homepage, docs, privacy, download and changelog.",Q1526 Q1562
+A365,1,Suggested,Web,Export,web/favicon-16.png,16×16,Optical-size tab fallback.,Q1526
+A366,1,Suggested,Web,Export,web/favicon-32.png,32×32,High-density tab fallback.,Q1526
+A367,1,Suggested,Web,Derive,web/favicon.ico,"16, 32, 48 packed from PNGs",Legacy browser fallback from existing rasters.,Q1526
+A368,1,Optional,Web,Export,web/apple-touch-icon.png,180×180 solid PNG,Bookmark icon only if desired. No mobile app implied.,Q1526
+A369,1,Core,Web,Reuse,web/header,Live text and existing mark,"One text lockup for site, docs and press. No separate wordmark needed.",Q1528 Q1562
+A370,4,Core,Web,Generate,web/og.png,1200×630 PNG design target,"Brand, Q1529 sentence and a real release screenshot. Verify mobile crops.",Q1539
+A371,4,Core,Web,Author,web/og.json,"Title, description, canonical URL, absolute image URL, width, height, alt","Generate actual meta tags in static HTML, not injected client-side.",Q1539
+A372,4,Core,Demo,Capture,demo/source.mkv,"20 s, 1920×1080 at 30 fps suggested","Private master from a real build with seeded sessions, no desktop identifiers.",Q1534
+A373,4,Core,Demo,Encode,demo/d7code.webm,"20 s VP9, no audio, controlled playback",Do not fetch video until clicked. No auto-loop.,Q1534
+A374,4,Suggested,Demo,Encode,demo/d7code.mp4,20 s H.264 fallback,"Same frames, not a second recording.",Q1534
+A375,4,Core,Demo,Derive,demo/poster.webp,1280×720,"Still from recording, visible play control outside image.",Q1534
+A376,4,Core,Demo,Author,demo/transcript.md,Descriptive timed text,Describe every demonstrated action and result without needing video.,Q1534 Q1541
+A377,4,Optional,Demo,Author,demo/captions.vtt,Timed text,Add if there is narration or meaningful sound. Do not rely on captions for silent visual explanation.,Q1541
+A378,4,Core,Press,Reuse,press/icon.svg,Stable SVG,Unaltered stable master.,Q1569
+A379,4,Core,Press,Export,press/icon-1024.png,1024×1024 sRGB,"High-resolution raster for articles, derived from stable SVG.",Q1569
+A380,4,Core,Press,Author,press/description.txt,UTF-8 short and paragraph descriptions,"Exact approved sentence, Linux requirement, access qualifications, project and download links.",Q1529 Q1569
+A381,4,Suggested,Press,Generate,press/manifest.json,"Build ID, date, usage notes, captions and checksums",Include source commit and capture settings; no personal metadata.,Q1569
+A382,4,Suggested,Press,Generate,press/d7code-media.zip,Versioned archive,"Stable icon, article images, short description, manifest and notices.",Q1569
+A383,4,Core,Release,Generate,release/downloads.json,"Per version, CPU, format, size, signature, digest and support matrix","Feeds static download, release and rollback pages.",Q1535 Q1536 Q176
+A384,4,Core,Release,Generate,release/notes.md,Single versioned source,"Use identical text in app, site and GitHub release.",Q469 Q1537
+A385,4,Core,Launch,Author,launch/github.md,Copy only,"Release summary, restrictions, stable link, existing hero.",Q1565
+A386,4,Core,Launch,Author,launch/hacker-news.txt,Copy only,Short submission title and project context. No banner.,Q1565
+A387,4,Core,Launch,Author,launch/reddit.md,Copy only,"Adapt per community, link existing captures. No posting implied.",Q1565
+A388,4,Core,Launch screenshots,Capture,captures/overview-light.png,"1600×900 sRGB PNG, real app and fake backend","Active conversation, visible Needs you row and a small changes panel; show the product at a glance.",Q1528 Q1530 Q1533
+A389,4,Suggested,Responsive images,Encode,web/shots/overview-light-800.webp,800×450; visually lossless UI text,Derived from overview-light.png. Serve the selected theme and size only.,Q1533 Q1540
+A390,4,Suggested,Responsive images,Encode,web/shots/overview-light-1600.webp,1600×900; visually lossless UI text,Derived from overview-light.png. Serve the selected theme and size only.,Q1533 Q1540
+A391,4,Core,Press,Reuse,press/overview-light.png,Reference or copy from captures,"Active conversation, visible Needs you row and a small changes panel; show the product at a glance.",Q1569
+A392,4,Core,AppStream,Reuse,store/overview-light.png,"Stable HTTPS URL, PNG, short caption",Primary default image.,Q1557
+A393,4,Core,README,Reuse,readme/overview-light.png,Reference full hero via picture and img fallback,Same capture used on release and site.,Q1568
+A394,4,Core,Launch screenshots,Capture,captures/overview-dark.png,"1600×900 sRGB PNG, real app and fake backend","Active conversation, visible Needs you row and a small changes panel; show the product at a glance.",Q1528 Q1530 Q1533
+A395,4,Suggested,Responsive images,Encode,web/shots/overview-dark-800.webp,800×450; visually lossless UI text,Derived from overview-dark.png. Serve the selected theme and size only.,Q1533 Q1540
+A396,4,Suggested,Responsive images,Encode,web/shots/overview-dark-1600.webp,1600×900; visually lossless UI text,Derived from overview-dark.png. Serve the selected theme and size only.,Q1533 Q1540
+A397,4,Core,Press,Reuse,press/overview-dark.png,Reference or copy from captures,"Active conversation, visible Needs you row and a small changes panel; show the product at a glance.",Q1569
+A398,4,Core,README,Reuse,readme/overview-dark.png,Reference full hero via picture and img fallback,Same capture used on release and site.,Q1568
+A399,4,Core,Launch screenshots,Capture,captures/parallel-light.png,"1600×900 sRGB PNG, real app and fake backend","Three workspaces in one project. One needs input, one is working and one finished. No invented four-up layout.",Q1528 Q1530 Q1533
+A400,4,Suggested,Responsive images,Encode,web/shots/parallel-light-800.webp,800×450; visually lossless UI text,Derived from parallel-light.png. Serve the selected theme and size only.,Q1533 Q1540
+A401,4,Suggested,Responsive images,Encode,web/shots/parallel-light-1600.webp,1600×900; visually lossless UI text,Derived from parallel-light.png. Serve the selected theme and size only.,Q1533 Q1540
+A402,4,Core,Press,Reuse,press/parallel-light.png,Reference or copy from captures,"Three workspaces in one project. One needs input, one is working and one finished. No invented four-up layout.",Q1569
+A403,4,Core,AppStream,Reuse,store/parallel-light.png,"Stable HTTPS URL, PNG, short caption","Three workspaces in one project. One needs input, one is working and one finished. No invented four-up layout.",Q1557
+A404,4,Core,Launch screenshots,Capture,captures/parallel-dark.png,"1600×900 sRGB PNG, real app and fake backend","Three workspaces in one project. One needs input, one is working and one finished. No invented four-up layout.",Q1528 Q1530 Q1533
+A405,4,Suggested,Responsive images,Encode,web/shots/parallel-dark-800.webp,800×450; visually lossless UI text,Derived from parallel-dark.png. Serve the selected theme and size only.,Q1533 Q1540
+A406,4,Suggested,Responsive images,Encode,web/shots/parallel-dark-1600.webp,1600×900; visually lossless UI text,Derived from parallel-dark.png. Serve the selected theme and size only.,Q1533 Q1540
+A407,4,Core,Press,Reuse,press/parallel-dark.png,Reference or copy from captures,"Three workspaces in one project. One needs input, one is working and one finished. No invented four-up layout.",Q1569
+A408,4,Core,Launch screenshots,Capture,captures/approve-light.png,"1600×900 sRGB PNG, real app and fake backend","One pending action with complete target and permission scope, focus on the safe choice.",Q1528 Q1530 Q1533
+A409,4,Suggested,Responsive images,Encode,web/shots/approve-light-800.webp,800×450; visually lossless UI text,Derived from approve-light.png. Serve the selected theme and size only.,Q1533 Q1540
+A410,4,Suggested,Responsive images,Encode,web/shots/approve-light-1600.webp,1600×900; visually lossless UI text,Derived from approve-light.png. Serve the selected theme and size only.,Q1533 Q1540
+A411,4,Core,Press,Reuse,press/approve-light.png,Reference or copy from captures,"One pending action with complete target and permission scope, focus on the safe choice.",Q1569
+A412,4,Core,AppStream,Reuse,store/approve-light.png,"Stable HTTPS URL, PNG, short caption","One pending action with complete target and permission scope, focus on the safe choice.",Q1557
+A413,4,Core,Launch screenshots,Capture,captures/approve-dark.png,"1600×900 sRGB PNG, real app and fake backend","One pending action with complete target and permission scope, focus on the safe choice.",Q1528 Q1530 Q1533
+A414,4,Suggested,Responsive images,Encode,web/shots/approve-dark-800.webp,800×450; visually lossless UI text,Derived from approve-dark.png. Serve the selected theme and size only.,Q1533 Q1540
+A415,4,Suggested,Responsive images,Encode,web/shots/approve-dark-1600.webp,1600×900; visually lossless UI text,Derived from approve-dark.png. Serve the selected theme and size only.,Q1533 Q1540
+A416,4,Core,Press,Reuse,press/approve-dark.png,Reference or copy from captures,"One pending action with complete target and permission scope, focus on the safe choice.",Q1569
+A417,4,Core,Launch screenshots,Capture,captures/review-light.png,"1600×900 sRGB PNG, real app and fake backend","Plausible file diff, + and − signs and one review comment; no personal paths.",Q1528 Q1530 Q1533
+A418,4,Suggested,Responsive images,Encode,web/shots/review-light-800.webp,800×450; visually lossless UI text,Derived from review-light.png. Serve the selected theme and size only.,Q1533 Q1540
+A419,4,Suggested,Responsive images,Encode,web/shots/review-light-1600.webp,1600×900; visually lossless UI text,Derived from review-light.png. Serve the selected theme and size only.,Q1533 Q1540
+A420,4,Core,Press,Reuse,press/review-light.png,Reference or copy from captures,"Plausible file diff, + and − signs and one review comment; no personal paths.",Q1569
+A421,4,Core,AppStream,Reuse,store/review-light.png,"Stable HTTPS URL, PNG, short caption","Plausible file diff, + and − signs and one review comment; no personal paths.",Q1557
+A422,4,Core,Launch screenshots,Capture,captures/review-dark.png,"1600×900 sRGB PNG, real app and fake backend","Plausible file diff, + and − signs and one review comment; no personal paths.",Q1528 Q1530 Q1533
+A423,4,Suggested,Responsive images,Encode,web/shots/review-dark-800.webp,800×450; visually lossless UI text,Derived from review-dark.png. Serve the selected theme and size only.,Q1533 Q1540
+A424,4,Suggested,Responsive images,Encode,web/shots/review-dark-1600.webp,1600×900; visually lossless UI text,Derived from review-dark.png. Serve the selected theme and size only.,Q1533 Q1540
+A425,4,Core,Press,Reuse,press/review-dark.png,Reference or copy from captures,"Plausible file diff, + and − signs and one review comment; no personal paths.",Q1569
+A426,4,Core,Launch screenshots,Capture,captures/restore-light.png,"1600×900 sRGB PNG, real app and fake backend","Go back preview, affected files, original edits and precise limitations before confirming.",Q1528 Q1530 Q1533
+A427,4,Suggested,Responsive images,Encode,web/shots/restore-light-800.webp,800×450; visually lossless UI text,Derived from restore-light.png. Serve the selected theme and size only.,Q1533 Q1540
+A428,4,Suggested,Responsive images,Encode,web/shots/restore-light-1600.webp,1600×900; visually lossless UI text,Derived from restore-light.png. Serve the selected theme and size only.,Q1533 Q1540
+A429,4,Core,Press,Reuse,press/restore-light.png,Reference or copy from captures,"Go back preview, affected files, original edits and precise limitations before confirming.",Q1569
+A430,4,Core,AppStream,Reuse,store/restore-light.png,"Stable HTTPS URL, PNG, short caption","Go back preview, affected files, original edits and precise limitations before confirming.",Q1557
+A431,4,Core,Launch screenshots,Capture,captures/restore-dark.png,"1600×900 sRGB PNG, real app and fake backend","Go back preview, affected files, original edits and precise limitations before confirming.",Q1528 Q1530 Q1533
+A432,4,Suggested,Responsive images,Encode,web/shots/restore-dark-800.webp,800×450; visually lossless UI text,Derived from restore-dark.png. Serve the selected theme and size only.,Q1533 Q1540
+A433,4,Suggested,Responsive images,Encode,web/shots/restore-dark-1600.webp,1600×900; visually lossless UI text,Derived from restore-dark.png. Serve the selected theme and size only.,Q1533 Q1540
+A434,4,Core,Press,Reuse,press/restore-dark.png,Reference or copy from captures,"Go back preview, affected files, original edits and precise limitations before confirming.",Q1569
+A435,4,Core,Accessibility,Author,captures/captions.json,"Alt text and store captions per shot, plus long descriptions where needed","Explain decision, not colors; do not print fake customer details.",Q1541 Q1557 Q1569
+A436,4,Optional,Help,Capture,docs/connect-light.png,"Tightly cropped actual control, up to 1200 px wide",Agent readiness and external setup. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A437,4,Optional,Help,Capture,docs/connect-dark.png,"Tightly cropped actual control, up to 1200 px wide",Agent readiness and external setup. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A438,4,Optional,Help,Capture,docs/add-project-light.png,"Tightly cropped actual control, up to 1200 px wide",Add a repository and inspect trust. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A439,4,Optional,Help,Capture,docs/add-project-dark.png,"Tightly cropped actual control, up to 1200 px wide",Add a repository and inspect trust. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A440,4,Optional,Help,Capture,docs/first-prompt-light.png,"Tightly cropped actual control, up to 1200 px wide","Check agent, mode, base and workspace. Prefer a launch crop or no image when text suffices.",Q1543 Q1546 Q1547
+A441,4,Optional,Help,Capture,docs/first-prompt-dark.png,"Tightly cropped actual control, up to 1200 px wide","Check agent, mode, base and workspace. Prefer a launch crop or no image when text suffices.",Q1543 Q1546 Q1547
+A442,4,Optional,Help,Capture,docs/requests-light.png,"Tightly cropped actual control, up to 1200 px wide",Focus and answer a request. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A443,4,Optional,Help,Capture,docs/requests-dark.png,"Tightly cropped actual control, up to 1200 px wide",Focus and answer a request. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A444,4,Optional,Help,Capture,docs/undo-light.png,"Tightly cropped actual control, up to 1200 px wide",Read exclusions before restoring. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A445,4,Optional,Help,Capture,docs/undo-dark.png,"Tightly cropped actual control, up to 1200 px wide",Read exclusions before restoring. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A446,4,Optional,Help,Capture,docs/local-finish-light.png,"Tightly cropped actual control, up to 1200 px wide",Select changes and merge locally. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A447,4,Optional,Help,Capture,docs/local-finish-dark.png,"Tightly cropped actual control, up to 1200 px wide",Select changes and merge locally. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A448,4,Optional,Help,Capture,docs/pull-request-light.png,"Tightly cropped actual control, up to 1200 px wide",Check target branch and checks. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A449,4,Optional,Help,Capture,docs/pull-request-dark.png,"Tightly cropped actual control, up to 1200 px wide",Check target branch and checks. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A450,4,Optional,Help,Capture,docs/recovery-light.png,"Tightly cropped actual control, up to 1200 px wide",Inspect an interruption and continue. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A451,4,Optional,Help,Capture,docs/recovery-dark.png,"Tightly cropped actual control, up to 1200 px wide",Inspect an interruption and continue. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A452,4,Optional,Help,Capture,docs/preferences-light.png,"Tightly cropped actual control, up to 1200 px wide",Find access settings and keyboard controls. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A453,4,Optional,Help,Capture,docs/preferences-dark.png,"Tightly cropped actual control, up to 1200 px wide",Find access settings and keyboard controls. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A454,4,Optional,Help,Capture,docs/storage-light.png,"Tightly cropped actual control, up to 1200 px wide","Backups, restore and clean-up. Prefer a launch crop or no image when text suffices.",Q1543 Q1546 Q1547
+A455,4,Optional,Help,Capture,docs/storage-dark.png,"Tightly cropped actual control, up to 1200 px wide","Backups, restore and clean-up. Prefer a launch crop or no image when text suffices.",Q1543 Q1546 Q1547
+A456,4,Optional,Help,Capture,docs/desktop-light.png,"Tightly cropped actual control, up to 1200 px wide",Tray-less relaunch and setup check. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A457,4,Optional,Help,Capture,docs/desktop-dark.png,"Tightly cropped actual control, up to 1200 px wide",Tray-less relaunch and setup check. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A458,4,Optional,Help,Capture,docs/handover-light.png,"Tightly cropped actual control, up to 1200 px wide",Review what another vendor will receive. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A459,4,Optional,Help,Capture,docs/handover-dark.png,"Tightly cropped actual control, up to 1200 px wide",Review what another vendor will receive. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A460,4,Optional,Help,Capture,docs/tools-light.png,"Tightly cropped actual control, up to 1200 px wide",Scope and confirm a skill or MCP change. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A461,4,Optional,Help,Capture,docs/tools-dark.png,"Tightly cropped actual control, up to 1200 px wide",Scope and confirm a skill or MCP change. Prefer a launch crop or no image when text suffices.,Q1543 Q1546 Q1547
+A462,4,Core,Documentation,Generate,docs/shortcuts,Static output or manifest,Keyboard bindings by focus and layout,Q1542 Q1545 Q1548 Q1551
+A463,4,Core,Documentation,Generate,docs/settings,Static output or manifest,"Default, type and scope for every option",Q1542 Q1545 Q1548 Q1551
+A464,4,Core,Documentation,Generate,docs/project-config,Static output or manifest,d7code.json keys and examples,Q1542 Q1545 Q1548 Q1551
+A465,4,Core,Documentation,Generate,docs/cli,Static output or manifest,"Commands, examples, help and exit codes",Q1542 Q1545 Q1548 Q1551
+A466,4,Core,Documentation,Generate,docs/errors,Static output or manifest,"Stable error codes, fixes and links",Q1542 Q1545 Q1548 Q1551
+A467,4,Core,Documentation,Generate,docs/llms,Static output or manifest,Markdown pages and llms.txt from the same content,Q1542 Q1545 Q1548 Q1551
+A468,4,Core,Documentation,Generate,docs/search,Static output or manifest,Locally generated search index with static navigation fallback,Q1542 Q1545 Q1548 Q1551
+A469,0,Test only,Fixtures,Generate,qa/fixture,"Versioned fixture or runner, not artwork",Seeded neutral Git history and small diff with no copied customer code,Q370 Q957 Q960 Q1158 Q1447-Q1452
+A470,0,Test only,Fixtures,Generate,qa/agent-replies,"Versioned fixture or runner, not artwork","Stable fake replies, tool events, permission scopes, timestamps and checks",Q370 Q957 Q960 Q1158 Q1447-Q1452
+A471,0,Test only,Fixtures,Generate,qa/approval-matrix,"Versioned fixture or runner, not artwork","Known commands, denials, concurrent cards, withdrawals and terminal-only fallback",Q370 Q957 Q960 Q1158 Q1447-Q1452
+A472,0,Test only,Fixtures,Generate,qa/render-matrix,"Versioned fixture or runner, not artwork","Light and dark at 480, 1000 and 1440 widths; also adaptive edges and high contrast",Q370 Q957 Q960 Q1158 Q1447-Q1452
+A473,0,Test only,Fixtures,Generate,qa/theme-lab,"Versioned fixture or runner, not artwork","Palette, ANSI, syntax, form states, status, focus, selection, zoom, missing glyphs and RTL stress",Q370 Q957 Q960 Q1158 Q1447-Q1452
+A474,0,Test only,Fixtures,Generate,qa/recovery,"Versioned fixture or runner, not artwork","Synthetic staged, ignored, untracked, linked, binary, conflicted and large-file workspaces",Q370 Q957 Q960 Q1158 Q1447-Q1452
+A475,0,Test only,Fixtures,Generate,qa/privacy,"Versioned fixture or runner, not artwork","Redaction, long paths, benign fake sensitive markers, empty and stale states",Q370 Q957 Q960 Q1158 Q1447-Q1452
+A476,0,Test only,Fixtures,Generate,qa/large-data,"Versioned fixture or runner, not artwork","Generated 10k sessions, 50k/500k files, live stream and oversized output",Q370 Q957 Q960 Q1158 Q1447-Q1452
+A477,0,Test only,Fixtures,Generate,qa/recordings,"Versioned fixture or runner, not artwork",Versioned redacted protocol shape fixtures; never public example credentials,Q370 Q957 Q960 Q1158 Q1447-Q1452
+A478,0,Test only,Fixtures,Generate,qa/packages,"Versioned fixture or runner, not artwork","Install, update, second channel, shortcut, icon, no-tray and uninstall checks",Q370 Q957 Q960 Q1158 Q1447-Q1452
+A479,1,Test only,UI baselines,Generate,qa/views/setup,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A480,1,Test only,UI baselines,Generate,qa/views/trust,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A481,1,Test only,UI baselines,Generate,qa/views/home-empty,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A482,4,Test only,UI baselines,Generate,qa/views/home-waiting,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A483,1,Test only,UI baselines,Generate,qa/views/session-stream,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A484,1,Test only,UI baselines,Generate,qa/views/approval-normal,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A485,1,Test only,UI baselines,Generate,qa/views/approval-risk,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A486,1,Test only,UI baselines,Generate,qa/views/approval-stale,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A487,1,Test only,UI baselines,Generate,qa/views/changes,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A488,1,Test only,UI baselines,Generate,qa/views/commit,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A489,1,Test only,UI baselines,Generate,qa/views/restore,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A490,1,Test only,UI baselines,Generate,qa/views/failure-recovery,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A491,4,Test only,UI baselines,Generate,qa/views/handover,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A492,4,Test only,UI baselines,Generate,qa/views/search,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A493,4,Test only,UI baselines,Generate,qa/views/project,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A494,4,Test only,UI baselines,Generate,qa/views/terminal,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A495,4,Test only,UI baselines,Generate,qa/views/pull-request,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A496,4,Test only,UI baselines,Generate,qa/views/settings,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A497,4,Test only,UI baselines,Generate,qa/views/skills,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A498,4,Test only,UI baselines,Generate,qa/views/mcp,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A499,4,Test only,UI baselines,Generate,qa/views/component-gallery,PNG set by theme and width; not a marketing asset,"Capture when available. Named states plus focused, busy, error and empty where meaningful.",Q957 Q960
+A500,5,Later,Future,Code,future/voice,Scope only; not a launch dependency,"Mic state, mute, recording indicator, offline model size, permission explanation and published model manifest",Q48 Q500 Q1519
+A501,5,Later,Future,Code,future/browser,Scope only; not a launch dependency,"Origin, lock, control-on indicator, revoked state, picker target and visible permission banner",Q48 Q500 Q1519
+A502,5,Later,Future,Code,future/races,Scope only; not a launch dependency,"Comparison table and explicit keep/archive controls, no trophy art",Q48 Q500 Q1519
+A503,5,Later,Future,Code,future/schedules,Scope only; not a launch dependency,"Enabled, paused, missed, skipped, pending and next-run indicators",Q48 Q500 Q1519
+A504,5,Later,Future,Code,future/profiles,Scope only; not a launch dependency,"Textual profile identity, separate channel and profile labels",Q48 Q500 Q1519
+A505,5,Later,Future,Code,future/charts,Scope only; not a launch dependency,"Labeled grayscale series, line patterns and tabular alternatives",Q48 Q500 Q1519
+A506,5,Later,Future,Code,future/annotation,Scope only; not a launch dependency,"Arrow, rectangle, text and crop overlay using SVG paths",Q48 Q500 Q1519
+A507,5,Later,Future,Code,future/integrations,Scope only; not a launch dependency,"Desktop search result, external agent and container labels; no logo collection",Q48 Q500 Q1519
+A508,5,Later,Future,Code,future/replay,Scope only; not a launch dependency,"Timeline scrubber with keyboard steps, current event and time label",Q48 Q500 Q1519

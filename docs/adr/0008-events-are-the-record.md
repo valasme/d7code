@@ -1,12 +1,7 @@
-# The list of events is the record
+# Events rebuild the session view
 
-Everything that happens in a session is saved as a numbered list of events, written to disk before it is shown. Session lists, conversation views and search are built from that list and can be rebuilt. A window that reconnects asks only for the events it missed.
+Numbered, versioned events own the session timeline, turn state and decision receipts. Persist confirmed chunks and intent before displaying them as saved. A snapshot at sequence N is followed by events after N, including recovery of pending requests outside the visible history.
 
-Notes, ideas, drafts, comments and saved approvals are not events. They are saved directly, and the backups cover them.
+The engine owns separate state for drafts, notes, memberships, files, trust, grants and any project memory. [Q296](../spec/08-architecture.md) defines what replay can rebuild. Replaying a view never repeats an action or restores authority. Real effects need separate reconciliation.
 
-The simpler choice was to store the current state of each session and update it in place. Events fit our first priority better: a crash loses nothing that was already shown, and old sessions improve when we get better at displaying them.
-
-## Consequences
-
-- Event formats must stay readable forever, or be converted during an upgrade.
-- The data grows with use. Old command output is compressed, and the app warns at 5 GB.
+Append corrections. Erasure is the exception: remove content and derived copies, keep a content-free receipt and verify recovery cannot bring it back. Prefer that exception over an immutable transcript containing sensitive material. Test interruptions and partial backup sets under [gate G](../spec/stage-zero.md).

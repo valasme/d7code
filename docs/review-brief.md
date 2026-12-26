@@ -18,7 +18,7 @@ The [list of answers](plan.md) is history. Open it only to see where a rule came
 2. **Gaps**: a situation a user or an agent can get into that no rule covers.
 3. **Safety**: a way an agent, a web page, a repository or a file could get around approvals, reach secrets or lose the user's work.
 4. **Things that can't work** on Linux, in Electron, in git, or with the interfaces Claude, Codex and Antigravity really offer. Check the vendors' current documentation, and say which version you looked at.
-5. **Too much**: what could leave 1.0 without hurting the main job, which is running several agents safely and reviewing their work.
+5. **Scope**: check the build order and dependencies. Stages 1–4 stay in scope for production. Only the owner can authorize a version change from `v0.1.0`.
 6. **Stage 0**: whether the risk tests really cover the biggest risks.
 
 ## Already decided, please don't reopen
@@ -38,3 +38,7 @@ Sort the findings with the most serious first. For each one:
 - **Sure or not**: "checked", with a link or how you checked it, or "suspected".
 
 Leave out praise, summaries and style remarks. If a page has no problems, say so in one line.
+
+## Follow-up reviews
+
+Use the [resolution index](review/resolutions.md) to check each earlier finding against the current rule. For an open issue, include the fixture, observable expected result, evidence, affected release requirement and safe fallback. Distinguish a corrected requirement from a passing implementation. Do not treat an archived prototype or the version number as release evidence.

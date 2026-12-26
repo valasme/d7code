@@ -11,3 +11,5 @@ d7code is an Electron app written in TypeScript. The Claude Agent SDK is availab
 
 - Larger download and higher memory use than the alternatives.
 - On Wayland, apps can't position or focus their own windows without user input, so the design must not depend on it.
+
+- Require the packaged renderer and IPC protections in [Q1420](../spec/08-architecture.md). A package that fails the sandbox test cannot run sessions.

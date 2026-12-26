@@ -2,7 +2,7 @@
 
 What d7code is and how it behaves, by subject. Written so that someone who never saw the planning can build from it.
 
-**Status:** planning. Nothing is built yet. The owner has accepted every rule here.
+**Status: v0.1.0, documentation only.** Stages describe build order, not versions. Only the owner can declare the complete product ready and authorize a version change. See [Q1524](12-website-and-launch.md#release-authority).
 
 ## Pages
 
@@ -28,15 +28,15 @@ Also part of the spec: the [glossary](../../GLOSSARY.md), the [theme](../design/
 - The [full list of answers](../plan.md) is in the order they were given, and also holds the facts behind them, with sources. Where the two differ, this spec wins.
 - [Research](../research) holds what was measured or tried with the real agents, git and Electron.
 
-## Not proven yet
+## What still needs evidence
 
-- The engine keeps running after its window, the AppImage or an update goes away (Q490, Q592).
-- Going back restores files and the agent's memory together, in one working flow (Q492). The separate parts are tested.
-- A small helper can tell the engine which program is connecting (Q1428).
-- d7code's tools can be handed to agents without an extra program for each session.
-- Speed on a real laptop. All measurements come from a cloud computer without a graphics card.
-- Anthropic's answer on using Claude subscriptions, and OpenAI's on the Codex login (Q27, Q262).
-- Anything that needs a real account: sign-in, usage limits and the quality of answers (Q579).
+All [eight stage 0 gates](stage-zero.md) are pending, including agent permissions, isolation, recovery, headless operation, package protection, storage, speed and accessibility. Real-account trials and vendor confirmations are separate production requirements. Read the [release checklist](12-website-and-launch.md#release-checklist) before making any readiness claim.
+
+The [review resolutions](../review/resolutions.md) map the original 74 findings to the revised rules. The [asset guide](../review/assets.md) distinguishes source artwork, imported resources and generated outputs.
+
+## Proposed, not yet a production requirement
+
+[Project memory](13-project-memory.md) describes a local, optional feedback loop. The owner must accept it before implementation. References in other pages specify safety constraints if adopted.
 
 ## Replaced answers
 
@@ -99,13 +99,13 @@ These were given during planning and later replaced or merged.
 | Q726 to Q727, Q729, Q1183 to Q1198 | the theme |
 | Q731 | Q1212 |
 | Q737 | Q1243 |
-| Q739 | Q200 and Q1364 |
+| Q739 | Q200, Q1364, Q1365 and Q1291 |
 | Q759, Q1010 | Q1505 |
 | Q777 | Q1331 |
 | Q787 | Q1286 |
 | Q793 | Q1319 |
 | Q874 | Q1484 |
-| Q886, Q1504 | left out until after 1.0, like Q757 |
+| Q886, Q1504 | left out until after production, like Q757 |
 | Q900 | Q1199 and Q1200 |
 | Q971 | Q681 |
 | Q972 | Q680 |
@@ -127,7 +127,7 @@ These were given during planning and later replaced or merged.
 | Q1102 | Q634 |
 | Q1103 | Q194 |
 | Q1170 | Q83 |
-| Q1174 to Q1181 | the list of features after 1.0 |
+| Q1174 to Q1181 | the list of features after production |
 | Q1215 | Q733 |
 | Q1242 | Q1513 |
 | Q1265 to Q1266 | Q862 |
@@ -139,3 +139,35 @@ These were given during planning and later replaced or merged.
 | Q1516 | Q296 and Q1399 |
 | Q1517 | Q158 and Q1498 |
 | Q1518 | Q187 |
+
+## Shared answers
+
+These historical IDs shared the same original answer. Read the current rule on the right.
+
+| Historical | Current |
+|---|---|
+| Q5 | Q4 |
+| Q7 | Q6 |
+| Q8 | Q3 |
+| Q9 | Q3 |
+| Q19 | Q11 |
+| Q33 | Q18 |
+| Q42 | Q14 |
+| Q52 | Q15 |
+| Q65 | Q64 |
+| Q68 | Q67 |
+| Q163 | Q162 |
+| Q180 | Q179 |
+| Q183 | Q182 |
+| Q188 | Q186 |
+| Q193 | Q192 |
+| Q195 | Q194 |
+| Q197 | Q18 |
+| Q207 | Q206 |
+| Q224 | Q223 |
+| Q237 | Q236 |
+| Q248 | Q247 |
+| Q259 | Q258 |
+| Q263 | Q84 |
+| Q580 | Q579 |
+| Q619 | Q20 |

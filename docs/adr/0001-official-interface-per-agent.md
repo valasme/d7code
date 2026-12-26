@@ -12,3 +12,5 @@ d7code drives Claude through the Claude Agent SDK, Codex through `codex app-serv
 
 - d7code needs one internal adapter interface with three implementations. New agents are added behind it.
 - The three agents will not have identical features. The app has to handle that openly.
+
+- Treat missing optional operations and unverified mandatory controls differently. [Compatibility records](../spec/02-agents.md#compatibility-record-required-for-each-build) determine which modes can be used.

@@ -1,8 +1,8 @@
 # d7code plan
 
-Every answer given while planning d7code, in the order it was given. **To know what d7code does, read the [spec](spec/README.md) instead.** It holds the same rules by subject, without the answers that were later replaced. Where the two differ, the spec wins.
+**Historical answers only.** The [current spec](spec/README.md) supersedes these rounds, including the original version schedule, approval assumptions and recovery design. See the [review resolutions](review/resolutions.md).
 
-All nineteen rounds are accepted.
+The original nineteen rounds are preserved below. Older acceptance does not override later decisions. The product stays `v0.1.0` until the owner explicitly changes it.
 
 Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are costly to reverse have their own page in [adr/](adr/).
 
@@ -2472,4 +2472,4 @@ Checked 25 December 2026.
 
 ## Still open
 
-Planning covered every area. What is left can't be settled by planning: the stage 0 tests, the vendors' answers and anything that needs a real account. The [spec](spec/README.md) lists them under "Not proven yet".
+The [risk gates](spec/stage-zero.md), vendor answers and account checks are still open. The [memory design](spec/13-project-memory.md) is proposed. Only the owner decides [production readiness and version changes](spec/12-website-and-launch.md#release-checklist).

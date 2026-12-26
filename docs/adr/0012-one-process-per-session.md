@@ -4,5 +4,7 @@ Every session runs its agent in its own process, even though Codex and Antigravi
 
 ## Consequences
 
-- Idle agents close after 3 minutes and wake when the user starts typing, which keeps memory use down.
+- Idle agents close after 3 minutes and wake only for a confirmed operation after revalidation, which keeps memory use down.
 - If memory becomes the main complaint, sharing a process between idle sessions is the first thing to reconsider.
+
+- Budget aggregate use as well as individual processes. See [Q1145](../spec/10-quality.md). Sharing processes requires a fresh review of isolation and failure scope.

@@ -1,14 +1,7 @@
-# d7code judges every command itself
+# Apply one policy without assuming every request is visible
 
-d7code sees every command and file change before it happens, judges it by its own lists, and answers the harmless ones for the user. It doesn't rely on what an agent considers risky. [We tested this](../research/approvals.md): in Accept edits mode, Claude deleted a folder with `rm -rf` without asking, and Codex ran `git reset --hard`, `git clean` and `find -delete` without asking.
+Keep the engine’s policy independent of any vendor’s command classification. A vendor may settle a tool request before d7code sees it. A command check cannot cover an edit that never goes through the shell. A prompt cannot enforce read-only use.
 
-Claude gets a check that runs before every command. Codex runs on its strictest setting. Antigravity already asks about everything.
+For each supported combination, classify actual behavior before making it available. Enforce limits outside the model and use the strictest applicable policy. Where a mandatory decision cannot be intercepted or blocked, do not offer that mode. An after-the-fact event is not an approval. Never weaken a vendor denial.
 
-## Considered Options
-
-- **Trust each agent's own modes**: less work, but the same mode would then protect the user differently in each agent, and any update could change it.
-
-## Consequences
-
-- Our lists are part of what keeps users safe, so every risky command on them is tested on every agent.
-- In Auto and Full access the agents decide more by themselves, and d7code can only step in where they let it.
+The tradeoff is fewer modes on some builds. Keep [the capability record](../spec/02-agents.md#compatibility-record-required-for-each-build) and test the [approval lifecycle](../spec/04-approvals-and-security.md#threat-model-and-approval-lifecycle) against effects under existing grants. The [early experiments](../research/approvals.md) are not assurance.

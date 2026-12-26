@@ -10,4 +10,4 @@ The interface uses shadcn/ui's components, in their Base UI version, styled with
 ## Consequences
 
 - Copied components don't update by themselves. We take updates when we need them.
-- Any shadcn/ui theme can be pasted into d7code.
+- Import a validated subset of theme tokens only. Never execute arbitrary rules or change protected surfaces. Test copied components against [the theme](../design/theme.md) after updates.
