@@ -42,7 +42,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q91 | Updating agents | Only when the user clicks Update (Q849), never by itself. Running sessions finish on the old version |
 | Q92 | API keys | Read by the agent from the user's system, never saved by d7code |
 | Q93 | Agent crashes | Restart and resume once, then Failed with the log |
-| Q94 | Usage limit reached | Show the reset time and offer to continue then. Never switch accounts |
+| Q94 | Usage limit reached | Show the reset time and offer to wait or hand over. Waiting continues by itself at the reset time (Q1352). Never switch accounts |
 | Q95 | Internet drops | Wait and retry, then ask the user |
 | Q96 | Helpers an agent starts | Shown under its step with live status |
 | Q97 | MCP servers | Listed per agent. Adding and editing for all agents arrives in stage 4 (Q845) |
@@ -83,7 +83,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q206, Q207 | Setup script fails or hangs | On failure, show the log with Run again or Start anyway. After 10 minutes, ask the user |
 | Q208 | Message sent during setup | The agent waits for setup to finish |
 | Q209 | Large dependency folders | Can be copied instead of reinstalled |
-| Q210 | What `d7code.json` holds | Setup script, files to copy, run commands, base branch, starting folder |
+| Q210 | What `d7code.json` holds | Setup script, files to copy, run commands, base branch, starting folder. The file in the branch a session starts from counts (Q1268) |
 | Q211 | `d7code.json` changes | The user is asked to trust it again |
 
 ### Sessions and attention
@@ -1294,7 +1294,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q859 | Needs Node on your computer? | No. d7code runs the skills tool with its own built-in Node |
 | Q860 | Before installing | See the source, every file and the number of installs |
 | Q861 | Skills that contain programs | Clearly marked, because agents can run them |
-| Q862 | Installs for | This project or all projects, and whichever agents you tick |
+| Q862 | Installs for | All projects by default, or this project through a small session that commits the files (Q1266). Codex and Antigravity share one tick box, Claude has its own (Q1265) |
 | Q863 | Exact version | Remembered, and an update shows what changed first |
 | Q864 | Turning one off | A switch, without deleting it |
 | Q865 | Your own skills | Create one from a template and edit it in d7code |
@@ -1619,7 +1619,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q1084 | Saving settings | At once, no Save button |
 | Q1085 | A skill in the list | Name, source, which agents have it, on or off, "Update" when there is one |
 | Q1086 | Warning before installing a skill | "Agents follow skills, and some contain programs. Read the files first. d7code can't tell you if a skill is safe." |
-| Q1087 | Adding an MCP server | Name, command or address, variable names, agents, project or everywhere |
+| Q1087 | Adding an MCP server | Name, command or address, variable names, agents, project or everywhere. "This project" goes through a small session that commits the files (Q1266) |
 | Q1088 | "Test" button for an MCP server | Starts it once and lists its tools |
 | Q1089 | Changes to an agent's own settings file | Shown before saving, and the old file is kept as a backup |
 
@@ -1898,10 +1898,209 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q1258 | The engine can't outlive the AppImage | It copies itself to your data folder and runs from there. If that fails too, we drop the AppImage and offer a plain archive |
 | Q1259 | An update can't keep agents running | It waits until every agent is done, and says so |
 | Q1260 | Ten streaming sessions make the window slow | Sessions you aren't watching update their status once a second |
-| Q1261 | A vendor blocks apps like d7code | That agent runs in Terminal mode: its own program in a d7code terminal. Worktrees, changes and restore points for files still work, approvals happen in the terminal |
-| Q1262 | Terminal mode for any other agent, such as OpenCode | After 1.0 |
+| Q1261 | A vendor blocks apps like d7code | That agent runs in a terminal-only session (Q1267): its own program in a d7code terminal. Worktrees, changes and restore points for files still work, approvals happen in the terminal |
+| Q1262 | Terminal-only sessions for any other agent, such as OpenCode | After 1.0 |
 | Q1263 | A vendor suddenly changes its interface | Name the last version that works, and offer to install it where the vendor allows it |
 | Q1264 | A shadcn/ui part doesn't fit | Change our copy of it |
+
+### Walk-through: problems found
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1265 | Installing a skill for only Codex or only Antigravity (Q862) | Not possible, because both read the same folder. They share one tick box, and Claude has its own |
+| Q1266 | "This project" for skills and MCP servers (Q862, Q1087) | These add files to your repo, and new worktrees only see committed files. So d7code makes it a small session you review and commit. "All projects" is the default and works at once |
+| Q1267 | "Terminal mode" (Q1261) uses the word Mode, which already means permissions | Call it a terminal-only session |
+| Q1268 | Which `d7code.json` counts, when branches have different ones | The one in the branch the session starts from. A session can't change its own setup halfway |
+| Q1269 | Going back past a commit you already made | Your commits stay, and the difference shows as a new change. If they aren't pushed, d7code offers to remove them too |
+| Q1270 | Going back when you had chosen files for a commit (staged) | The files are unstaged, because the list no longer matches |
+| Q1271 | Going back after dependencies changed | Ignored folders such as `node_modules` don't go back. If the lock file differs, d7code offers to run the setup script again |
+| Q1272 | Undo one turn, but the agent still remembers it (Q787) | A visible message tells the agent what was undone |
+
+### Walk-through: starting a session
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1273 | Order after you press Send | Message saved, session in the sidebar, worktree, files copied, setup script, agent, then your message goes in |
+| Q1274 | What you see | One line per step, folded into "Ready in 3 seconds" when done |
+| Q1275 | Leaving while it starts | Fine, it carries on |
+| Q1276 | Pressing Stop while it starts | The worktree is removed and your message goes back into the box |
+| Q1277 | The agent isn't signed in | The session is saved with your message, and continues after you sign in |
+| Q1278 | Two sessions with the same title | The second gets "2" behind it |
+| Q1279 | Don't trust the project (Q77) | You can read files, see changes and use git, but no agent or script runs |
+
+### Walk-through: going back
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1280 | Where | "Go back to here" on each of your messages |
+| Q1281 | Choices | Files and conversation, only files, or only conversation. The first is already chosen |
+| Q1282 | Before you confirm | The list of files that will change, with your own edits marked |
+| Q1283 | The agent is working | It's stopped first |
+| Q1284 | Afterwards | A line saying "Went back to 14:02. Undo", with the removed turns folded below it |
+| Q1285 | A running dev server | Keeps running |
+| Q1286 | Undo one turn | Later turns stay. I tested this with git and it works |
+| Q1287 | Undo one turn, but a later one changed the same lines | Nothing changes. d7code names the files and offers to let the agent do it |
+
+### Walk-through: forks
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1288 | Where | "Fork from here" on each of your messages, and in the session's menu |
+| Q1289 | Files | A new worktree with the files from that moment, uncommitted work included |
+| Q1290 | Name | The same title with "fork" |
+| Q1291 | When the agent can't fork from a chosen message | A new conversation that starts with a copy of the text up to there |
+
+### Walk-through: handing over
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1292 | Steps | Pick the agent and model, the summary appears, edit it, press Start |
+| Q1293 | The new agent gets | The summary, the list of changed files and your last message. Not the whole conversation |
+| Q1294 | Mode | Stays the same, except Full access, which you confirm again |
+| Q1295 | The old session | Marked "Handed over to Codex", and stops there |
+| Q1296 | Changing your mind | "Take back" gives the work to the old agent again, with a new summary |
+| Q1297 | The new agent won't start | The old session stays in charge |
+
+### Walk-through: committing
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1298 | While the agent drafts the message | You can already type, and your text is never overwritten |
+| Q1299 | A git hook stops the commit | Its output with a "Fix this" button |
+| Q1300 | A git hook changes files | "Your hook changed 2 files", and they're added to the commit after you agree |
+| Q1301 | After the commit | A line in the conversation, with Undo until it's pushed |
+| Q1302 | A small extra change | "Add to last commit", until it's pushed |
+
+### Walk-through: merging into the main branch
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1303 | Steps | Update from main in the worktree, run project checks, merge, done |
+| Q1304 | Project checks fail | The merge stops, and you can still choose "Merge anyway" |
+| Q1305 | You have main open with unsaved work | It merges if nothing clashes. Otherwise it stops and names the files. Tested |
+| Q1306 | You have another branch open | Main moves forward and your files aren't touched |
+| Q1307 | Undo the merge | Until main moves on or is pushed |
+| Q1308 | Pushing main | Never by itself. A "Push main" button appears |
+| Q1309 | Afterwards | Offers to archive the session and delete its branch |
+
+### Walk-through: updating from the base branch
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1310 | The agent is working | The button waits until it stops |
+| Q1311 | Conflicts | The list of files, with "Let Antigravity fix it" or "Cancel the update", which puts everything back |
+| Q1312 | Afterwards | A visible line tells the agent that files changed |
+
+### Walk-through: pull requests
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1313 | Uncommitted work when you press Create | Commit first, in the same screen |
+| Q1314 | Not signed in to GitHub | A "Sign in" button opens `gh auth login` in the terminal |
+| Q1315 | Someone else pushes to the branch | "2 new commits on GitHub", with a Get button |
+| Q1316 | Closed without merging | The session says so, and nothing is deleted |
+
+### Walk-through: project checks
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1317 | Setting one up | Name, command and time limit, on the project page. 10 minutes by default |
+| Q1318 | Several checks | Run one after another, all of them, even after a failure |
+| Q1319 | When they run by themselves | After a turn that changed files |
+| Q1320 | You send a message meanwhile | The checks are cancelled |
+| Q1321 | Files change afterwards | The result turns grey and says "before the last change" |
+
+### Walk-through: second opinions and side questions
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1322 | Another agent's review | You tick the remarks you agree with and send those to the first agent |
+| Q1323 | The reviewer | Can only read files, whichever agent it is |
+| Q1324 | A side question | Opens beside the conversation and knows everything up to the last finished turn |
+| Q1325 | Its answer | Stays there, with a button to add it to the conversation |
+
+### Walk-through: ideas and bigger plans
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1326 | Writing an idea down | Ctrl+Shift+I anywhere in d7code, one line is enough |
+| Q1327 | Selected text in a conversation | "Save as idea" |
+| Q1328 | Starting one | Opens the new-session box with the text filled in |
+| Q1329 | Afterwards | The idea links to its session, and is ticked off when that work is merged |
+| Q1330 | Where they're kept | In d7code, not in your repo |
+| Q1331 | A plan turned into sessions (Q777) | You tick the steps. All of them start from the same branch, so only pick steps that don't need each other |
+
+### Walk-through: skills
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1332 | Steps | Search, open, read the files, choose where, install |
+| Q1333 | Skills already installed another way | Listed too, because d7code uses the same files as the `skills` tool |
+| Q1334 | Sessions already running | Use the new skill after "Restart agent", or when they next wake up |
+| Q1335 | You changed a skill yourself | An update shows both versions and asks which to keep |
+| Q1336 | Switching one off | d7code moves it to its own folder and back. Only for skills in "All projects" |
+| Q1337 | Two skills with the same name | You rename one while installing |
+| Q1338 | Removing | Shows the files first, and can be undone |
+
+### Walk-through: MCP servers
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1339 | Servers your agents already have | Listed from the start, with "Copy to other agents" |
+| Q1340 | The key's variable isn't set | Says which name is missing and how to set it, with "Check again" |
+| Q1341 | A server won't start | Red mark, its error, and a note in the sessions that use it |
+
+### Walk-through: installing agents
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1342 | Steps | Install, see the command, Run, watch the terminal, then Sign in |
+| Q1343 | It fails | The output stays open, with a link to the vendor's own page |
+| Q1344 | Updating | The same way it was installed: pacman, the AUR or the vendor's installer |
+| Q1345 | Several copies on your computer | Uses the one your terminal would, and lists the others |
+| Q1346 | Signing out | Done in the agent's own program, and d7code opens it for you |
+
+### Walk-through: archiving and deleting
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1347 | Archive | Happens at once with Undo. The worktree is only removed when Undo is gone |
+| Q1348 | The branch was deleted meanwhile | Unarchiving rebuilds it from the last restore point |
+| Q1349 | Delete | A dialog lists the conversation, the restore points and the branch. The branch is only deleted if you tick it |
+| Q1350 | Clean-up of merged sessions | Suggested, never automatic |
+
+### Walk-through: after a stop, a limit or a crash
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1351 | After a crash or restart | Home says "3 sessions were interrupted", with "Continue all" |
+| Q1352 | The agent's allowance is used up | Wait or hand over. If you choose Wait, it continues by itself at the reset time |
+| Q1353 | An agent crashes twice | Failed, with its last words, Retry and Hand over |
+
+### Walk-through: sessions from the terminal
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1354 | Finding them | A list per project with the last 30 days, and search |
+| Q1355 | Opening one | Its conversation is copied in, and it works in the folder where it ran |
+| Q1356 | Moving it to a worktree | One button, and uncommitted work comes along |
+
+### Walk-through: sharing and moving
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1357 | Sharing a session (Q835) | You see a preview first and choose whether to include command output and changes |
+| Q1358 | Private details | Keys are hidden and your home folder shows as `~`. Nothing is uploaded |
+| Q1359 | Moving to another computer | One file with sessions, settings, prompts and unmerged work. No agent sign-ins and no repos |
+| Q1360 | Opening that file | Adds to what's there, and asks where each project is now |
+
+### Walk-through: presets and saved prompts
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1361 | Using a preset | Fills in the new-session box, and you can still change everything |
+| Q1362 | Deleting or editing one | Old sessions don't change |
+| Q1363 | A saved prompt with blanks | Tab jumps to the next blank, and it can't be sent while one is empty |
 
 ### Release
 

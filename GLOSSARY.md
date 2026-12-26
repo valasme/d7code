@@ -51,3 +51,15 @@ _Avoid_: Server, daemon, backend
 **Project check**:
 A command the user has chosen that must pass before a session's work counts as finished.
 _Avoid_: Finish check, test run, check (alone, because GitHub has checks too)
+
+**Terminal-only session**:
+A session whose agent runs in its own program inside a d7code terminal, so approvals happen there and not in d7code.
+_Avoid_: Terminal mode, terminal session (that is one started outside d7code)
+
+**Preset**:
+A named set of agent, model, mode and extra instructions for starting sessions.
+_Avoid_: Profile, persona, template
+
+**Idea**:
+A short note in a project about work to do later, which can be turned into a session.
+_Avoid_: Task, to-do, ticket
