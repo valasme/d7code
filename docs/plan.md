@@ -175,7 +175,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q146 | Other hosts | GitLab next. Others open in the browser |
 | Q198 | What a restore point covers | Every file git doesn't ignore, including new ones ([ADR 7](adr/0007-own-restore-points.md)) |
 | Q199 | Going back by mistake | The current state is saved first, so it can be undone |
-| Q200 | The agent's memory when going back | Goes back too, by forking its conversation at that point |
+| Q200 | The agent's memory when going back | Goes back too: Claude and Codex fork at that point, Antigravity uses the copy made before that turn (Q1364) |
 | Q201 | The user's edits when going back | Listed first, because they would be reverted too |
 | Q239 | What gets committed | Everything by default, or chosen files and blocks |
 | Q240 | An agent commits by itself | Treated like any other command, and shown in the session |
@@ -832,7 +832,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q589 | Usage limits and expired sign-ins | The fake server returns those errors |
 | Q590 | The recorder (Q370) | Kept small: it only notices when an agent's messages change shape |
 | Q591 | Release notes | Say which agents were checked with real AI |
-| Q592 | What stage 0 still has to prove | The engine outliving its window, updates, and forking Antigravity from a chosen message |
+| Q592 | What stage 0 still has to prove | The engine outliving its window, updates while agents run, start time from the AppImage, and the connection helper (Q1428). Going back in Antigravity is answered ([tested](research/testing-without-accounts.md)) |
 
 ### Changes to the stages
 
@@ -1084,7 +1084,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q736 | Allowance | Shown from the agent's own usage report |
 | Q737 | Auto mode | Shown only when Antigravity offers it. It didn't in my test |
 | Q738 | Oldest supported version | 1.6.4, the one I tested |
-| Q739 | Going back | Fork from the message. If stage 0 shows that fails, start a new conversation from d7code's copy |
+| Q739 | Going back | Resume the copy made before that turn (Q1364). With copies turned off, a new conversation starts from the text (Q1291) |
 
 ### Third gap hunt
 
@@ -2101,6 +2101,145 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q1361 | Using a preset | Fills in the new-session box, and you can still change everything |
 | Q1362 | Deleting or editing one | Old sessions don't change |
 | Q1363 | A saved prompt with blanks | Tab jumps to the next blank, and it can't be sent while one is empty |
+
+### Inside: things agents can do that the plan missed
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1364 | Going back in Antigravity: it can't return to a chosen message (tested) | Copy its session before every turn, which takes 10 milliseconds. The copy remembers exactly the right messages |
+| Q1365 | Those copies show up in Antigravity's own session list, and can't be deleted from outside | Accept that, hide them in d7code, and add a setting to turn copies off |
+| Q1366 | Codex asks for wider access for a while, such as internet or another folder | Its own card: what it wants, and Allow for this turn, Allow for this session, Don't allow |
+| Q1367 | A tool asks you to fill in a form or open a page | A form in the approval card, or the full address with Open. Warns if it asks for a password |
+| Q1368 | An agent's own reviewer approves or refuses something in Auto | Shown on the step: "Approved by Codex's reviewer", or "Refused by Codex's reviewer" with its reason |
+| Q1369 | The vendor switches the model midway | A grey line with both names, and the reason if there is one |
+| Q1370 | A command keeps running after the turn ends | "Done, 1 command still running", with Stop |
+| Q1371 | That command finishes and the agent starts again by itself | A new turn labelled "Started by itself", and the session goes back to Working |
+| Q1372 | Your own hooks run | One folded line, opened only when a hook fails |
+| Q1373 | The agent failed to save part of its own history | A warning, and d7code's copy is used if you go back |
+| Q1374 | An agent makes a picture | Shown in the conversation and saved with the session |
+| Q1375 | Codex asks an app for sign-in tokens | Always refused, because d7code never handles them |
+| Q1376 | A request d7code doesn't know | Refused straight away with a note, so the agent never waits forever |
+| Q1377 | Commands of the agent that don't work outside its own window | Hidden from the `/` list, once tests show which ones |
+
+### Inside: database tables
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1378 | `projects` | Folder, name, trust, settings that aren't in `d7code.json` |
+| Q1379 | `workspaces` | Folder, branch, starting point, ports, setup result |
+| Q1380 | `sessions` | Project, workspace, agent, model, mode, title, goal, state, pins, snooze, parent session |
+| Q1381 | `agent_sessions` | The agent's own ID for each session, and Antigravity's copies |
+| Q1382 | `turns` | Start, end, how it ended, usage, restore point |
+| Q1383 | `events` | Everything that happened, in order. The source of truth |
+| Q1384 | `requests` | Every approval and question, your answer and when |
+| Q1385 | `rules` | What you allowed for a session or project |
+| Q1386 | `restore_points` | The git ID, the turn, and whether it can still be used |
+| Q1387 | `queue`, `drafts`, `comments`, `notes`, `ideas` | One table each |
+| Q1388 | `check_results` | Command, result, time, and which files it was for |
+| Q1389 | `files` | Large output and images: location, size and type |
+| Q1390 | `search` | The full-text index |
+| Q1391 | Not in the database | Settings, themes, presets and saved prompts, which are plain files |
+
+### Inside: rules for saved data
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1392 | IDs | Random and sorted by time, so two computers never clash |
+| Q1393 | Times | Saved in UTC, shown in your time zone |
+| Q1394 | Events | Never changed. A correction is a new event |
+| Q1395 | Streaming text | Saved in pieces, joined into one event when the message ends |
+| Q1396 | Each event kind has a version number | So an old one can always be read |
+| Q1397 | The agent's original messages (Q167) | In compressed files beside the database, one per session |
+| Q1398 | Upgrading the database | Small numbered steps, each tested on a saved copy of every older version |
+| Q1399 | Rebuilding | One command recreates everything else from the events, and tests compare the two |
+| Q1400 | You pasted a password and it's now in the history | "Remove for good" erases that text everywhere, backups included. It's the only exception to "never changed" |
+
+### Inside: what can happen: the event list
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1401 | Session | Created, renamed, archived, unarchived, forked, handed over |
+| Q1402 | Turn | Started, ended, stopped, failed, undone |
+| Q1403 | Messages | Yours, the agent's, thinking |
+| Q1404 | Steps | Started, output, ended. Kinds: command, edit, read, search, web, tool, helper agent, picture, other |
+| Q1405 | Requests | Asked, answered, withdrawn |
+| Q1406 | Plans and lists | Plan written, plan answered, to-do list changed |
+| Q1407 | Settings | Mode changed, model changed, agent changed |
+| Q1408 | Git | Restore point made, went back, committed, pushed, merged, updated |
+| Q1409 | Checks | Started, passed, failed, cancelled |
+| Q1410 | Notices | Usage, memory compacted, warning, error |
+
+### Inside: which state can follow which
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1411 | New session | Working |
+| Q1412 | Working to Needs you | A request, a question, a finished plan, a lost sign-in, or an interruption by a crash |
+| Q1413 | Needs you to Working | You answered, or pressed Continue |
+| Q1414 | Working to Done | The turn ended and nothing is queued |
+| Q1415 | Working or Needs you to Failed | The agent crashed twice, or a step d7code needs didn't work |
+| Q1416 | Done or Failed to Working | You sent a message, pressed Retry, or a running command woke the agent |
+| Q1417 | Pressing Stop | Done, with the note "stopped" |
+| Q1418 | Archived | From any state except Working, and back to the state it had |
+| Q1419 | Anything else | Refused, and written to the log as a bug |
+
+### Inside: window and engine
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1420 | Who connects | The window's protected part. The page itself only gets a fixed list of functions |
+| Q1421 | First message | Versions of both sides, then the list of sessions |
+| Q1422 | Kinds of messages | Request, answer and event |
+| Q1423 | Groups of requests | Projects, sessions, approvals, git, files, terminals, agents, skills, settings, search, app |
+| Q1424 | What a window receives | Short status of every session, and full events only for sessions it has open |
+| Q1425 | Opening a long session | The last 60 steps first, older ones while scrolling |
+| Q1426 | Terminal output | Its own fast channel, so it never delays approvals |
+| Q1427 | A window falls behind | It skips to the current state instead of replaying everything |
+| Q1428 | How the engine knows a window is real (Q523) | A small helper asks Linux which program is connecting. Anything started by an agent can't approve |
+| Q1429 | The `d7code` command | Gets fewer rights than the window: it can never approve or change safety settings |
+
+### Inside: error messages
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1430 | Git isn't installed | "d7code needs git." Button: Install git |
+| Q1431 | Git is too old | "Your git is 2.39. d7code needs 2.43 or newer." Button: How to update |
+| Q1432 | Agent too old | "This Codex is too old for d7code." Button: Update Codex |
+| Q1433 | Agent crashed twice | "Codex stopped twice. Your work is saved." Buttons: Retry, Hand over, Show log |
+| Q1434 | Offline | "You're offline. Antigravity continues when you're back." |
+| Q1435 | Disk almost full | "Your disk is almost full, so agents are paused." Button: Free up space |
+| Q1436 | Low memory | "Memory is running low. These sessions use the most." Button: Stop, for each session |
+| Q1437 | Worktree failed | "Couldn't create the worktree." With git's own words. Buttons: Try again, Use the project folder |
+| Q1438 | Setup script failed | "The setup script failed." Buttons: Show log, Run again, Start anyway |
+| Q1439 | Merge would overwrite your work | "These files have unsaved work in your project folder." With the list. Button: Check again |
+| Q1440 | Push refused | "Someone pushed to this branch first." Button: Get their commits |
+| Q1441 | Project folder gone | "This folder isn't there any more." Buttons: Locate, Remove |
+| Q1442 | Saved data damaged | "Some saved data is damaged. The last good backup is from yesterday, 14:00." Button: Restore it |
+| Q1443 | Mistake in the settings file | "Line 12 of your settings file has a mistake. Your last good settings are in use." Button: Open file |
+| Q1444 | Engine needs a restart | "d7code was updated. Restart its engine to finish." Buttons: Restart now, Later |
+| Q1445 | Engine crashed | "d7code's engine stopped and was restarted. Your work is saved." |
+| Q1446 | Something we didn't expect | "Something went wrong in d7code." Buttons: Copy details, Report it |
+
+### Inside: test scenarios for the fake AI
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1447 | Normal | Short reply, long streaming reply, several edits, plan, question, to-do list, helper agents |
+| Q1448 | Approvals | Allowed, refused, risky, hidden characters, five at once, withdrawn |
+| Q1449 | Trouble | Usage limit, expired sign-in, server error, cut off in the middle, silent for 10 minutes, nonsense reply |
+| Q1450 | Heavy | 10,000 lines of output, a 5,000-line change, ten sessions at once |
+| Q1451 | Tricks | A web page telling the agent to delete files, and an agent trying to approve itself |
+| Q1452 | Whole-app tests before 1.0 | First start, first session, approve, go back, fork, hand over, merge, pull request, crash and continue, update, move to another computer |
+
+### Inside: the code
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1453 | Folders | `apps/desktop`, and `packages/` with `engine`, `protocol`, `ui`, `git`, `cli`, `fake-ai`, `agent-antigravity`, `agent-claude`, `agent-codex` |
+| Q1454 | Who may use whom | The interface and the agent packages only know `protocol`. A check enforces it |
+| Q1455 | Settings file | JSON with comments allowed, and a description file so your editor can complete names |
+| Q1456 | Names of settings | Follow the pages, such as `appearance.theme` |
+| Q1457 | Parts written in C or C++ | Only the terminal library and the small connection helper |
 
 ### Release
 
