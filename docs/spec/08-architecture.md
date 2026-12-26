@@ -146,7 +146,7 @@ Agents, terminals and saved data belong to a background program, the engine. Win
 | # | Topic | Rule |
 |---|---|---|
 | Q377 | Packages in the repo | App, engine, interface, protocol, git, command line, and one per agent |
-| Q1453 | Folders | `apps/desktop`, and `packages/` with `engine`, `protocol`, `ui`, `git`, `cli`, `fake-ai`, `agent-antigravity`, `agent-claude`, `agent-codex` |
+| Q1453 | Folders | `apps/desktop`, `apps/website`, and `packages/` with `engine`, `protocol`, `ui`, `git`, `cli`, `fake-ai`, `agent-antigravity`, `agent-claude`, `agent-codex` |
 | Q1454 | Who may use whom | The interface and the agent packages only know `protocol`. A check enforces it |
 | Q1455 | Settings file | JSON with comments allowed, and a description file so your editor can complete names |
 | Q1456 | Names of settings | Follow the pages, such as `appearance.theme` |

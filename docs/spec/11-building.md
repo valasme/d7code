@@ -71,7 +71,6 @@ Nothing else is built before these pass.
 | Q517 | Steps | One command builds and signs everything as a draft. You press publish |
 | Q518 | Signing key for our package source | Stored in GitHub's secrets, with an offline backup you keep |
 | Q519 | A bad release | Withdraw it and publish a fix as a new version |
-| Q260 | Public announcement | After stage 3 |
 | Q574 | Using d7code to build d7code | From the end of stage 1 |
 | Q594 | "A month of daily use" before 1.0 | You with Antigravity, plus at least one outside tester each for Claude and Codex |
 | Q583 | Real-AI checks for Claude and Codex | Outside testers with accounts, and an application to Claude for Open Source once d7code has public activity |
@@ -79,20 +78,13 @@ Nothing else is built before these pass.
 | Q521 | Agent accounts | None. Everything must be testable without a subscription, which we [showed is possible](../research/testing-without-accounts.md) |
 | Q522 | Technical choices | Delegated. Electron and TypeScript confirmed. Build tickets explain everything in full |
 
-## Docs, website and community
+## Community
 
 | # | Topic | Rule |
 |---|---|---|
 | Q71 | Contributions | Bug reports from day one. Code only for agreed issues until 1.0 |
-| Q184 | Docs | Written in the repo, published to the website |
 | Q185 | Community files | Contributing guide, conduct rules, issue forms, private security reports |
-| Q511 | README | What it does, one screenshot, install steps, privacy, license |
-| Q512 | Website | One page with downloads and docs, and no tracking |
-| Q513 | Docs at 1.0 | Install, first session, modes, reviewing, `d7code.json`, shortcuts, troubleshooting |
-| Q514 | Comparing with rivals | Not on the website |
 | Q515 | Help for users | GitHub Issues and Discussions, no chat server at first |
-| Q572 | Website | Stage 4. Until then the README is the homepage |
-| Q966 | Website and docs | A static Astro site on GitHub Pages, at used7code.com |
 | Q575 | Name in the license | "d7code contributors", so yours isn't needed |
 | Q576 | Outside contributors | No contract to sign. Their code is MIT too |
 

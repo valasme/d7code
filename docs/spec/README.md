@@ -2,7 +2,7 @@
 
 What d7code is and how it behaves, by subject. Written so that someone who never saw the planning can build from it.
 
-**Status:** planning. Nothing is built yet, and the owner has accepted every rule here.
+**Status:** planning. Nothing is built yet. Rules marked with a star, Q1519 to Q1569, are proposed and not yet accepted by the owner. All others are accepted.
 
 ## Pages
 
@@ -17,6 +17,7 @@ What d7code is and how it behaves, by subject. Written so that someone who never
 - [Linux](09-linux.md)
 - [Speed, testing and tools](10-quality.md)
 - [Building and releasing](11-building.md)
+- [Website, docs and launch](12-website-and-launch.md)
 
 Also part of the spec: the [glossary](../../GLOSSARY.md), the [theme](../design/theme.md) and the [decision records](../adr).
 
@@ -65,6 +66,7 @@ These were given during planning and later replaced or merged.
 | Q230 | Q723 and Q724 |
 | Q234 | the shortcut list |
 | Q254 | Q592 |
+| Q260 | Q1522 |
 | Q287 | Q1240 |
 | Q288 | Q1241 |
 | Q292 | Q1458 |
@@ -83,9 +85,13 @@ These were given during planning and later replaced or merged.
 | Q455 | Q1082 |
 | Q456 | Q1083 |
 | Q509 to Q510, Q577, Q620 | dropped by the owner |
+| Q511 | Q1568 |
+| Q512 | Q1526 |
+| Q513 | Q1543 |
 | Q538 | Q1219 |
 | Q539 | Q1231 |
 | Q555 | Q1289 |
+| Q572 | Q1562 |
 | Q573 | Q588 |
 | Q593 | Q571 |
 | Q603 | Q1248 |
