@@ -21,7 +21,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q21 | Never | Be its own AI agent, require an account, resell AI usage, or host users' code. Remote machines and phones are "maybe later" |
 | Q81 | Finishing without GitHub | Merge into the main branch locally, as an equal option to a pull request |
 | Q82 | Claude SDK license | Accept shipping Anthropic's proprietary SDK inside an MIT app. Say so in the README and include it in the letter to Anthropic |
-| Q83 | When it is 1.0 | Stages 1 to 4 done, no known bug that can lose work, and a month of daily use by the owner |
+| Q83 | When it is 1.0 | Stages 1 to 4 done, no known bug that can lose work, a month of daily use by the owner, and a full week without opening an agent in a terminal (Q1170) |
 | Q84, Q263 | Donations | GitHub Sponsors, nothing locked behind them, but not before OpenAI confirms it doesn't make d7code commercial |
 | Q85 | Website | One page plus the docs at the first public build. At used7code.com |
 
@@ -99,7 +99,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q40 | Inbox | All waiting sessions, longest wait first, one key to the next |
 | Q41 | Notifications | When a session needs you, finishes or fails while you look elsewhere. No approving from a notification |
 | Q76 | After a crash or reboot | Sessions show Needs you with a Continue button. Nothing restarts by itself |
-| Q107 | Titles | Made from the first message, editable |
+| Q107 | Titles | The first line of the first message, cut at 60 characters, editable. No AI (Q1256) |
 | Q108 | Sidebar order | Needs you first, then newest, with pins |
 | Q109 | Meaning of Done | The agent finished its turn. Marked new until opened |
 | Q110 | Stopping | Esc ends the turn and keeps the work. Ctrl+. always works too (Q972) |
@@ -123,11 +123,11 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q124 | What an approval shows | The exact command, folder and reason, or the change for edits |
 | Q125 | Accidental approval | A request never takes the keyboard while the user types |
 | Q126 | Saying no | With an optional note on what to do instead |
-| Q127 | Risky commands | `sudo`, force push and mass delete are highlighted and have no "always allow" |
+| Q127 | Risky commands | Highlighted, with no "always allow". Exact list in Q1221 to Q1225 |
 | Q128 | Waiting requests | Never expire |
 | Q129 | Saved approvals | A settings page to see and remove them |
 | Q130 | Record | Each session lists commands run and who allowed them |
-| Q131 | Keys and passwords | Known patterns are masked in exports and logs |
+| Q131 | Keys and passwords | Masked in exports and logs. Exact list in Q1232 |
 | Q212 | What "allow in this project" matches | That exact command. Can be widened to a pattern like `pnpm test *` |
 | Q213 | Joined commands (`a && b`) | Every part must be allowed |
 | Q214 | Several requests at once | Oldest first, with no "allow all" |
@@ -285,7 +285,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | # | Topic | Decision |
 |---|---|---|
 | Q264 | What the engine runs on | The runtime inside Electron. Stage 0 tests it |
-| Q274 | Processes | One per session, so a crash affects only that session |
+| Q274 | Processes | One per session, so a crash affects only that session. Kept even though Codex and Antigravity can share one ([ADR 12](adr/0012-one-process-per-session.md)) |
 | Q275 | Idle agents | Closed after 3 minutes (Q1095) and woken when you start typing (Q1096) |
 | Q276 | Stopping one | Ask politely, wait 5 seconds, then force it and everything it started |
 | Q277 | No output for 10 minutes | Show "quiet for 10 minutes". Never stop it automatically |
@@ -366,7 +366,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 
 | # | Topic | Decision |
 |---|---|---|
-| Q330 | Styling | Our own CSS on top of a proven accessible component library |
+| Q330 | Styling | shadcn/ui on Base UI with Tailwind (Q1218, [ADR 11](adr/0011-shadcn-ui.md)) |
 | Q331 | Long conversations | Only the visible part is drawn |
 | Q332 | Icons | One open-source set, bundled |
 | Q333 | Zoom | 80% to 200% |
@@ -665,7 +665,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q491 | Agent test | On all three: start, approve, refuse, redirect, stop, resume and fork |
 | Q492 | Going-back test | Files and the agent's memory return together, on all three |
 | Q493 | Ubuntu test | The deb runs with window protection on |
-| Q494 | If one fails | Stop and change the plan before building more |
+| Q494 | If one fails | Follow the backup plan in Q1258 to Q1261, or stop and change the plan if there is none |
 | Q495 | What we keep | The findings and the recordings. The test code is thrown away |
 
 ### What each stage contains
@@ -749,7 +749,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 
 | # | Topic | Decision |
 |---|---|---|
-| Q538 | Harmless commands such as `git status` | Never ask |
+| Q538 | Harmless commands such as `git status` | Never ask. Exact list in Q1219 and Q1220 |
 | Q539 | Writing to temporary folders and package caches (Q215) | Allowed without asking |
 | Q540 | A helper agent asks for approval | Shown in its session, with the helper's name |
 | Q541 | Spending with an API key | Optional daily limit that pauses new turns |
@@ -1073,7 +1073,7 @@ Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are
 | Q730 | Spacing | Steps of 4 pixels, with 32-pixel rows |
 | Q731 | Shadows | Only under menus and dialogs |
 | Q732 | Movement | Under 0.15 seconds, and only to show what changed |
-| Q733 | App icon | A plain "7" in a rounded square, in grey and amber |
+| Q733 | App icon | A black square with a white 7 (Q1215) |
 
 ### Working with Antigravity (stage 1)
 
@@ -1119,14 +1119,14 @@ Every other feature from round eleven goes into the stage where its area is buil
 
 | # | Topic | Decision |
 |---|---|---|
-| Q757 | Side-by-side view | Up to four sessions live in one window |
+| Q757 | Side-by-side view | After 1.0 (Q1174). Up to four sessions live in one window |
 | Q758 | Stuck agents | Same command failing three times marks the session "Going in circles" and suggests stopping |
 | Q759 | Goal line | One sentence at the top of each session, from your first message, editable |
 | Q760 | Snooze | Hide a waiting session for an hour or until tomorrow |
 | Q761 | Mark as unread | Yes |
-| Q762 | Tags | Yes, your own words, usable in search |
+| Q762 | Tags | After 1.0 (Q1177). Yes, your own words, usable in search |
 | Q763 | Private notes | A note per session that the agent never sees |
-| Q764 | Activity page | Everything all agents did today, in order |
+| Q764 | Activity page | After 1.0 (Q1177). Everything all agents did today, in order |
 | Q765 | Live timer | "Running tests, 34 seconds" next to the status |
 | Q766 | Guessing how long is left | No, it would be wrong too often |
 | Q767 | Combining two sessions | "Bring in another session's work" merges its branch into this one |
@@ -1139,18 +1139,18 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q769 | Saved prompts with blanks | Yes, such as "Write tests for {file}" |
 | Q770 | Quick reply buttons | "Continue", "Run the tests", "Explain", and you can change them |
 | Q771 | Screenshot button | Pick a part of the screen and attach it |
-| Q772 | Drawing on images | Arrows, boxes and text before you send |
+| Q772 | Drawing on images | After 1.0 (Q1175). Arrows, boxes and text before you send |
 | Q773 | "Fix this" on a failed terminal command | Sends the command and its output to the agent |
 | Q774 | `@` also finds | Commits, branches and changes |
 | Q775 | "Improve my prompt" button | No. It would spend your allowance on guesswork |
-| Q776 | Vim keys | Optional, in the message box and the editor |
+| Q776 | Vim keys | After 1.0 (Q1180). Optional, in the message box and the editor |
 
 ### Planning bigger work
 
 | # | Topic | Decision |
 |---|---|---|
 | Q777 | Turning a plan into sessions | One button starts a session per step |
-| Q778 | "Start after" | A session can wait for another to finish |
+| Q778 | "Start after" | After 1.0 (Q1176). A session can wait for another to finish |
 | Q779 | Starting several ideas at once | Select them and press Start |
 | Q780 | Reordering ideas | Drag, or Alt+Up and Alt+Down |
 | Q781 | Ideas from GitHub | Pull in issues assigned to you |
@@ -1188,7 +1188,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q798 | Instruction files (`AGENTS.md`, `CLAUDE.md`) | View and edit them, and see which agent reads which |
 | Q799 | What the agent has loaded | Click the memory ring to see its files and instructions |
 | Q800 | Allowance runs out | One click hands the work to another agent |
-| Q801 | Statistics | Sessions, time, cost and accepted changes per agent, kept on your computer |
+| Q801 | Statistics | After 1.0 (Q1177). Sessions, time, cost and accepted changes per agent, kept on your computer |
 | Q802 | Choosing the agent for you | No, you pick |
 | Q803 | Models running on your own computer | Shown when an agent is already set up for them |
 | Q804 | Adding an MCP server to all agents at once | Yes, moved to stage 4 (Q845) |
@@ -1331,7 +1331,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q886 | Very wide screens | Offer two sessions side by side instead of stretching text |
 | Q887 | Tall screens | The right panel moves to the bottom |
 | Q888 | Right panel tabs | Changes, Files, Terminal, Pull request, Notes |
-| Q889 | Second monitor | Any panel can move to its own window |
+| Q889 | Second monitor | After 1.0 (Q1181). Any panel can move to its own window |
 | Q890 | Settings | A full page in the main window |
 | Q891 | Lost your layout | "Reset layout" in the command menu |
 
@@ -1352,13 +1352,13 @@ Every other feature from round eleven goes into the stage where its area is buil
 
 | # | Topic | Decision |
 |---|---|---|
-| Q900 | Code colours | Six built in, plus any VS Code colour theme file |
+| Q900 | Code colours | GitHub Light Default, GitHub Dark Default and their high-contrast versions (Q1199, Q1200). VS Code colour files after 1.0 |
 | Q901 | Shortcut sets | Default, VS Code style and Vim style, all editable |
-| Q902 | Own CSS file | Yes, for anything theme files can't do. It may break between versions |
+| Q902 | Own CSS file | After 1.0 (Q1179). Yes, for anything theme files can't do. It may break between versions |
 | Q903 | Sidebar rows | Choose which details show |
 | Q904 | Right panel | Reorder and hide tabs |
 | Q905 | Quiet projects | Mute notifications per project |
-| Q906 | Separate profiles | `d7code --profile work` keeps its own data and settings |
+| Q906 | Separate profiles | After 1.0 (Q1178). `d7code --profile work` keeps its own data and settings |
 | Q907 | Dotfiles | All settings are plain files, and links to them work |
 | Q908 | Start over | Reset one page or everything |
 
@@ -1406,8 +1406,8 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q936 | Electron | Newest version, updated within a month of each big release |
 | Q937 | Language | TypeScript, in its strictest setting |
 | Q938 | Interface | React 19 |
-| Q939 | Accessible components | Base UI |
-| Q940 | Styling | CSS Modules with variables, so themes map directly |
+| Q939 | Accessible components | Base UI, through shadcn/ui (Q1218) |
+| Q940 | Styling | Tailwind, as shadcn/ui uses it (Q1218). Theme variables map directly |
 | Q941 | Window state | Zustand |
 | Q942 | Long lists | virtua |
 | Q943 | Markdown | react-markdown |
@@ -1760,6 +1760,148 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q1165 | Agents' own speed | The AI's thinking time isn't ours. d7code shows it separately from its own time |
 | Q1166 | Rewriting in another language | No. Every part of Electron I tested was fast enough |
 | Q1167 | A "fast mode" switch | No. Fast is the only mode |
+
+### Improving the plan itself
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1168 | The plan lists over 1,100 answers in the order we talked, and many changed later | Rewrite it as one spec by subject, each rule written once. The list stays as history |
+| Q1169 | Building happens in other sessions | The spec has to stand alone, so someone who never saw this chat can build from it |
+| Q1170 | Knowing that d7code is good enough for 1.0 (Q83) | You work a full week in it without opening an agent in a terminal |
+| Q1171 | Several things stay unproven until stage 0 | Write down now what we do if each one fails, instead of only "change the plan" (Q494) |
+| Q1172 | The spec goes out of date while building | Before each stage starts, its part is checked against what we learned |
+| Q1173 | 1.0 has grown very large | Move the features below to after 1.0. They stay fully planned |
+
+### Moved to after 1.0
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1174 | Four sessions side by side (Q757) | After 1.0. Several windows already cover it |
+| Q1175 | Drawing on images (Q772) | After 1.0. The screenshot button stays |
+| Q1176 | Sessions that wait for each other (Q778) | After 1.0 |
+| Q1177 | Tags, statistics and activity page (Q762, Q801, Q764) | After 1.0. Search and Home cover the daily need |
+| Q1178 | Separate profiles (Q906) | After 1.0 |
+| Q1179 | Your own CSS file and VS Code colour files (Q902, Q900) | After 1.0. Theme files stay |
+| Q1180 | Vim keys (Q776) | After 1.0 |
+| Q1181 | Panels in their own window (Q889) | After 1.0. Whole sessions can still have their own window |
+| Q1182 | Everything else in stages 1 to 4 | Stays in 1.0, including Skills and MCP servers |
+
+### Your theme: the fixes
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1183 | Your colours | Used as you gave them, except for the rows below |
+| Q1184 | Grey text on a hovered row in light: contrast 4.3, needs 4.5 | `--muted-foreground` from 0.556 to 0.54. You won't see the difference |
+| Q1185 | Focus ring in light: 2.4, needs 3 | `--ring` and `--sidebar-ring` from 0.708 to 0.64 |
+| Q1186 | Red text on a hovered row in light: 4.4, needs 4.5 | `--destructive` to `oklch(0.55 0.22 27.325)` |
+| Q1187 | Edges of fields and checkboxes: 1.3 in light and 1.5 in dark, need 3 | Darker edges for them only: 0.65 in light, 0.52 in dark. Your soft lines stay everywhere else |
+| Q1188 | `--sidebar-primary` is blue in dark, the only blue in the theme | Same grey as `--primary`, because blue means Working |
+| Q1189 | `--radius: 0` | Written as `0rem`, because a plain 0 breaks CSS calculations that use it |
+| Q1190 | Round things that stay round | Status icons, the working ring and radio buttons |
+
+### Your theme: what it doesn't have yet
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1191 | Amber, Needs you | `oklch(0.52 0.105 70)` in light, `oklch(0.8 0.15 80)` in dark |
+| Q1192 | Blue, Working | `oklch(0.52 0.16 258)` in light, `oklch(0.72 0.14 250)` in dark |
+| Q1193 | Green, Done | `oklch(0.52 0.13 150)` in light, `oklch(0.75 0.16 150)` in dark |
+| Q1194 | Red, Failed and Full access | Your `--destructive` |
+| Q1195 | Added lines | `oklch(0.965 0.035 150)` in light, `oklch(0.23 0.045 150)` in dark |
+| Q1196 | Removed lines | `oklch(0.96 0.018 20)` in light, `oklch(0.23 0.05 20)` in dark |
+| Q1197 | Changed words, added | `oklch(0.94 0.055 150)` in light, `oklch(0.3 0.065 150)` in dark |
+| Q1198 | Changed words, removed | `oklch(0.945 0.026 20)` in light, `oklch(0.31 0.085 20)` in dark |
+| Q1199 | Code colours | GitHub Light Default and GitHub Dark Default. Of 11 light themes I tested, only GitHub's two newest stayed readable on every background |
+| Q1200 | Other built-in code colours (Q900 said six) | Only the high-contrast versions of those two |
+| Q1201 | High contrast theme | Pure black and white, full-strength lines, a thicker focus ring |
+| Q1202 | Blue and orange option for changes (Q790) | Blue for added, orange for removed, same lightness as the green and red |
+| Q1203 | Terminal colours | Your background and text, with 16 colours adjusted until all are readable |
+| Q1204 | Selected text | Turned around, white on black, like your main buttons |
+| Q1205 | Charts | Your five greys, always with a label, because the greys alone are hard to tell apart |
+
+### How the theme is used
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1206 | Main button | Filled black, or white in dark. One per area at most |
+| Q1207 | Other buttons | An outline, or plain text for small ones |
+| Q1208 | Red buttons | Only for deleting and for stopping things |
+| Q1209 | Hovered row | Your `--accent` |
+| Q1210 | Selected row | The same, plus a 2-pixel line on the left, because the grey alone is almost invisible (contrast 1.1) |
+| Q1211 | Separating things | 1-pixel lines, no gaps between panels |
+| Q1212 | Shadows | Only under menus and dialogs |
+| Q1213 | Text sizes | 12 for details, 14 normal, 16 for titles, 20 for page titles |
+| Q1214 | Text weights | Normal, medium and semibold |
+| Q1215 | App icon (Q733) | Now a black square with a white 7 |
+| Q1216 | Pasting themes | Any shadcn/ui theme can be pasted into Settings, because the names are the same |
+| Q1217 | A pasted theme that's hard to read | d7code measures it, names the unreadable parts, and offers to fix them |
+| Q1218 | Interface parts | shadcn/ui on Base UI with Tailwind, instead of writing our own CSS (Q330, Q940). Your theme is made for it, and its code is copied into our repo, so we can change everything |
+
+### Exact lists for approvals
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1219 | Never ask | `ls`, `pwd`, `cat`, `head`, `tail`, `wc`, `which`, `rg`, `grep`, `git status`, `git log`, `git diff`, `git show` |
+| Q1220 | Only when | The files are inside the workspace, aren't secret, nothing is written, and every option is one we know. Otherwise it asks |
+| Q1221 | Risky: deleting | `rm -r`, `git clean`, `find -delete`, `dd`, `mkfs`, `truncate` |
+| Q1222 | Risky: losing git work | `git push --force`, `git push --mirror`, `git reset --hard`, `git checkout -- .`, deleting branches |
+| Q1223 | Risky: more power | `sudo`, `su`, `doas`, `pkexec`, `chmod -R`, `chown -R` |
+| Q1224 | Risky: running things from the internet | `curl` or `wget` piped into a shell, `npx` and `uvx` with a package the project doesn't list |
+| Q1225 | Risky: reaching others | Publishing packages, `terraform destroy`, `kubectl delete`, dropping databases, `gh` commands that delete or merge |
+| Q1226 | Commands inside other commands (`bash -c`, `env`, `xargs`, `time`) | The inner command is judged. If it can't be read, it asks |
+| Q1227 | A script file, such as `sh build.sh` | Asks, with a link to open the script. Marked when the agent changed it in this session |
+| Q1228 | Secret files | `.env` files except examples, private keys, `.npmrc`, `.netrc`, `.pypirc`, `~/.ssh`, `~/.gnupg`, `~/.aws`, `~/.config/gh`, and the agents' own sign-in files |
+| Q1229 | Files that always ask before a change (Q526) | `.git/`, git hooks, `.github/workflows/`, `.gitlab-ci.yml`, `.claude/`, `.codex/`, `.agents/`, `AGENTS.md`, `CLAUDE.md`, `.mcp.json`, `.envrc`, `mise.toml`, `d7code.json` |
+| Q1230 | `package.json` | Not on that list, because agents change it all the time. An approval to run a script the agent changed says so |
+| Q1231 | Temporary places that don't ask (Q539) | `/tmp`, and the caches of npm, pnpm, yarn, pip, uv, cargo and go |
+| Q1232 | Hidden in exports and logs (Q131) | Known key formats, private key blocks, and values named KEY, TOKEN, SECRET or PASSWORD |
+| Q1233 | Reading files outside the workspace | Asks once per folder, wherever the agent lets us step in |
+| Q1234 | Searching the web | Doesn't ask |
+| Q1235 | Opening a web page | Asks the first time for each site |
+| Q1236 | Tools from MCP servers | Ask, until you allow that tool for the session or the project |
+| Q1237 | Adding to the lists | You can add risky commands and secret files. You can't remove ours |
+| Q1238 | Our rules and the agent's own rules disagree | The stricter one wins |
+
+### Modes in each agent
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1239 | Setting the mode | Sent with every start, resume and fork. Claude and Codex can both choose a mode that approves by itself when an app says nothing |
+| Q1240 | Ask | Claude `default`. Codex read-only, with you as the approver. Antigravity `default` |
+| Q1241 | Accept edits | Claude `acceptEdits`. Codex may write in the workspace, with you as the approver. Antigravity `accept-edits` |
+| Q1242 | Accept edits differs in Codex | It also runs commands without asking, locked to the workspace. The mode menu says so |
+| Q1243 | Auto | Claude `auto`. Codex with its own automatic reviewer. Antigravity only if it offers one |
+| Q1244 | Plan | Claude `plan`. Codex's plan mode, which is still marked experimental. Antigravity `plan` |
+| Q1245 | Full access | Claude `bypassPermissions`. Codex without sandbox or questions. Hidden for Antigravity until it offers one |
+| Q1246 | An agent switches mode by itself | Shown in the conversation. If the new mode is looser than yours, d7code sets yours again |
+| Q1247 | Your own agent settings have a looser default | The mode you see in d7code wins |
+
+### Messages d7code writes to agents
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1248 | Continue after a crash | "Continue where you stopped. The app closed unexpectedly, so check the files first." |
+| Q1249 | Commit message | "Write a commit message for these changes in the style of the last 10 commits. Reply with only the message." |
+| Q1250 | Pull request | "Write a title and description. Use the template if there is one. Say what changed, why, and how it was tested. Don't claim tests that weren't run." |
+| Q1251 | Handover | "Write a handover for another agent: the goal, what's done, what's left, decisions and reasons, problems, and how to check the work. Under 400 words." |
+| Q1252 | Review by another agent | "Look for bugs, missing cases and security problems. Give the file, the line, why it matters and a fix. Don't change files. If you find nothing, say so." |
+| Q1253 | Project checks failed | "These checks failed. Find the cause and fix it. Don't change or skip the checks to make them pass." |
+| Q1254 | Merge conflict | "Resolve these conflicts and keep what both sides intended. If both can't be kept, ask me." |
+| Q1255 | Where commit and pull request texts are written | In a temporary copy of the session, so your conversation stays clean |
+| Q1256 | Session titles (Q107) | The first line of your message, cut at 60 characters. No AI, so it's instant and free |
+| Q1257 | Changing these messages | All editable under Prompts and presets, each with a reset button |
+
+### If something fails
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1258 | The engine can't outlive the AppImage | It copies itself to your data folder and runs from there. If that fails too, we drop the AppImage and offer a plain archive |
+| Q1259 | An update can't keep agents running | It waits until every agent is done, and says so |
+| Q1260 | Ten streaming sessions make the window slow | Sessions you aren't watching update their status once a second |
+| Q1261 | A vendor blocks apps like d7code | That agent runs in Terminal mode: its own program in a d7code terminal. Worktrees, changes and restore points for files still work, approvals happen in the terminal |
+| Q1262 | Terminal mode for any other agent, such as OpenCode | After 1.0 |
+| Q1263 | A vendor suddenly changes its interface | Name the last version that works, and offer to install it where the vendor allows it |
+| Q1264 | A shadcn/ui part doesn't fit | Change our copy of it |
 
 ### Release
 
