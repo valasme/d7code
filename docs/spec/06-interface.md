@@ -6,8 +6,8 @@ Quiet and clean, somewhat like the Codex app, with our own touches: the owner's 
 
 | # | Topic | Rule |
 |---|---|---|
-| Q1486* | What we take from it | Empty space, plain text rows, one message box at the bottom, nothing that shouts |
-| Q1487* | What stays ours | Your square theme, sessions that need you come first, three agents, our own symbol and words |
+| Q1486 | What we take from it | Empty space, plain text rows, one message box at the bottom, nothing that shouts |
+| Q1487 | What stays ours | Your square theme, sessions that need you come first, three agents, our own symbol and words |
 | Q756 | Theme files | One text file sets every colour and updates live. Stage 4 |
 | Q1199 | Code colours | GitHub Light Default and GitHub Dark Default. Of 11 light themes [tested](../design/theme.md), only GitHub's two newest stayed readable on every background |
 | Q1200 | Other built-in code colours | Only the high-contrast versions of those two |
@@ -80,7 +80,7 @@ Quiet and clean, somewhat like the Codex app, with our own touches: the owner's 
 | # | Topic | Rule |
 |---|---|---|
 | Q56 | Layout | Sessions left, conversation centre, changes, files and terminal right |
-| Q1503* | Right panel | Closed until you open it, then remembered per session |
+| Q1503 | Right panel | Closed until you open it, then remembered per session |
 | Q882 | Over 1400 pixels wide | Sessions and conversation, with room for the right panel when you open it |
 | Q883 | 1000 to 1400 | Sessions and conversation. The right panel takes half when opened |
 | Q884 | 700 to 1000 | The sidebar becomes a strip of icons |
@@ -101,17 +101,17 @@ Quiet and clean, somewhat like the Codex app, with our own touches: the owner's 
 | Q822 | File names | Hover for a quick look at the file |
 | Q826 | Window size | Remembered. Position too, where the desktop allows |
 | Q904 | Right panel | Reorder and hide tabs |
-| Q1502* | Back and forward | Arrows at the top, Alt+Left and Alt+Right |
+| Q1502 | Back and forward | Arrows at the top, Alt+Left and Alt+Right |
 
 ## Home
 
 | # | Topic | Rule |
 |---|---|---|
-| Q1488* | Home and New session | One screen, with the message box at the bottom |
-| Q1489* | In the middle | A small grey 7 and one true line: "Nothing needs you." or "2 sessions need you." |
-| Q1490* | Just above the box | Up to three waiting sessions, each with what it wants |
-| Q1491* | "While you were away" | A small link under the middle line |
-| Q1492* | On top of the box | Project, agent, worktree and branch. Click one to change it |
+| Q1488 | Home and New session | One screen, with the message box at the bottom |
+| Q1489 | In the middle | A small grey 7 and one true line: "Nothing needs you." or "2 sessions need you." |
+| Q1490 | Just above the box | Up to three waiting sessions, each with what it wants |
+| Q1491 | "While you were away" | A small link under the middle line |
+| Q1492 | On top of the box | Project, agent, worktree and branch. Click one to change it |
 | Q994 | Approving from Home | No, one click opens the session at the request |
 | Q997 | First day, no sessions yet | Only the new-session box and one line of help |
 | Q897 | Pasting a repo link on Home | Offers to clone it |
@@ -120,10 +120,10 @@ Quiet and clean, somewhat like the Codex app, with our own touches: the owner's 
 
 | # | Topic | Rule |
 |---|---|---|
-| Q1495* | Sidebar, top to bottom | New session, Search, Ideas, Skills. Then the groups, then Settings |
-| Q1496* | Sidebar groups | Needs you (only when there are any), Pinned, Recent, Projects, Settled |
-| Q1497* | A session row | Title, then the project in grey, on one line. The agent's name shows on hover |
-| Q1498* | Mark at the end of a row | Only when something is up: ring for Working, amber for Needs you, red for Failed, a dot for new. Otherwise nothing. Each has its own shape, and its name shows on hover |
+| Q1495 | Sidebar, top to bottom | New session, Search, Ideas, Skills. Then the groups, then Settings |
+| Q1496 | Sidebar groups | Needs you (only when there are any), Pinned, Recent, Projects, Settled |
+| Q1497 | A session row | Title, then the project in grey, on one line. The agent's name shows on hover |
+| Q1498 | Mark at the end of a row | Only when something is up: ring for Working, amber for Needs you, red for Failed, a dot for new. Otherwise nothing. Each has its own shape, and its name shows on hover |
 | Q1000 | Each group | Has a heading with its count and can be folded |
 | Q1003 | Indented sessions | Folded by default once finished |
 | Q1004 | Seeing only one project | A picker above the list |
@@ -139,8 +139,8 @@ Quiet and clean, somewhat like the Codex app, with our own touches: the owner's 
 
 | # | Topic | Rule |
 |---|---|---|
-| Q1499* | Session top bar | Title and state on the left. On the right one main button, "More", and the right panel switch |
-| Q1500* | The main button | Changes with the moment: Review, Commit, Create pull request or Merge, then Settle |
+| Q1499 | Session top bar | Title and state on the left. On the right one main button, "More", and the right panel switch |
+| Q1500 | The main button | Changes with the moment: Review, Commit, Create pull request or Merge, then Settle |
 | Q1011 | Branch name | Click to copy |
 | Q1012 | Narrow window | Buttons move into "More", the state always stays |
 
@@ -164,7 +164,7 @@ Quiet and clean, somewhat like the Codex app, with our own touches: the owner's 
 | Q1025 | Tables | Scroll sideways, with "Copy" for spreadsheets |
 | Q1027 | Scrolled up while text arrives | A "Latest" button with a count of new steps |
 | Q1028 | Errors from the vendor | Shown in plain words, with the original text one click away |
-| Q1501* | End of a turn | One summary line: files changed, time taken, and cost if known, with Review and Undo this turn |
+| Q1501 | End of a turn | One summary line: files changed, time taken, and cost if known, with Review and Undo this turn |
 | Q412 | Header of each turn | Your message, the time, and the restore point |
 | Q413 | Similar steps in a row | Folded into one, such as "Read 12 files" |
 | Q414 | Running command | Shows its latest line live |
@@ -203,8 +203,8 @@ Quiet and clean, somewhat like the Codex app, with our own touches: the owner's 
 | Q1039 | Drafts | One per session, kept after a restart |
 | Q1040 | Can't send now | The box stays usable, and the button says why, with a fix |
 | Q1041 | Full access | The box gets a red edge the whole time |
-| Q1493* | Inside the box, left | + for files, screenshots and saved prompts, then the mode |
-| Q1494* | Inside the box, right | Model with thinking level, then Send |
+| Q1493 | Inside the box, left | + for files, screenshots and saved prompts, then the mode |
+| Q1494 | Inside the box, right | Model with thinking level, then Send |
 | Q607 | Attaching another session with `@` | Adds its conversation as text |
 | Q771 | Screenshot button | Pick a part of the screen and attach it |
 | Q773 | "Fix this" on a failed terminal command | Sends the command and its output to the agent |

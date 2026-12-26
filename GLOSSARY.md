@@ -25,7 +25,7 @@ How much a session's agent may do without asking: Ask, Accept edits, Auto, Plan 
 _Avoid_: Permission level, policy, YOLO
 
 **Inbox**:
-The single list of sessions, across all projects, that are waiting for the user.
+The single list of sessions, across all projects, that are waiting for the user. The interface calls it "Needs you".
 _Avoid_: Notifications, queue
 
 **Restore point**:
@@ -63,3 +63,7 @@ _Avoid_: Profile, persona, template
 **Idea**:
 A short note in a project about work to do later, which can be turned into a session.
 _Avoid_: Task, to-do, ticket
+
+**Settled**:
+A session whose work the user considers over. Everything is kept, and a new message brings it back.
+_Avoid_: Finished, closed, done (Done only means that the agent's turn ended)

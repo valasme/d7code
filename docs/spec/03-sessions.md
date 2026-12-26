@@ -64,7 +64,7 @@ A session is one conversation with one agent in one project.
 | Q760 | Snooze | Hide a waiting session for an hour or until tomorrow |
 | Q761 | Mark as unread | Yes |
 | Q763 | Private notes | A note per session that the agent never sees |
-| Q1505* | Goal line | Shown under the top bar only after you write one yourself |
+| Q1505 | Goal line | Shown under the top bar only after you write one yourself |
 | Q765 | Live timer | "Running tests, 34 seconds" next to the status |
 | Q767 | Combining two sessions | "Bring in another session's work" merges its branch into this one |
 | Q768 | Run again | Same message in a fresh session |
@@ -153,17 +153,17 @@ Project checks are commands you choose. GitHub's own are always called GitHub ch
 
 | # | Topic | Rule |
 |---|---|---|
-| Q1475* | Settle | Done only means that the agent's turn ended. Settle is you saying that the work is over |
-| Q1476* | What Settle does | The session moves to a folded "Settled" group, and its agent and running commands stop |
-| Q1477* | What stays | Everything: conversation, branch, worktree and restore points. Archiving is what removes the worktree |
-| Q1478* | How | A Settle button, or Ctrl+Shift+S. Works on several sessions at once |
-| Q1479* | Bringing it back | Send a message |
-| Q1480* | By itself | When its work is merged, and after 7 days without activity. Both can be switched off |
-| Q1481* | Never by itself | While it's working, needs you, or has uncommitted changes |
-| Q1482* | The agent thinks it's finished | It writes a closing note: what changed, how it was tested, what's left. The note comes with a Settle button. It can't settle itself |
-| Q1483* | After a merge | The session settles, instead of offering to archive it |
-| Q1484* | Settled for 30 days | d7code suggests archiving |
-| Q1485* | A sixth state? | No, a mark on Done or Failed, like snooze |
+| Q1475 | Settle | Done only means that the agent's turn ended. Settle is you saying that the work is over |
+| Q1476 | What Settle does | The session moves to a folded "Settled" group, and its agent and running commands stop |
+| Q1477 | What stays | Everything: conversation, branch, worktree and restore points. Archiving is what removes the worktree |
+| Q1478 | How | A Settle button, or Ctrl+Shift+S. Works on several sessions at once |
+| Q1479 | Bringing it back | Send a message |
+| Q1480 | By itself | When its work is merged, and after 7 days without activity. Both can be switched off |
+| Q1481 | Never by itself | While it's working, needs you, or has uncommitted changes |
+| Q1482 | The agent thinks it's finished | It writes a closing note: what changed, how it was tested, what's left. The note comes with a Settle button. It can't settle itself |
+| Q1483 | After a merge | The session settles, instead of offering to archive it |
+| Q1484 | Settled for 30 days | d7code suggests archiving |
+| Q1485 | A sixth state? | No, a mark on Done or Failed, like snooze |
 
 ## Archiving and deleting
 

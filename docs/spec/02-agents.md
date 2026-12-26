@@ -162,20 +162,20 @@ The mode is how much an agent may do without asking.
 
 | # | Topic | Rule |
 |---|---|---|
-| Q1458* | Tools from d7code | Each agent gets a few: list sessions, read one, message one, start one, write down an idea, and report that it's finished. [Tested on all three](../research/agents-together.md). Stage 3 |
-| Q1459* | Which sessions an agent can reach | Only those in the same project |
-| Q1460* | Reading another session | Doesn't ask. The agent gets its goal, state, changed files and messages, but no command output, and keys are hidden |
-| Q1461* | Messaging another session | Asks you and shows the text. You can allow it for the whole session |
-| Q1462* | How the message arrives | Marked "From Fix login (Codex)", and it looks different from your own messages |
-| Q1463* | What it can never do | Approve something, change a mode, or count as your permission. The receiving agent is told it isn't from you |
-| Q1464* | The other session is busy | The message waits until its turn ends |
-| Q1465* | The answer | Comes back by itself when that turn ends, and starts a new turn in the session that asked |
-| Q1466* | Starting a new session | Asks you every time, showing the agent, mode and message. It gets its own worktree and sits under the session that started it |
-| Q1467* | Mode of a session started by an agent | Never looser than its parent's, and never Auto or Full access |
-| Q1468* | How many | Three running at once per session, and those can't start more |
-| Q1469* | Two agents that keep talking | After five messages without you, they stop and ask |
-| Q1470* | What you see | A line in both conversations, linking to each other |
-| Q1471* | Switching it off | Per project or everywhere. On by default |
-| Q1472* | Your agents' settings | Stay untouched. The tools are handed over for that session only |
-| Q1473* | Who asks for permission | d7code itself, not the agent. [Codex used the tool without asking](../research/agents-together.md) |
-| Q1474* | The `d7code` command run by an agent | Same rules and same limits as the tools |
+| Q1458 | Tools from d7code | Each agent gets a few: list sessions, read one, message one, start one, write down an idea, and report that it's finished. [Tested on all three](../research/agents-together.md). Stage 3 |
+| Q1459 | Which sessions an agent can reach | Only those in the same project |
+| Q1460 | Reading another session | Doesn't ask. The agent gets its goal, state, changed files and messages, but no command output, and keys are hidden |
+| Q1461 | Messaging another session | Asks you and shows the text. You can allow it for the whole session |
+| Q1462 | How the message arrives | Marked "From Fix login (Codex)", and it looks different from your own messages |
+| Q1463 | What it can never do | Approve something, change a mode, or count as your permission. The receiving agent is told it isn't from you |
+| Q1464 | The other session is busy | The message waits until its turn ends |
+| Q1465 | The answer | Comes back by itself when that turn ends, and starts a new turn in the session that asked |
+| Q1466 | Starting a new session | Asks you every time, showing the agent, mode and message. It gets its own worktree and sits under the session that started it |
+| Q1467 | Mode of a session started by an agent | Never looser than its parent's, and never Auto or Full access |
+| Q1468 | How many | Three running at once per session, and those can't start more |
+| Q1469 | Two agents that keep talking | After five messages without you, they stop and ask |
+| Q1470 | What you see | A line in both conversations, linking to each other |
+| Q1471 | Switching it off | Per project or everywhere. On by default |
+| Q1472 | Your agents' settings | Stay untouched. The tools are handed over for that session only |
+| Q1473 | Who asks for permission | d7code itself, not the agent. [Codex used the tool without asking](../research/agents-together.md) |
+| Q1474 | The `d7code` command run by an agent | Same rules and same limits as the tools |

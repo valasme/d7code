@@ -57,15 +57,15 @@ Approvals are the main defence. They can't stop everything, and d7code says so.
 
 ## How the lists reach each agent
 
-Tested with the real agents, see the [research](../research/approvals.md).
+Why d7code does this itself: [ADR 13](../adr/0013-own-command-check.md). What was tested: [research](../research/approvals.md).
 
 | # | Topic | Rule |
 |---|---|---|
-| Q1510* | Claude | In Accept edits it deleted a folder with `rm -rf` without asking. d7code puts its own check in front of every command, and then it asks |
-| Q1511* | Codex | In Accept edits it ran `git reset --hard`, `git clean` and `find -delete` without asking. In Ask and Accept edits, d7code uses its strictest setting, and then it asks about all three |
-| Q1512* | Harmless commands | Codex on that setting and Antigravity also ask about these. d7code answers them itself, using our lists, so you only see the ones that matter |
-| Q1513* | Who applies our lists | d7code, in one place, the same way for all three agents |
-| Q1514* | Making sure it stays that way | Automatic tests try every risky command on every agent, in Ask and in Accept edits |
+| Q1510 | Claude | In Accept edits it deleted a folder with `rm -rf` without asking. d7code puts its own check in front of every command, and then it asks |
+| Q1511 | Codex | In Accept edits it ran `git reset --hard`, `git clean` and `find -delete` without asking. In Ask and Accept edits, d7code uses its strictest setting, and then it asks about all three |
+| Q1512 | Harmless commands | Codex on that setting and Antigravity also ask about these. d7code answers them itself, using our lists, so you only see the ones that matter |
+| Q1513 | Who applies our lists | d7code, in one place, the same way for all three agents |
+| Q1514 | Making sure it stays that way | Automatic tests try every risky command on every agent, in Ask and in Accept edits |
 
 ## Security
 

@@ -2243,7 +2243,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q1456 | Names of settings | Follow the pages, such as `appearance.theme` |
 | Q1457 | Parts written in C or C++ | Only the terminal library and the small connection helper |
 
-### Proposed: agents working together
+### Agents working together
 
 | # | Topic | Decision |
 |---|---|---|
@@ -2265,7 +2265,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q1473 | Who asks for permission | d7code itself. In my test Codex used the tool without asking |
 | Q1474 | The `d7code` command run by an agent (Q524) | Same rules and same limits as the tools |
 
-### Proposed: settling a session
+### Settling a session
 
 | # | Topic | Decision |
 |---|---|---|
@@ -2281,7 +2281,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q1484 | Settled for 30 days | d7code suggests archiving (Q874) |
 | Q1485 | A sixth state? | No, a mark on Done or Failed, like snooze |
 
-### Proposed: the look: quiet, like Codex
+### The look: quiet, like Codex
 
 | # | Topic | Decision |
 |---|---|---|
@@ -2304,7 +2304,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q1502 | Back and forward | Arrows at the top, Alt+Left and Alt+Right |
 | Q1503 | Right panel (Q882) | Closed until you open it, then remembered per session |
 
-### Proposed: the last clashes
+### Clashes found before the spec
 
 | # | Topic | Decision |
 |---|---|---|
@@ -2313,14 +2313,14 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q1506 | Ctrl+W closes the window (Q677), but people expect it to close a tab | Closes the file tab when one is selected, otherwise the window |
 | Q1507 | "Remove for good" (Q1400) can't reach the agent's own history or copied backups | d7code says so, and tells you to change the password too |
 
-### Proposed: the review by GPT
+### The review by GPT
 
 | # | Topic | Decision |
 |---|---|---|
 | Q1508 | What it reviews | The new spec, by subject. The list of answers stays as history |
 | Q1509 | Its findings | You paste them here. I check each one and bring only real decisions back to you |
 
-### Proposed: safety holes found by testing
+### Safety holes found by testing
 
 | # | Topic | Decision |
 |---|---|---|
@@ -2330,7 +2330,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q1513 | Who applies our lists | d7code, in one place, the same way for all three agents. Accept edits is no longer different in Codex (replaces Q1242) |
 | Q1514 | Making sure it stays that way | Automatic tests try every risky command on every agent, in Ask and in Accept edits |
 
-### Proposed: more clashes, found while writing the spec
+### Clashes found while writing the spec
 
 | # | Topic | Decision |
 |---|---|---|
