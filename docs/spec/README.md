@@ -2,7 +2,7 @@
 
 What d7code is and how it behaves, by subject. Written so that someone who never saw the planning can build from it.
 
-**Status:** planning. Nothing is built yet. Rules marked with a star, Q1519 to Q1569, are proposed and not yet accepted by the owner. All others are accepted.
+**Status:** planning. Nothing is built yet. The owner has accepted every rule here.
 
 ## Pages
 

@@ -2,7 +2,7 @@
 
 Every answer given while planning d7code, in the order it was given. **To know what d7code does, read the [spec](spec/README.md) instead.** It holds the same rules by subject, without the answers that were later replaced. Where the two differ, the spec wins.
 
-Sections that start with "Proposed" are not yet accepted by the owner.
+All nineteen rounds are accepted.
 
 Words used here are defined in [GLOSSARY.md](../GLOSSARY.md). Decisions that are costly to reverse have their own page in [adr/](adr/).
 
@@ -2339,7 +2339,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q1517 | Sidebar marks without words, but the plan promises "icon and word as well as colour" (Q158) | Each mark has its own shape, and its name shows on hover. The word is in the session itself |
 | Q1518 | The engine stops 10 minutes after the last agent (Q187), even when a session waits for its allowance to reset | It stays on while a session is waiting |
 
-### Proposed: What "1.0 is a full product" means
+### What 1.0 means
 
 | # | Topic | Decision |
 |---|---|---|
@@ -2351,7 +2351,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q1524 | Version numbers | 0.1 to 0.4 for stages 1 to 4, then 1.0. After that 1.1 for features and 1.1.1 for fixes |
 | Q1525 | The last two weeks before 1.0 | Only fixes |
 
-### Proposed: Website: what's on it
+### Website: what's on it
 
 | # | Topic | Decision |
 |---|---|---|
@@ -2372,7 +2372,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q1540 | Speed | Under 200 KB without pictures, and it works without JavaScript |
 | Q1541 | Accessibility | The same promise as the app: WCAG AA |
 
-### Proposed: Docs
+### Website: docs
 
 | # | Topic | Decision |
 |---|---|---|
@@ -2387,7 +2387,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q1550 | Mistakes | "Edit this page" opens it on GitHub |
 | Q1551 | Checked automatically | Broken links, and that every command and setting mentioned really exists |
 
-### Proposed: Install script
+### Website: install script
 
 | # | Topic | Decision |
 |---|---|---|
@@ -2398,7 +2398,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q1556 | Testing | On every supported system, on every change |
 | Q1557 | Software centres | Name, icon, description and screenshots show up in KDE Discover and GNOME Software |
 
-### Proposed: Hosting and domain
+### Website: hosting and domain
 
 | # | Topic | Decision |
 |---|---|---|
@@ -2410,7 +2410,7 @@ Every other feature from round eleven goes into the stage where its area is buil
 | Q1563 | Old packages on our source | The last five stable and five nightly versions, which fits in the 10 GB Cloudflare gives for free. Older ones stay on GitHub |
 | Q1564 | Counting visitors | No. GitHub already shows download numbers |
 
-### Proposed: Launch
+### Launch
 
 | # | Topic | Decision |
 |---|---|---|
