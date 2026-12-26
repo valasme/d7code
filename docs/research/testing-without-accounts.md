@@ -21,7 +21,6 @@ All three vendors document the redirect setting: [Claude](https://code.claude.co
 
 ## Not covered
 
-- Forking Antigravity from a chosen message. Google documents it, but we haven't tried it.
 - Antigravity's Auto mode. It wasn't offered in this setup.
 - Real sign-in, real usage limits, real speed and real answers. A fake server can only imitate these.
 
@@ -32,3 +31,14 @@ All three vendors document the redirect setting: [Claude](https://code.claude.co
 - **Claude**: we found no free plan. The [Claude for Open Source](https://claude.com/open-source-max) program gives approved contributors six months free.
 
 The test scripts are on the `prototype/fake-ai-server` branch.
+
+## Going back in Antigravity
+
+Tested 26 December 2026 with Antigravity 1.6.4 over ACP and the fake AI server.
+
+- **Forking from a chosen message doesn't work.** A message ID or a cursor ID sent with the fork is ignored without an error, and the whole session is copied. `session/rewind` doesn't exist there.
+- **Copying the session after every turn does work.** Each copy took about 10 ms. Resuming the copy made after turn 2 of 4 took 4 ms, and the AI then saw only the first two messages. The original session kept all of its own.
+- Copying also works while a turn is running.
+- Every copy shows up in Antigravity's own session list, and `session/delete` doesn't exist there, so an app can't remove them.
+
+Script: `prototype/fake-ai/agy-copies.mjs` on the `prototype/fake-ai-server` branch.
